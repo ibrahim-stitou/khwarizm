@@ -118,7 +118,7 @@ export function OperationPanel({
                 onRun(op.id, parsed.arg);
               }}
               className={cn(
-                "h-auto min-h-9 justify-between gap-1 px-2.5 py-1 text-left text-[13px] whitespace-normal sm:min-h-10 sm:px-4 sm:py-1.5 sm:text-sm",
+                "h-auto min-h-9 flex-wrap justify-between gap-x-1.5 gap-y-0 px-2.5 py-1 text-left text-[13px] whitespace-normal sm:min-h-10 sm:px-4 sm:py-1.5 sm:text-sm",
                 suggested && "animate-[guide-glow_1.6s_ease-in-out_infinite] ring-2 ring-compare ring-offset-2 ring-offset-panel",
               )}
             >
@@ -126,7 +126,7 @@ export function OperationPanel({
                 {l(op.label)}
                 {op.input.kind !== "none" && <span className="ml-1 font-mono opacity-70">({parsed.ok ? String(parsed.arg) : "?"})</span>}
               </span>
-              <span className="hidden shrink-0 font-mono text-[10px] opacity-60 sm:inline">{op.complexity.amortized ?? op.complexity.worst}</span>
+              <span className="ml-auto hidden shrink-0 font-mono text-[10px] opacity-60 sm:inline">{op.complexity.amortized ?? op.complexity.worst}</span>
             </Button>
           );
         })}
