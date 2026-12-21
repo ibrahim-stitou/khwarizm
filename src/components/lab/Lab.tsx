@@ -68,6 +68,7 @@ export function Lab({ structure }: { structure: AnyStructure }) {
   /** Correct predictions count when the mission started: missions only count new ones. */
   const predictedBase = useRef(0);
   const demoToken = useRef(0);
+  const stage = useRef<HTMLElement>(null);
   usePlaybackClock();
   usePlaybackKeys();
 
@@ -77,6 +78,18 @@ export function Lab({ structure }: { structure: AnyStructure }) {
   const flash = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(null), 2400);
+  };
+
+  /** Phones: the buttons sit below the canvas, so bring the canvas back into view to watch. */
+  const revealStage = () => {
+    if (window.matchMedia("(min-width: 1280px)").matches) return;
+    // Wait for React to commit the new step, or the re-render cancels the smooth scroll.
+    window.setTimeout(() => {
+      const el = stage.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < 56 || r.bottom > window.innerHeight + 40) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
   };
 
   const stopDemo = () => {
@@ -91,6 +104,7 @@ export function Lab({ structure }: { structure: AnyStructure }) {
     setChallengeId(id);
     predictedBase.current = useProgress.getState().predictions.right;
     lab.reset(c.setup ?? structure.defaultSeed);
+    revealStage();
   };
 
   const leaveChallenge = (seed: readonly number[]) => {
@@ -144,6 +158,7 @@ export function Lab({ structure }: { structure: AnyStructure }) {
     const token = ++demoToken.current;
     setDemoing(true);
     lab.reset(c.setup ?? structure.defaultSeed);
+    revealStage();
     await sleep(400);
     for (const d of c.demo) {
       if (demoToken.current !== token) return;
@@ -161,7 +176,9 @@ export function Lab({ structure }: { structure: AnyStructure }) {
 
   const onRun = (id: string, arg: OpArg) => {
     if (demoing) stopDemo();
-    if (lab.run(id, arg)) evaluate(challenge);
+    if (!lab.run(id, arg)) return;
+    revealStage();
+    evaluate(challenge);
   };
 
   const share = async () => {
@@ -176,23 +193,29 @@ export function Lab({ structure }: { structure: AnyStructure }) {
   const annotation = scene?.annotation ? formatMsg(scene.annotation.msg, structure.messages, locale) : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
+    <div className="flex min-h-dvh flex-col xl:h-dvh xl:overflow-hidden">
       <SiteHeader>
         <ModeToggle />
         <PredictToggle />
       </SiteHeader>
 
-      <main className="grid flex-1 grid-cols-1 gap-3 p-3 lg:min-h-0 lg:grid-cols-[300px_minmax(0,1fr)_380px]">
+      {/*
+        Phones: one column, ordered for the thumb: what is it, the canvas, the mission,
+        the buttons, then everything to read. The asides use `display: contents` there so
+        their sections can be reordered among the canvas; on desktop they are columns again.
+      */}
+      <main className="flex flex-1 flex-col gap-3 p-2 sm:p-3 md:grid md:grid-cols-2 md:items-start xl:min-h-0 xl:grid-cols-[300px_minmax(0,1fr)_380px] xl:items-stretch">
         {/* ------------------------------------------------ left: operate & learn */}
-        <aside className="order-2 space-y-3 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
-          <section className="rounded-xl border bg-panel p-4">
+        <aside className="contents xl:order-1 xl:block xl:min-h-0 xl:space-y-3 xl:overflow-y-auto xl:pr-1">
+          <section className="order-1 rounded-xl border bg-panel p-3 sm:p-4 md:col-span-2 xl:order-none">
             <div className="mb-1 flex items-center gap-2">
               <StructureIcon name={structure.meta.icon} className="size-5 text-active" />
               <h1 className="text-lg font-semibold">{l(structure.meta.name)}</h1>
             </div>
-            <p className="text-sm text-muted">{mode === "analogy" ? `${structure.analogy.emoji} ${l(structure.analogy.story)}` : l(structure.lesson.summary)}</p>
+            <p className="line-clamp-3 text-sm text-muted xl:line-clamp-none">{mode === "analogy" ? `${structure.analogy.emoji} ${l(structure.analogy.story)}` : l(structure.lesson.summary)}</p>
           </section>
 
+          <div className="order-3 xl:order-none">
           <MissionCard
             structure={structure}
             challenge={challenge}
@@ -207,10 +230,13 @@ export function Lab({ structure }: { structure: AnyStructure }) {
             onStart={startChallenge}
             onRetry={() => challenge && startChallenge(challenge.id)}
           />
+          </div>
 
-          <OperationPanel key={structure.meta.slug} structure={structure} size={lab.size} onRun={onRun} />
+          <div className="order-4 xl:order-none">
+            <OperationPanel key={structure.meta.slug} structure={structure} size={lab.size} onRun={onRun} />
+          </div>
 
-          <section className="rounded-xl border bg-panel p-4">
+          <section className="order-6 rounded-xl border bg-panel p-4 xl:order-none">
             <div className="mb-2 flex items-center justify-between">
               <h2 className="text-xs font-semibold tracking-wide text-muted uppercase">{t.lab.history}</h2>
               <div className="flex gap-1">
@@ -241,15 +267,20 @@ export function Lab({ structure }: { structure: AnyStructure }) {
             </div>
           </section>
 
-          <LessonCard structure={structure} />
+          <div className="order-10 xl:order-none">
+            <LessonCard structure={structure} />
+          </div>
         </aside>
 
         {/* ------------------------------------------------ center: the canvas */}
-        <section className="order-1 flex min-h-[560px] flex-col gap-3 lg:order-2 lg:min-h-0">
-          <div className="dot-grid relative flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border bg-bg">
-            <PredictionCard messages={structure.messages} />
-            <div className="relative min-h-0 flex-1">
-              <div className="absolute inset-0 p-4">
+        <section ref={stage} className="order-2 flex scroll-mt-16 flex-col gap-2 sm:gap-3 md:col-span-2 xl:order-2 xl:col-span-1 xl:min-h-0">
+          <div className="dot-grid relative flex flex-col overflow-hidden rounded-xl border bg-bg xl:min-h-[420px] xl:flex-1">
+            {/* Phones: the canvas keeps the scene's proportions; desktop: it fills the column. */}
+            <div
+              className="relative aspect-(--scene-ratio) max-h-[58svh] min-h-[260px] w-full xl:aspect-auto xl:max-h-none xl:min-h-0 xl:flex-1"
+              style={{ "--scene-ratio": scene ? `${scene.width} / ${scene.height}` : "4 / 3" } as React.CSSProperties}
+            >
+              <div className="absolute inset-0 p-2 sm:p-4">
                 {scene && (
                   <StructureCanvas
                     scene={scene}
@@ -262,6 +293,8 @@ export function Lab({ structure }: { structure: AnyStructure }) {
                 )}
               </div>
             </div>
+            {/* Desktop: floats over the canvas. Phones: sits under it, so it never hides the node in question. */}
+            <PredictionCard messages={structure.messages} />
             <ScenePanels panels={scene?.panels} messages={structure.messages} />
             {/* Narrator: what is happening, in words, right now. */}
             <AnimatePresence mode="wait">
@@ -279,14 +312,26 @@ export function Lab({ structure }: { structure: AnyStructure }) {
             </AnimatePresence>
           </div>
           <PlaybackBar />
-          <MemoryStrip memory={scene?.memory} mode={mode} />
+          <div className="hidden xl:block">
+            <MemoryStrip memory={scene?.memory} mode={mode} />
+          </div>
         </section>
 
         {/* ------------------------------------------------ right: inspector */}
-        <aside className="order-3 space-y-3 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
-          <MissionBoard structure={structure} activeId={challengeId} completed={completed} onStart={startChallenge} />
-          <CodeTracer source={op ? structure.code[op.snippet ?? op.id] : structure.code[structure.operations[0]?.snippet ?? structure.operations[0]?.id ?? ""]} line={step?.line ?? null} />
-          <ComplexityMeter op={op ?? structure.operations[0]} cost={step?.cost ?? null} n={n} history={lab.history} />
+        <aside className="contents xl:order-3 xl:block xl:min-h-0 xl:space-y-3 xl:overflow-y-auto xl:pr-1">
+          <div className="order-5 xl:order-none">
+            <MissionBoard structure={structure} activeId={challengeId} completed={completed} onStart={startChallenge} />
+          </div>
+          <div className="order-7 min-w-0 xl:order-none">
+            <CodeTracer source={op ? structure.code[op.snippet ?? op.id] : structure.code[structure.operations[0]?.snippet ?? structure.operations[0]?.id ?? ""]} line={step?.line ?? null} />
+          </div>
+          <div className="order-8 xl:order-none">
+            <ComplexityMeter op={op ?? structure.operations[0]} cost={step?.cost ?? null} n={n} history={lab.history} />
+          </div>
+          {/* On phones the memory strip lives here, with the other engineering details. */}
+          <div className="order-9 xl:hidden">
+            <MemoryStrip memory={scene?.memory} mode={mode} />
+          </div>
         </aside>
       </main>
 
@@ -296,7 +341,7 @@ export function Lab({ structure }: { structure: AnyStructure }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-success/40 bg-panel px-4 py-2 text-sm font-medium text-success shadow-xl"
+            className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full text-center border border-success/40 bg-panel px-4 py-2 text-sm font-medium text-success shadow-xl"
           >
             {toast}
           </motion.div>

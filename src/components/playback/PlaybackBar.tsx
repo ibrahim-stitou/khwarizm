@@ -20,7 +20,7 @@ export function PlaybackBar({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-2 rounded-2xl border bg-panel/85 px-3 py-2 shadow-xl shadow-black/20 backdrop-blur-md",
+        "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border bg-panel/85 px-2 py-2 shadow-xl shadow-black/20 backdrop-blur-md sm:px-3",
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function PlaybackBar({ className }: { className?: string }) {
       </div>
 
       {/* Scrubber with one tick per step, colored by what happens there. */}
-      <div className="relative flex min-w-40 flex-1 items-center">
+      <div className="relative order-last flex h-7 basis-full items-center sm:order-none sm:h-auto sm:min-w-40 sm:flex-1 sm:basis-auto">
         <div className="pointer-events-none absolute inset-x-1 flex justify-between">
           {steps.map((s, i) => (
             <span
@@ -65,7 +65,7 @@ export function PlaybackBar({ className }: { className?: string }) {
         />
       </div>
 
-      <span className="w-20 text-center font-mono text-xs tabular-nums text-muted">
+      <span className="ml-auto min-w-14 text-center font-mono text-xs tabular-nums text-muted sm:ml-0 sm:w-20">
         {disabled ? "–" : `${index + 1} ${t.playback.of} ${steps.length}`}
       </span>
 

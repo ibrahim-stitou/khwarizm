@@ -33,13 +33,13 @@ export function PredictionCard({ messages }: { messages: Readonly<Record<string,
           initial={{ opacity: 0, y: 12, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8 }}
-          className="absolute inset-x-3 top-3 z-10 mx-auto max-w-md rounded-2xl border border-active/40 bg-panel/95 p-4 shadow-2xl backdrop-blur"
+          className="z-10 mx-2 mb-2 rounded-2xl border border-active/40 bg-panel/95 p-3 shadow-2xl backdrop-blur sm:mx-3 sm:p-4 xl:absolute xl:inset-x-3 xl:top-3 xl:mx-auto xl:mb-0 xl:max-w-md"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide text-active uppercase">
             <Brain className="size-4" /> {t.predict.title}
           </div>
           <p className="mb-3 font-medium">{formatMsg(p.question, messages, locale)}</p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${Math.min(Math.max(p.choices.length, 2), 4)}, minmax(0, 1fr))` }}>
             {p.choices.map((c, i) => {
               const state = chosen === undefined ? "open" : i === p.answer ? "right" : i === chosen ? "wrong" : "dim";
               return (
@@ -48,7 +48,7 @@ export function PredictionCard({ messages }: { messages: Readonly<Record<string,
                   onClick={() => choose(i)}
                   disabled={chosen !== undefined}
                   className={cn(
-                    "rounded-xl border px-3 py-2 font-mono text-lg font-semibold transition",
+                    "min-h-11 truncate rounded-xl border px-2 py-2 font-mono text-base font-semibold transition sm:px-3 sm:text-lg",
                     state === "open" && "hover:border-active hover:bg-active/10",
                     state === "right" && "border-success bg-success/15 text-success",
                     state === "wrong" && "border-danger bg-danger/15 text-danger",
