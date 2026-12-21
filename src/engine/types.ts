@@ -1,0 +1,258 @@
+/**
+ * StructuraFlow engine contract.
+ *
+ * A data structure is a *headless* module: pure functions that never touch React.
+ * Every operation returns a deterministic list of `Step`s (the "snapshot queue").
+ * Each step carries a fully described `Scene` that the generic canvas renders and
+ * animates. Because steps are plain data, we get time travel, scrubbing, sharing
+ * and testing for free.
+ */
+
+export type Locale = "en" | "fr";
+export const LOCALES: readonly Locale[] = ["en", "fr"] as const;
+
+/** Text that exists in every supported language. Contributors must fill both. */
+export type LocalizedText = Readonly<Record<Locale, string>>;
+
+/** A message that will be resolved against a structure's `messages` catalog. */
+export interface Msg {
+  readonly key: string;
+  readonly params?: Readonly<Record<string, string | number>>;
+}
+
+/**
+ * The strict visual vocabulary shared by every structure.
+ * idle: neutral · active: being inspected (blue) · success: found / done (emerald)
+ * compare: comparing / rebalancing (amber) · danger: delete / collision / overflow (rose)
+ * ghost: not yet real (about to be allocated / just freed)
+ */
+export type Tone = "idle" | "active" | "success" | "compare" | "danger" | "ghost";
+
+export type ViewMode = "engineer" | "analogy";
+
+// ---------------------------------------------------------------------------
+// Scene: what the canvas draws for one instant in time
+// ---------------------------------------------------------------------------
+
+export interface SceneNode {
+  /** Stable identity across steps: this is what makes Framer Motion animate. */
+  readonly id: string;
+  readonly label: string;
+  readonly x: number;
+  readonly y: number;
+  readonly tone: Tone;
+  readonly shape: "box" | "circle";
+  readonly width?: number;
+  readonly height?: number;
+  /** Small text under the node (engineer mode): address, balance factor, hash... */
+  readonly sub?: string;
+}
+
+export interface SceneEdge {
+  readonly id: string;
+  readonly from: string;
+  readonly to: string;
+  readonly tone: Tone;
+  readonly label?: string;
+  readonly dashed?: boolean;
+}
+
+export interface ScenePointer {
+  readonly id: string;
+  /** Key in the structure's `terms` (so it can be renamed in analogy mode). */
+  readonly term: string;
+  /** Node id it points to, or null for "nothing" (rendered as ∅). */
+  readonly target: string | null;
+  readonly tone: Tone;
+  readonly side: "top" | "bottom" | "left" | "right";
+  /** Used when target is null so the pointer still has a place to live. */
+  readonly fallback?: { readonly x: number; readonly y: number };
+}
+
+export interface MemoryCell {
+  readonly address: number;
+  /** Which scene node lives here (null = free / garbage). */
+  readonly nodeId: string | null;
+  readonly label: string;
+  readonly tone: Tone;
+}
+
+export interface MemoryView {
+  /** contiguous = array-like block, scattered = heap allocations all over RAM. */
+  readonly layout: "contiguous" | "scattered";
+  readonly cells: readonly MemoryCell[];
+  /** Bytes per cell, used to print addresses. */
+  readonly stride: number;
+}
+
+export interface Annotation {
+  /** Node the bubble points to. Omit for a canvas-level note. */
+  readonly target?: string;
+  readonly msg: Msg;
+  readonly tone: Tone;
+}
+
+export interface Scene {
+  readonly width: number;
+  readonly height: number;
+  readonly nodes: readonly SceneNode[];
+  readonly edges: readonly SceneEdge[];
+  readonly pointers: readonly ScenePointer[];
+  readonly memory?: MemoryView;
+  readonly annotation?: Annotation;
+}
+
+// ---------------------------------------------------------------------------
+// Steps & cost accounting
+// ---------------------------------------------------------------------------
+
+/** Primitive work counters. "Steps executed" for the live complexity meter. */
+export interface Cost {
+  readonly reads: number;
+  readonly writes: number;
+  readonly comparisons: number;
+  readonly allocations: number;
+}
+
+export const ZERO_COST: Cost = { reads: 0, writes: 0, comparisons: 0, allocations: 0 };
+
+export const totalCost = (c: Cost): number => c.reads + c.writes + c.comparisons + c.allocations;
+
+/**
+ * "Predict before you see": the strongest learning trick we have. When predict
+ * mode is on, playback pauses on this step until the learner answers.
+ */
+export interface Prediction {
+  readonly question: Msg;
+  readonly choices: readonly string[];
+  readonly answer: number;
+  readonly explain?: Msg;
+}
+
+export interface Step {
+  readonly scene: Scene;
+  /** Anchor of the executing line in every code snippet (see code.ts). */
+  readonly line: string | null;
+  readonly caption: Msg;
+  /** Cumulative cost since the operation started. */
+  readonly cost: Cost;
+  readonly prediction?: Prediction;
+}
+
+// ---------------------------------------------------------------------------
+// Operations
+// ---------------------------------------------------------------------------
+
+export type BigO = "O(1)" | "O(log n)" | "O(n)" | "O(n log n)" | "O(n²)" | "O(V + E)" | "O(E log V)" | "O(k)";
+
+export type OperationInput =
+  | { readonly kind: "none" }
+  | { readonly kind: "number"; readonly min: number; readonly max: number }
+  | { readonly kind: "text"; readonly maxLength: number };
+
+export type OpArg = number | string | null;
+
+export interface OperationResult<S> {
+  readonly state: S;
+  readonly steps: readonly Step[];
+  /** Machine-readable outcome used by challenges ("underflow", "resized", "found"...). */
+  readonly outcome?: string;
+}
+
+export interface OperationDef<S> {
+  readonly id: string;
+  readonly label: LocalizedText;
+  readonly input: OperationInput;
+  readonly complexity: {
+    readonly best: BigO;
+    readonly average: BigO;
+    readonly worst: BigO;
+    /** Optional amortized bound (dynamic arrays, splay trees...). */
+    readonly amortized?: BigO;
+  };
+  /** Key into `code` snippets. Defaults to the operation id. */
+  readonly snippet?: string;
+  run(state: S, arg: OpArg): OperationResult<S>;
+}
+
+/** One entry of the learner's operation history (also what deep links encode). */
+export interface OpRecord {
+  readonly op: string;
+  readonly arg: OpArg;
+  readonly outcome?: string;
+  readonly cost: number;
+  /** Structure size right before the op: lets the meter plot cost against n. */
+  readonly n: number;
+}
+
+// ---------------------------------------------------------------------------
+// Pedagogy
+// ---------------------------------------------------------------------------
+
+export type CodeLang = "pseudo" | "typescript" | "python" | "java";
+export const CODE_LANGS: readonly CodeLang[] = ["pseudo", "typescript", "python", "java"] as const;
+
+/** Snippet source. Mark lines with a trailing `@@anchor` to sync them with steps. */
+export type SnippetSource = Readonly<Partial<Record<CodeLang, string>>>;
+
+export interface Challenge<S> {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly goal: LocalizedText;
+  readonly hint: LocalizedText;
+  readonly difficulty: 1 | 2 | 3;
+  /** Values to seed the structure with when the challenge starts. */
+  readonly setup?: readonly number[];
+  check(ctx: { readonly state: S; readonly history: readonly OpRecord[] }): boolean;
+}
+
+export interface Term {
+  readonly engineer: LocalizedText;
+  readonly analogy: LocalizedText;
+}
+
+export interface Analogy {
+  readonly emoji: string;
+  readonly title: LocalizedText;
+  readonly story: LocalizedText;
+  /** Glyph drawn inside each node in analogy mode. */
+  readonly glyph?: string;
+}
+
+export interface Lesson {
+  readonly summary: LocalizedText;
+  readonly keyIdeas: readonly LocalizedText[];
+  readonly pitfalls: readonly LocalizedText[];
+  readonly realWorld: readonly LocalizedText[];
+}
+
+export type Category = "linear" | "tree" | "associative" | "graph" | "string";
+
+export interface StructureMeta {
+  readonly slug: string;
+  readonly name: LocalizedText;
+  readonly tagline: LocalizedText;
+  readonly category: Category;
+  readonly difficulty: 1 | 2 | 3;
+  /** Lucide icon name, resolved in the UI layer (keeps this module React-free). */
+  readonly icon: string;
+}
+
+export interface StructureModule<S> {
+  readonly meta: StructureMeta;
+  readonly limits: { readonly maxSize: number; readonly valueMin: number; readonly valueMax: number };
+  /** Build the structure from seed values (deep links, challenges, "random"). */
+  create(seed: readonly number[]): S;
+  size(state: S): number;
+  /** Resting scene shown when nothing is playing. */
+  render(state: S): Scene;
+  readonly operations: readonly OperationDef<S>[];
+  readonly messages: Readonly<Record<string, LocalizedText>>;
+  readonly terms: Readonly<Record<string, Term>>;
+  readonly analogy: Analogy;
+  readonly lesson: Lesson;
+  readonly code: Readonly<Record<string, SnippetSource>>;
+  readonly challenges: readonly Challenge<S>[];
+  /** Default seed for a fresh lab. */
+  readonly defaultSeed: readonly number[];
+}
