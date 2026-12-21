@@ -46,6 +46,8 @@ export interface SceneNode {
   readonly height?: number;
   /** Small text under the node (engineer mode): address, balance factor, hash... */
   readonly sub?: string;
+  /** Where `sub` goes. Default: left for boxes, below for circles. */
+  readonly subPos?: "left" | "below" | "above";
 }
 
 export interface SceneEdge {
@@ -55,6 +57,8 @@ export interface SceneEdge {
   readonly tone: Tone;
   readonly label?: string;
   readonly dashed?: boolean;
+  /** No arrow head (undirected graphs). */
+  readonly undirected?: boolean;
 }
 
 export interface ScenePointer {
@@ -92,6 +96,26 @@ export interface Annotation {
   readonly tone: Tone;
 }
 
+/**
+ * Auxiliary structures an algorithm uses on the side: the BFS frontier queue,
+ * the DFS stack, Dijkstra's distance table, traversal output, autocomplete hits...
+ */
+export interface PanelItem {
+  readonly id: string;
+  readonly label: string;
+  readonly tone: Tone;
+  /** Optional small text (distance, count, bucket...). */
+  readonly sub?: string;
+}
+
+export interface ScenePanel {
+  readonly id: string;
+  /** Key in the structure's `messages`. */
+  readonly title: string;
+  readonly kind: "queue" | "stack" | "list" | "table";
+  readonly items: readonly PanelItem[];
+}
+
 export interface Scene {
   readonly width: number;
   readonly height: number;
@@ -100,6 +124,7 @@ export interface Scene {
   readonly pointers: readonly ScenePointer[];
   readonly memory?: MemoryView;
   readonly annotation?: Annotation;
+  readonly panels?: readonly ScenePanel[];
 }
 
 // ---------------------------------------------------------------------------
@@ -195,15 +220,33 @@ export const CODE_LANGS: readonly CodeLang[] = ["pseudo", "typescript", "python"
 /** Snippet source. Mark lines with a trailing `@@anchor` to sync them with steps. */
 export type SnippetSource = Readonly<Partial<Record<CodeLang, string>>>;
 
+/**
+ * Learning path inside one structure:
+ * 1 = Discover (guided, analogy-first) · 2 = Understand (predict, trace) · 3 = Master (break it, optimise)
+ */
+export type Level = 1 | 2 | 3;
+export const LEVELS: readonly Level[] = [1, 2, 3] as const;
+export const LEVEL_XP: Record<Level, number> = { 1: 10, 2: 25, 3: 50 };
+
+export interface MissionContext<S> {
+  readonly state: S;
+  /** Operations since the mission started. */
+  readonly history: readonly OpRecord[];
+  /** Correct predictions since the mission started. */
+  readonly predicted: number;
+}
+
 export interface Challenge<S> {
   readonly id: string;
+  readonly level: Level;
   readonly title: LocalizedText;
   readonly goal: LocalizedText;
   readonly hint: LocalizedText;
-  readonly difficulty: 1 | 2 | 3;
-  /** Values to seed the structure with when the challenge starts. */
+  /** Values to seed the structure with when the mission starts. */
   readonly setup?: readonly number[];
-  check(ctx: { readonly state: S; readonly history: readonly OpRecord[] }): boolean;
+  /** "Show me": operations the guide can run for a stuck learner (level 1 mostly). */
+  readonly demo?: readonly { readonly op: string; readonly arg: OpArg }[];
+  check(ctx: MissionContext<S>): boolean;
 }
 
 export interface Term {
@@ -230,6 +273,8 @@ export type Category = "linear" | "tree" | "associative" | "graph" | "string";
 
 export interface StructureMeta {
   readonly slug: string;
+  /** Position on the recommended learning path (lower = earlier). */
+  readonly order: number;
   readonly name: LocalizedText;
   readonly tagline: LocalizedText;
   readonly category: Category;
@@ -241,6 +286,8 @@ export interface StructureMeta {
 export interface StructureModule<S> {
   readonly meta: StructureMeta;
   readonly limits: { readonly maxSize: number; readonly valueMin: number; readonly valueMax: number };
+  /** Default value typed in the operation panel (number or text). */
+  readonly sampleArg?: OpArg;
   /** Build the structure from seed values (deep links, challenges, "random"). */
   create(seed: readonly number[]): S;
   size(state: S): number;

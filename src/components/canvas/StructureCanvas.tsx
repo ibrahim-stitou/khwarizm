@@ -80,15 +80,24 @@ export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation,
             if (!a || !b) return null;
             const [x1, y1, x2, y2] = clipSegment(a, b);
             return (
-              <motion.line
-                key={e.id}
-                initial={false}
-                animate={{ x1, y1, x2, y2, stroke: TONE_COLOR[e.tone] }}
-                transition={SPRING}
-                strokeWidth={e.tone === "idle" ? 1.5 : 2.5}
-                strokeDasharray={e.dashed ? "6 5" : undefined}
-                markerEnd={`url(#arrow-${e.tone})`}
-              />
+              <g key={e.id}>
+                <motion.line
+                  initial={false}
+                  animate={{ x1, y1, x2, y2, stroke: TONE_COLOR[e.tone] }}
+                  transition={SPRING}
+                  strokeWidth={e.tone === "idle" ? 1.5 : 2.5}
+                  strokeDasharray={e.dashed ? "6 5" : undefined}
+                  markerEnd={e.undirected ? undefined : `url(#arrow-${e.tone})`}
+                />
+                {e.label && (
+                  <motion.g initial={false} animate={{ x: (x1 + x2) / 2, y: (y1 + y2) / 2 }} transition={SPRING}>
+                    <rect x={-(e.label.length * 3.4 + 7)} y={-9} width={e.label.length * 6.8 + 14} height={18} rx={9} className="fill-panel" stroke={TONE_COLOR[e.tone]} strokeWidth={1} />
+                    <text textAnchor="middle" dominantBaseline="central" className="fill-fg font-mono text-[10.5px] font-semibold">
+                      {e.label}
+                    </text>
+                  </motion.g>
+                )}
+              </g>
             );
           })}
 
@@ -113,6 +122,7 @@ function NodeShape({ node, mode, glyph }: { node: SceneNode; mode: ViewMode; gly
   const isSlot = node.label === "";
   const fill = node.tone === "idle" ? "var(--node)" : node.tone === "ghost" ? "transparent" : color;
   const showGlyph = mode === "analogy" && glyph && !isSlot;
+  const subPos = node.subPos ?? (node.shape === "box" ? "left" : "below");
 
   return (
     <motion.g
@@ -140,14 +150,20 @@ function NodeShape({ node, mode, glyph }: { node: SceneNode; mode: ViewMode; gly
       )}
       {!isSlot && (
         <text textAnchor="middle" dominantBaseline="central" className="fill-fg font-mono text-[14px] font-semibold">
-          {showGlyph ? `${glyph} ${node.label}` : node.label}
+          {node.label}
+        </text>
+      )}
+      {showGlyph && (
+        // Analogy badge: tucked on the corner so it never collides with the value.
+        <text x={w / 2 - 3} y={-h / 2 + 3} textAnchor="middle" dominantBaseline="central" fontSize={12} aria-hidden>
+          {glyph}
         </text>
       )}
       {node.sub && mode === "engineer" && (
         <text
-          x={node.shape === "box" ? -w / 2 - 8 : 0}
-          y={node.shape === "box" ? 0 : h / 2 + 14}
-          textAnchor={node.shape === "box" ? "end" : "middle"}
+          x={subPos === "left" ? -w / 2 - 8 : 0}
+          y={subPos === "left" ? 0 : subPos === "above" ? -h / 2 - 10 : h / 2 + 13}
+          textAnchor={subPos === "left" ? "end" : "middle"}
           dominantBaseline="central"
           className="fill-muted font-mono text-[10px]"
         >

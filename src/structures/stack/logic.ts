@@ -50,7 +50,7 @@ const CENTER_X = W / 2;
 const OLD_X = 100;
 const NEW_X = 280;
 
-const heightFor = (capacity: number) => 60 + Math.max(8, capacity) * ROW;
+const heightFor = (capacity: number) => 60 + Math.max(6, capacity) * ROW;
 const slotY = (i: number, capacity: number) => heightFor(capacity) - 36 - i * ROW;
 const baseOf = (generation: number) => 0x1000 + generation * 0x0400;
 export const hex = (n: number) => `0x${n.toString(16).padStart(4, "0")}`;
