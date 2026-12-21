@@ -1,6 +1,6 @@
 "use client";
 
-import { Command } from "lucide-react";
+import { Command, Sigma } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { LocaleSwitch, ThemeToggle } from "./Controls";
@@ -41,6 +41,15 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
             <Command className="size-3" />K
           </kbd>
         </button>
+        <Link
+          href="/cheatsheet/"
+          title={t.sheet.nav}
+          aria-label={t.sheet.nav}
+          className="hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg sm:flex"
+        >
+          <Sigma className="size-4" />
+          <span className="hidden xl:inline">{t.sheet.nav}</span>
+        </Link>
         <XpBadge />
         <LocaleSwitch />
         <ThemeToggle />

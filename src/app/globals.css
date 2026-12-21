@@ -83,3 +83,23 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printing (the Big-O cheat sheet): always light, no chrome, no split cards. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html.dark,
+  .dark {
+    --bg: #ffffff;
+    --fg: #09090b;
+    --panel: #ffffff;
+    --panel-2: #f4f4f5;
+    --border: #d4d4d8;
+    --muted: #52525b;
+    color-scheme: light;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

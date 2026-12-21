@@ -117,6 +117,20 @@ export const en = {
     contiguous: "Contiguous block",
     scattered: "Scattered heap",
   },
+  sheet: {
+    nav: "Cheat sheet",
+    title: "Big-O cheat sheet",
+    lead: "Every operation of every structure in the lab, best, average and worst case. Generated from the same code that runs the animations, so it is always in sync.",
+    print: "Print or save as PDF",
+    operation: "Operation",
+    best: "Best",
+    average: "Average",
+    worst: "Worst",
+    amortized: "Amortized",
+    open: "Open the lab",
+    scale: "From fast to slow",
+    footer: "n = number of elements · k = length of the key · V, E = vertices and edges.",
+  },
   palette: { placeholder: "Jump to a structure, operation or challenge…", empty: "Nothing found.", structures: "Structures", actions: "Actions" },
 } as const;
 

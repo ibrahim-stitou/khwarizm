@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CornerDownLeft, Languages, Moon, Search, Trophy } from "lucide-react";
+import { CornerDownLeft, Languages, Moon, Search, Sigma, Trophy } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/i18n";
@@ -69,6 +69,7 @@ export function CommandPalette() {
       })),
     ]);
     list.push(
+      { id: "cheatsheet", group: t.palette.actions, label: t.sheet.title, icon: Sigma, run: () => router.push("/cheatsheet/") },
       { id: "lang", group: t.palette.actions, label: locale === "en" ? "Passer en français" : "Switch to English", icon: Languages, run: () => prefs.setLocale(locale === "en" ? "fr" : "en") },
       { id: "theme", group: t.palette.actions, label: t.nav.theme, icon: Moon, run: () => prefs.setTheme(prefs.theme === "dark" ? "light" : "dark") },
     );
