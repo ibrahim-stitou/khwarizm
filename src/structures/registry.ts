@@ -1,16 +1,33 @@
 import type { AnyStructure } from "@/engine/define";
 import type { Category, LocalizedText } from "@/engine/types";
+import { avl } from "./avl";
+import { bst } from "./bst";
+import { dynamicArray } from "./dynamic-array";
+import { graph } from "./graph";
+import { hashTable } from "./hash-table";
+import { heap } from "./heap";
+import { linkedList } from "./linked-list";
+import { queue } from "./queue";
 import { stack } from "./stack";
+import { trie } from "./trie";
 
 /**
  * The single list contributors touch: import your module and add it here.
- * Order = order in the roadmap and the command palette.
+ * Sorted by `meta.order`, which is the recommended learning path.
  */
-export const STRUCTURES: readonly AnyStructure[] = [stack];
+export const STRUCTURES: readonly AnyStructure[] = [dynamicArray, stack, queue, linkedList, hashTable, bst, heap, avl, trie, graph].sort(
+  (a, b) => a.meta.order - b.meta.order,
+);
 
 export const getStructure = (slug: string): AnyStructure | undefined => STRUCTURES.find((s) => s.meta.slug === slug);
 
-/** Planned structures, shown as "coming soon" so contributors can see what to build. */
+/** The structure after this one on the learning path. */
+export const nextStructure = (slug: string): AnyStructure | undefined => {
+  const i = STRUCTURES.findIndex((s) => s.meta.slug === slug);
+  return i >= 0 ? STRUCTURES[i + 1] : undefined;
+};
+
+/** Ideas for contributors: shown as "help wanted" on the landing page. */
 export interface RoadmapEntry {
   readonly slug: string;
   readonly name: LocalizedText;
@@ -19,13 +36,10 @@ export interface RoadmapEntry {
 }
 
 export const ROADMAP: readonly RoadmapEntry[] = [
-  { slug: "dynamic-array", name: { en: "Dynamic Array", fr: "Tableau dynamique" }, category: "linear", icon: "Rows3" },
-  { slug: "linked-list", name: { en: "Linked List", fr: "Liste chaînée" }, category: "linear", icon: "Link" },
-  { slug: "queue", name: { en: "Queue & Deque", fr: "File & Deque" }, category: "linear", icon: "ArrowRightLeft" },
-  { slug: "bst", name: { en: "Binary Search Tree", fr: "Arbre binaire de recherche" }, category: "tree", icon: "GitFork" },
-  { slug: "avl", name: { en: "AVL Tree", fr: "Arbre AVL" }, category: "tree", icon: "Scale" },
-  { slug: "heap", name: { en: "Binary Heap", fr: "Tas binaire" }, category: "tree", icon: "Triangle" },
-  { slug: "hash-table", name: { en: "Hash Table", fr: "Table de hachage" }, category: "associative", icon: "Hash" },
-  { slug: "graph", name: { en: "Graph (BFS · DFS · Dijkstra)", fr: "Graphe (BFS · DFS · Dijkstra)" }, category: "graph", icon: "Waypoints" },
-  { slug: "trie", name: { en: "Trie", fr: "Trie (arbre préfixe)" }, category: "string", icon: "Spline" },
+  { slug: "red-black", name: { en: "Red-Black Tree", fr: "Arbre rouge-noir" }, category: "tree", icon: "GitFork" },
+  { slug: "b-tree", name: { en: "B-Tree", fr: "B-arbre" }, category: "tree", icon: "Rows3" },
+  { slug: "union-find", name: { en: "Union-Find", fr: "Union-Find" }, category: "graph", icon: "Waypoints" },
+  { slug: "segment-tree", name: { en: "Segment Tree", fr: "Arbre de segments" }, category: "tree", icon: "Triangle" },
+  { slug: "bloom-filter", name: { en: "Bloom Filter", fr: "Filtre de Bloom" }, category: "associative", icon: "Hash" },
+  { slug: "skip-list", name: { en: "Skip List", fr: "Liste à saut" }, category: "linear", icon: "Spline" },
 ];

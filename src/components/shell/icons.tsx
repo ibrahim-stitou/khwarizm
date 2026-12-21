@@ -7,8 +7,10 @@ import {
   Link,
   Rows3,
   Scale,
+  Share2,
   Spline,
   Triangle,
+  Type,
   Waypoints,
   type LucideIcon,
 } from "lucide-react";
@@ -23,8 +25,10 @@ const ICONS: Record<string, LucideIcon> = {
   Link,
   Rows3,
   Scale,
+  Share2,
   Spline,
   Triangle,
+  Type,
   Waypoints,
 };
 
