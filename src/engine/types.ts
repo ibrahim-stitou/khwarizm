@@ -1,5 +1,5 @@
 /**
- * StructuraFlow engine contract.
+ * Khwarizm engine contract.
  *
  * A data structure is a *headless* module: pure functions that never touch React.
  * Every operation returns a deterministic list of `Step`s (the "snapshot queue").

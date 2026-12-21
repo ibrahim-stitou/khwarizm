@@ -9,14 +9,14 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://structuraflow-one.vercel.app"),
   twitter: { card: "summary_large_image" },
-  title: { default: "StructuraFlow: data structures you can touch", template: "%s · StructuraFlow" },
+  title: { default: "Khwarizm: data structures you can touch", template: "%s · Khwarizm" },
   description:
     "Open-source, in-browser lab to master data structures with time-travel flow diagrams, live code tracing, a real cost meter and challenges. English & French.",
   openGraph: {
     type: "website",
-    title: "StructuraFlow",
+    title: "Khwarizm",
     description: "Stop reading about data structures. Start playing with them.",
-    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "StructuraFlow" }],
+    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "Khwarizm" }],
   },
 };
 

@@ -1,3 +1,4 @@
+import { MARK } from "@/components/brand/mark";
 import { ImageResponse } from "next/og";
 import type { Scene, Tone } from "@/engine/types";
 
@@ -76,17 +77,21 @@ function MiniScene({ scene, width, height }: { scene: Scene; width: number; heig
 function Logo() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 34, fontWeight: 700, color: "#fafafa" }}>
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2.2" strokeLinecap="round">
-        <circle cx="18" cy="5" r="3" />
-        <circle cx="6" cy="12" r="3" />
-        <circle cx="18" cy="19" r="3" />
-        <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
-        <line x1="15.4" y1="6.5" x2="8.6" y2="10.5" />
+      <svg width="52" height="52" viewBox={MARK.viewBox}>
+        <defs>
+          <linearGradient id="k" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={MARK.from} />
+            <stop offset="1" stopColor={MARK.to} />
+          </linearGradient>
+        </defs>
+        <path d={MARK.square} fill="none" stroke="url(#k)" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={MARK.diamond} fill="none" stroke="url(#k)" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={MARK.edges} stroke="#E5E7EB" strokeWidth="0.9" strokeLinecap="round" opacity="0.6" />
+        {MARK.nodes.map((n) => (
+          <circle key={n.cx * 100 + n.cy} cx={n.cx} cy={n.cy} r={MARK.r} fill={n.fill} />
+        ))}
       </svg>
-      <div style={{ display: "flex" }}>
-        <span>Structura</span>
-        <span style={{ color: "#3B82F6" }}>Flow</span>
-      </div>
+      <span style={{ backgroundImage: "linear-gradient(90deg, #fafafa 40%, #3B82F6 70%, #A855F7)", backgroundClip: "text", color: "transparent" }}>Khwarizm</span>
     </div>
   );
 }

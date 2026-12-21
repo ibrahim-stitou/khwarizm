@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandMark } from "@/components/brand/BrandMark";
 import { Command, Sigma, Swords } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
@@ -7,19 +8,14 @@ import { LocaleSwitch, ThemeToggle } from "./Controls";
 import { openPalette } from "./CommandPalette";
 import { XpBadge } from "./XpBadge";
 
-export const REPO_URL = "https://github.com/ibrahim-stitou/structuraflow";
+export const REPO_URL = "https://github.com/ibrahim-stitou/khwarizm";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" aria-label="StructuraFlow" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-      <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
-        <circle cx="5" cy="12" r="3" fill="#3B82F6" />
-        <circle cx="19" cy="5" r="3" fill="#10B981" />
-        <circle cx="19" cy="19" r="3" fill="#F59E0B" />
-        <path d="M8 12 L16 6 M8 12 L16 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity=".6" />
-      </svg>
+    <Link href="/" aria-label="Khwarizm" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
+      <BrandMark className="size-7" />
       <span className={compact ? "hidden lg:inline" : undefined}>
-        Structura<span className="text-active">Flow</span>
+        Khwa<span className="text-active">rizm</span>
       </span>
     </Link>
   );

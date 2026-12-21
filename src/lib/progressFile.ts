@@ -6,6 +6,7 @@ export interface ProgressData {
   predictions: { right: number; total: number };
 }
 
+/** Kept from the project's first name so older progress files still import. */
 export const PROGRESS_FILE_KIND = "structuraflow/progress";
 
 export function serializeProgress(data: ProgressData, now = new Date()): string {

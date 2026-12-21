@@ -1,5 +1,5 @@
 export const en = {
-  brand: { name: "StructuraFlow", tagline: "Data structures you can touch." },
+  brand: { name: "Khwarizm", tagline: "Data structures you can touch." },
   nav: { lab: "Lab", roadmap: "Roadmap", github: "GitHub", search: "Search", language: "Language", theme: "Theme" },
   landing: {
     eyebrow: "Open source · 100% in your browser · EN / FR",
@@ -31,6 +31,7 @@ export const en = {
     levelsTitle: "Three levels per structure",
     categories: { linear: "Linear", tree: "Tree", associative: "Associative", graph: "Graph", string: "Strings", algorithm: "Algorithm" },
     footer: "MIT licensed. Made by learners, for learners.",
+    nameStory: "Why Khwarizm? Al-Khwârizmî, a 9th-century scholar of Baghdad's House of Wisdom, wrote step-by-step methods so clear that his name became the word algorithm, algorithme, خوارزمية",
   },
   lab: {
     operations: "Operations",
@@ -121,7 +122,7 @@ export const en = {
     export: "Export progress",
     import: "Import progress",
     imported: (n: number) => `Progress imported: ${n} missions done.`,
-    invalid: "That file is not a StructuraFlow progress file.",
+    invalid: "That file is not a Khwarizm progress file.",
     note: "Your progress lives in this browser. Export it to keep a copy or move it to another device; importing merges, it never erases.",
   },
   duel: {

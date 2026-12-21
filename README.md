@@ -1,10 +1,14 @@
-# StructuraFlow
+<p align="center"><img src="src/app/icon.svg" width="96" alt="Khwarizm logo: an eight-pointed star holding a small tree"></p>
+
+# Khwarizm · خوارزم
+
+> **Why this name?** Al-Khwârizmî was a 9th-century scholar of Baghdad's House of Wisdom. He wrote step-by-step methods so clear that his name became the word *algorithm* in English, *algorithme* in French and خوارزمية in Arabic. The logo is an eight-pointed star from Arabic geometry, holding a tiny tree: an algorithm unfolding into a data structure.
 
 **Data structures you can touch.** An open-source, 100% in-browser lab where you *play* with data structures instead of reading about them.
 
 **Live:** https://structuraflow-one.vercel.app
 
-**10 structures, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra).
+**10 structures and a sorting lab, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra) → Sorting algorithms.
 
 - ⏪ **Time travel**: every operation becomes a timeline you can play, pause, scrub and rewind (0.5× to 4×).
 - 🧠 **Predict mode**: the lab freezes at key moments and asks *"what happens next?"* before showing you.

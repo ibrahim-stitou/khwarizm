@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getStructure(slug);
   if (!s) return {};
-  const title = `${s.meta.name.en} · StructuraFlow`;
+  const title = `${s.meta.name.en} · Khwarizm`;
   return {
     title: s.meta.name.en,
     description: s.meta.tagline.en,

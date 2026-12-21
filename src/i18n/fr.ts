@@ -1,7 +1,7 @@
 import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
-  brand: { name: "StructuraFlow", tagline: "Des structures de données qu'on touche du doigt." },
+  brand: { name: "Khwarizm", tagline: "Des structures de données qu'on touche du doigt." },
   nav: { lab: "Labo", roadmap: "Feuille de route", github: "GitHub", search: "Rechercher", language: "Langue", theme: "Thème" },
   landing: {
     eyebrow: "Open source · 100 % dans votre navigateur · EN / FR",
@@ -33,6 +33,7 @@ export const fr: Dictionary = {
     levelsTitle: "Trois niveaux par structure",
     categories: { linear: "Linéaire", tree: "Arbre", associative: "Associative", graph: "Graphe", string: "Chaînes", algorithm: "Algorithme" },
     footer: "Sous licence MIT. Fait par des apprenants, pour des apprenants.",
+    nameStory: "Pourquoi Khwarizm ? Al-Khwârizmî, savant de la Maison de la sagesse de Bagdad au IXᵉ siècle, a écrit des méthodes pas à pas si claires que son nom est devenu le mot algorithme, algorithm, خوارزمية",
   },
   lab: {
     operations: "Opérations",
@@ -123,7 +124,7 @@ export const fr: Dictionary = {
     export: "Exporter ma progression",
     import: "Importer une progression",
     imported: (n: number) => `Progression importée : ${n} missions réussies.`,
-    invalid: "Ce fichier n'est pas une progression StructuraFlow.",
+    invalid: "Ce fichier n'est pas une progression Khwarizm.",
     note: "Votre progression est stockée dans ce navigateur. Exportez-la pour la garder ou la passer sur un autre appareil ; l'import fusionne, il n'efface jamais rien.",
   },
   duel: {
