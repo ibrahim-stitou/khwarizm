@@ -11,6 +11,7 @@ import { heap } from "../heap";
 import { inorder, type BstState } from "../bst/logic";
 import { STRUCTURES } from "../registry";
 import { parseSeed } from "@/components/lab/useLab";
+import { mergeProgress, parseProgress, serializeProgress } from "@/lib/progressFile";
 
 /** Runs ops headlessly, exactly like the lab does, and returns state + history. */
 function play(s: AnyStructure, seed: readonly number[], ops: readonly { op: string; arg: OpArg }[]) {
@@ -144,5 +145,26 @@ describe("custom starting values", () => {
       const res = parseSeed(s, s.defaultSeed.join(", "));
       expect(res.ok, s.meta.slug).toBe(true);
     }
+  });
+});
+
+describe("progress file", () => {
+  const sample = { completed: { "bst:plant": "2026-12-01T10:00:00.000Z" }, practice: { bst: 4 }, predictions: { right: 3, total: 5 } };
+  it("round-trips", () => {
+    expect(parseProgress(serializeProgress(sample))).toEqual(sample);
+  });
+  it("rejects foreign files and drops malformed entries", () => {
+    expect(parseProgress("not json")).toBeNull();
+    expect(parseProgress(JSON.stringify({ completed: {} }))).toBeNull();
+    const dirty = JSON.stringify({ kind: "structuraflow/progress", completed: { "bst:plant": "nope", "<script>": "2026-01-01" }, practice: { bst: -2, avl: 3 }, predictions: { right: 9, total: 2 } });
+    expect(parseProgress(dirty)).toEqual({ completed: {}, practice: { avl: 3 }, predictions: { right: 2, total: 2 } });
+  });
+  it("merges without losing work", () => {
+    const other = { completed: { "bst:plant": "2026-11-01T10:00:00.000Z", "avl:rotate": "2026-12-02T10:00:00.000Z" }, practice: { bst: 2, avl: 7 }, predictions: { right: 1, total: 2 } };
+    expect(mergeProgress(sample, other)).toEqual({
+      completed: { "bst:plant": "2026-11-01T10:00:00.000Z", "avl:rotate": "2026-12-02T10:00:00.000Z" },
+      practice: { bst: 4, avl: 7 },
+      predictions: { right: 3, total: 5 },
+    });
   });
 });

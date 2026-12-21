@@ -1,5 +1,6 @@
 "use client";
 
+import { ProgressTransfer } from "@/components/shell/ProgressTransfer";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, Crown, Eye, GitPullRequest, Star } from "lucide-react";
 import Link from "next/link";
@@ -120,6 +121,7 @@ export function LearningPath() {
             );
           })}
         </ol>
+        <ProgressTransfer />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">

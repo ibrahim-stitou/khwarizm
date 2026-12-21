@@ -117,6 +117,13 @@ export const en = {
     contiguous: "Contiguous block",
     scattered: "Scattered heap",
   },
+  transfer: {
+    export: "Export progress",
+    import: "Import progress",
+    imported: (n: number) => `Progress imported: ${n} missions done.`,
+    invalid: "That file is not a StructuraFlow progress file.",
+    note: "Your progress lives in this browser. Export it to keep a copy or move it to another device; importing merges, it never erases.",
+  },
   sheet: {
     nav: "Cheat sheet",
     title: "Big-O cheat sheet",

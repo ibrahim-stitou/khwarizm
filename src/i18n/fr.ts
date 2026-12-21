@@ -119,6 +119,13 @@ export const fr: Dictionary = {
     contiguous: "Bloc contigu",
     scattered: "Tas dispersé",
   },
+  transfer: {
+    export: "Exporter ma progression",
+    import: "Importer une progression",
+    imported: (n: number) => `Progression importée : ${n} missions réussies.`,
+    invalid: "Ce fichier n'est pas une progression StructuraFlow.",
+    note: "Votre progression est stockée dans ce navigateur. Exportez-la pour la garder ou la passer sur un autre appareil ; l'import fusionne, il n'efface jamais rien.",
+  },
   sheet: {
     nav: "Fiche Big-O",
     title: "Fiche récapitulative Big-O",
