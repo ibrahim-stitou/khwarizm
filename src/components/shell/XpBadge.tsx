@@ -14,9 +14,9 @@ export function XpBadge() {
   const { rank, next, progress } = rankOf(xp);
   const title = next ? `${xp} ${t.xp.label} · ${next.min - xp} ${t.xp.label} ${t.xp.toNext} ${l(next.name)}` : `${xp} ${t.xp.label}`;
   return (
-    <div title={title} className="hidden items-center gap-2 rounded-lg border bg-panel px-2.5 py-1 text-xs sm:flex">
+    <div title={title} aria-label={title} className="flex shrink-0 items-center gap-1.5 rounded-lg border bg-panel px-1.5 py-1 text-xs sm:gap-2 sm:px-2.5">
       <span aria-hidden>{rank.emoji}</span>
-      <div className="leading-tight">
+      <div className="hidden leading-tight md:block">
         <div className="font-semibold">{l(rank.name)}</div>
         <div className="h-1 w-16 overflow-hidden rounded-full bg-panel-2">
           <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all" style={{ width: `${Math.round(progress * 100)}%` }} />

@@ -9,16 +9,16 @@ import { XpBadge } from "./XpBadge";
 
 export const REPO_URL = "https://github.com/ibrahim-stitou/structuraflow";
 
-export function Logo() {
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+    <Link href="/" aria-label="StructuraFlow" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
       <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
         <circle cx="5" cy="12" r="3" fill="#3B82F6" />
         <circle cx="19" cy="5" r="3" fill="#10B981" />
         <circle cx="19" cy="19" r="3" fill="#F59E0B" />
         <path d="M8 12 L16 6 M8 12 L16 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity=".6" />
       </svg>
-      <span>
+      <span className={compact ? "hidden lg:inline" : undefined}>
         Structura<span className="text-active">Flow</span>
       </span>
     </Link>
@@ -28,13 +28,13 @@ export function Logo() {
 export function SiteHeader({ children }: { children?: React.ReactNode }) {
   const { t } = useI18n();
   return (
-    <header className="sticky top-0 z-30 border-b bg-bg/80 backdrop-blur-md">
-      <div className="flex h-14 items-center gap-3 px-4">
-        <Logo />
-        <div className="flex flex-1 items-center justify-center gap-2">{children}</div>
+    <header className="sticky top-0 z-30 border-b bg-bg/80 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="flex h-14 items-center gap-1.5 px-2 sm:gap-3 sm:px-4">
+        <Logo compact={Boolean(children)} />
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 sm:gap-2">{children}</div>
         <button
           onClick={openPalette}
-          className="hidden items-center gap-2 rounded-lg border bg-panel px-2.5 py-1.5 text-xs text-muted transition hover:text-fg md:flex"
+          className="hidden shrink-0 items-center gap-2 rounded-lg border bg-panel px-2.5 py-1.5 text-xs text-muted transition hover:text-fg lg:flex"
         >
           {t.nav.search}
           <kbd className="flex items-center gap-0.5 rounded border bg-panel-2 px-1 font-mono text-[10px]">
@@ -44,7 +44,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
         <XpBadge />
         <LocaleSwitch />
         <ThemeToggle />
-        <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label={t.nav.github} className="text-muted hover:text-fg">
+        <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label={t.nav.github} className="hidden text-muted hover:text-fg sm:block">
           <GithubMark className="size-5" />
         </a>
       </div>

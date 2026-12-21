@@ -28,7 +28,7 @@ export function LearningPath() {
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pb-16">
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <h2 className="mb-6 text-3xl font-bold tracking-tight">{t.landing.levelsTitle}</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {LEVELS.map((lv) => {
@@ -45,7 +45,7 @@ export function LearningPath() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-6 pb-20">
+      <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
         <h2 className="text-3xl font-bold tracking-tight">{t.landing.pathTitle}</h2>
         <p className="mt-2 mb-10 max-w-2xl text-muted">{t.landing.pathSubtitle}</p>
 
@@ -68,7 +68,7 @@ export function LearningPath() {
                 initial={{ opacity: 0, x: left ? -16 : 16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                className={cn("relative mb-5 flex items-center pl-14 md:pl-0", left ? "md:flex-row" : "md:flex-row-reverse")}
+                className={cn("relative mb-4 flex items-center pl-12 sm:mb-5 sm:pl-14 md:pl-0", left ? "md:flex-row" : "md:flex-row-reverse")}
               >
                 <span
                   className={cn(
@@ -81,39 +81,39 @@ export function LearningPath() {
                 <Link
                   href={href}
                   className={cn(
-                    "group block w-full rounded-xl border bg-panel p-4 transition hover:border-active/60 hover:bg-panel-2 md:w-[calc(50%-2.5rem)]",
+                    "group block w-full rounded-xl border bg-panel p-3 transition hover:border-active/60 hover:bg-panel-2 sm:p-4 md:w-[calc(50%-2.5rem)]",
                     current && "border-active/60 ring-1 ring-active/30",
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-panel-2">
+                    <div className="hidden size-10 shrink-0 items-center justify-center rounded-lg border bg-panel-2 min-[400px]:flex">
                       <StructureIcon name={s.meta.icon} className={cn("size-5", mastered ? "text-success" : "text-active")} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate font-medium">{l(s.meta.name)}</span>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="font-medium">{l(s.meta.name)}</span>
                         {current && (
-                          <span className="rounded-full bg-active px-2 py-0.5 text-[10px] font-semibold text-white">
+                          <span className="rounded-full bg-active px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-white">
                             {done === 0 ? t.landing.startHere : t.landing.continueHere}
                           </span>
                         )}
                         {mastered && <span className="text-[10px] font-semibold text-success uppercase">{t.landing.mastered}</span>}
                       </div>
-                      <div className="truncate text-xs text-muted">
+                      <div className="line-clamp-2 text-xs text-muted md:line-clamp-1">
                         {t.landing.categories[s.meta.category]} · {l(s.meta.tagline)}
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
                       <span className="flex">
                         {levels.map((p) => (
-                          <Star key={p.level} className={cn("size-4", p.star ? "fill-compare text-compare" : "text-muted/40")} />
+                          <Star key={p.level} className={cn("size-3.5 sm:size-4", p.star ? "fill-compare text-compare" : "text-muted/40")} />
                         ))}
                       </span>
                       <span className="font-mono text-[10px] text-muted">
                         {done}/{s.challenges.length}
                       </span>
                     </div>
-                    <ArrowRight className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-active" />
+                    <ArrowRight className="hidden size-4 shrink-0 text-muted sm:block transition group-hover:translate-x-0.5 group-hover:text-active" />
                   </div>
                 </Link>
               </motion.li>
@@ -122,7 +122,7 @@ export function LearningPath() {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <h2 className="mb-6 flex items-center gap-2 text-xl font-semibold tracking-tight">
           <GitPullRequest className="size-5 text-compare" /> {t.landing.helpWanted}
         </h2>

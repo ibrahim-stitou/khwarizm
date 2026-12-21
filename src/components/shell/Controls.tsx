@@ -12,13 +12,13 @@ export function LocaleSwitch() {
   const setLocale = usePreferences((s) => s.setLocale);
   return (
     <div className="flex items-center rounded-lg border bg-panel p-0.5" role="group" aria-label={t.nav.language}>
-      <Languages className="mx-1.5 size-3.5 text-muted" />
+      <Languages className="mx-1.5 hidden size-3.5 text-muted sm:block" />
       {LOCALES.map((l) => (
         <button
           key={l}
           onClick={() => setLocale(l)}
           aria-pressed={locale === l}
-          className={cn("rounded-md px-2 py-1 text-xs font-semibold uppercase text-muted transition", locale === l && "bg-panel-2 text-fg")}
+          className={cn("rounded-md px-1.5 py-1 text-xs font-semibold uppercase text-muted transition sm:px-2", locale === l && "bg-panel-2 text-fg")}
         >
           {l}
         </button>
@@ -55,12 +55,13 @@ export function ModeToggle() {
           key={value}
           onClick={() => setMode(value)}
           aria-pressed={mode === value}
+          title={label}
           className={cn(
-            "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-muted transition",
+            "flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted transition sm:px-2.5 sm:py-1",
             mode === value && "bg-panel-2 text-fg",
           )}
         >
-          <Icon className="size-3.5" /> <span className="hidden sm:inline">{label}</span>
+          <Icon className="size-3.5" aria-hidden /> <span className="sr-only xl:not-sr-only">{label}</span>
         </button>
       ))}
     </div>
@@ -81,7 +82,7 @@ export function PredictToggle() {
         predict ? "border-active/50 bg-active/10 text-active" : "bg-panel text-muted",
       )}
     >
-      <Brain className="size-3.5" /> <span className="hidden md:inline">{t.modes.predict}</span>
+      <Brain className="size-3.5" aria-hidden /> <span className="sr-only xl:not-sr-only">{t.modes.predict}</span>
     </button>
   );
 }

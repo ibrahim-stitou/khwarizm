@@ -34,7 +34,7 @@ export function HeroPlayground() {
           <span className="size-2.5 rounded-full bg-compare/70" />
           <span className="size-2.5 rounded-full bg-success/70" />
         </div>
-        <span className="text-xs text-muted">{t.landing.tryIt}</span>
+        <span className="truncate px-2 text-xs text-muted">{t.landing.tryIt}</span>
         <button
           onClick={() => setMode(mode === "engineer" ? "analogy" : "engineer")}
           className="flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] text-muted hover:text-fg"
@@ -44,7 +44,7 @@ export function HeroPlayground() {
         </button>
       </div>
 
-      <div className="dot-grid relative h-[340px]">
+      <div className="dot-grid relative h-[260px] sm:h-[340px]">
         <PredictionCard messages={stack.messages} />
         {scene && (
           <StructureCanvas scene={scene} mode={mode} locale={locale} terms={stack.terms} glyph={stack.analogy.glyph} interactive={false} className="p-3" />
