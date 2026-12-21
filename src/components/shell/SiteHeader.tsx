@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { LocaleSwitch, ThemeToggle } from "./Controls";
 import { openPalette } from "./CommandPalette";
+import { XpBadge } from "./XpBadge";
 
 export const REPO_URL = "https://github.com/ibrahim-stitou/structuraflow";
 
@@ -40,6 +41,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
             <Command className="size-3" />K
           </kbd>
         </button>
+        <XpBadge />
         <LocaleSwitch />
         <ThemeToggle />
         <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label={t.nav.github} className="text-muted hover:text-fg">

@@ -1,23 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Brain, Code2, Gauge, History, Lock, Sparkles, Swords } from "lucide-react";
+import { ArrowRight, Brain, Code2, Gauge, History, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { HeroPlayground } from "@/components/landing/HeroPlayground";
-import { iconFor } from "@/components/shell/icons";
+import { LearningPath } from "@/components/landing/LearningPath";
 import { GithubMark, REPO_URL, SiteHeader } from "@/components/shell/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
-import { ROADMAP, STRUCTURES } from "@/structures/registry";
-import { useProgress } from "@/store/progress";
 
 const PILLAR_ICONS = [History, Brain, Code2, Gauge, Sparkles, Swords];
 const PILLAR_COLORS = ["text-active", "text-compare", "text-active", "text-success", "text-compare", "text-danger"];
 
 export default function Landing() {
-  const { t, l } = useI18n();
-  const completed = useProgress((s) => s.completed);
-  const available = new Set(STRUCTURES.map((s) => s.meta.slug));
+  const { t } = useI18n();
 
   return (
     <div className="min-h-dvh">
@@ -75,43 +71,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="mb-10 text-3xl font-bold tracking-tight">{t.landing.roadmapTitle}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[...STRUCTURES.map((s) => ({ slug: s.meta.slug, name: s.meta.name, icon: s.meta.icon, category: s.meta.category, challenges: s.challenges.map((c) => c.id) })), ...ROADMAP.filter((r) => !available.has(r.slug)).map((r) => ({ ...r, challenges: [] as string[] }))].map((s) => {
-            const Icon = iconFor(s.icon);
-            const live = available.has(s.slug);
-            const done = s.challenges.filter((c) => completed[c]).length;
-            const card = (
-              <div className={`group flex items-center gap-4 rounded-xl border bg-panel p-4 transition ${live ? "hover:border-active/60 hover:bg-panel-2" : "opacity-55"}`}>
-                <div className="flex size-10 items-center justify-center rounded-lg border bg-panel-2">
-                  <Icon className={`size-5 ${live ? "text-active" : "text-muted"}`} />
-                </div>
-                <div className="flex-1">
-                  <div className="font-medium">{l(s.name)}</div>
-                  <div className="text-xs text-muted capitalize">{s.category}</div>
-                </div>
-                {live ? (
-                  <span className="font-mono text-xs text-success">
-                    {done}/{s.challenges.length} ★
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-1 text-xs text-muted">
-                    <Lock className="size-3" /> {t.landing.soon}
-                  </span>
-                )}
-              </div>
-            );
-            return live ? (
-              <Link key={s.slug} href={`/lab/${s.slug}/`}>
-                {card}
-              </Link>
-            ) : (
-              <div key={s.slug}>{card}</div>
-            );
-          })}
-        </div>
-      </section>
+      <LearningPath />
 
       <footer className="border-t py-8 text-center text-sm text-muted">{t.landing.footer}</footer>
     </div>
