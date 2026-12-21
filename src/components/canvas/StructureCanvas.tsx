@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, type Transition } from "framer-motion";
 import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import type { Locale, Scene, SceneNode, ScenePointer, Term, Tone, ViewMode } from "@/engine/types";
 import { TONE_COLOR } from "@/lib/utils";
 
@@ -94,6 +94,8 @@ const clampK = (k: number) => Math.min(3, Math.max(0.5, k));
  * Mouse: ctrl+wheel zooms, drag pans. Touch: pinch zooms, drag pans once zoomed in.
  */
 export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation, interactive = true, className }: CanvasProps) {
+  // Unique per canvas: two canvases on one page (Duel mode) must not share filter ids.
+  const glowId = `glow${useId().replace(/:/g, "")}`;
   const nodeMap = useMemo(() => new Map(scene.nodes.map((n) => [n.id, n])), [scene.nodes]);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -159,7 +161,7 @@ export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation,
               <path d="M0,0 L10,5 L0,10 z" fill={TONE_COLOR[tone]} />
             </marker>
           ))}
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <filter id={glowId} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="4" result="b" />
             <feMerge>
               <feMergeNode in="b" />
@@ -199,7 +201,7 @@ export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation,
 
           <AnimatePresence>
             {scene.nodes.map((n) => (
-              <NodeShape key={n.id} node={n} mode={mode} glyph={glyph} />
+              <NodeShape key={n.id} node={n} mode={mode} glyph={glyph} glowId={glowId} />
             ))}
           </AnimatePresence>
 
@@ -232,7 +234,7 @@ export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation,
   );
 }
 
-function NodeShape({ node, mode, glyph }: { node: SceneNode; mode: ViewMode; glyph?: string }) {
+function NodeShape({ node, mode, glyph, glowId }: { node: SceneNode; mode: ViewMode; glyph?: string; glowId: string }) {
   const { w, h } = sizeOf(node);
   const color = TONE_COLOR[node.tone];
   const isSlot = node.label === "";
@@ -246,7 +248,7 @@ function NodeShape({ node, mode, glyph }: { node: SceneNode; mode: ViewMode; gly
       animate={{ x: node.x, y: node.y, opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.4, y: node.y - 30, transition: { duration: 0.35 } }}
       transition={SPRING}
-      filter={node.tone === "active" ? "url(#glow)" : undefined}
+      filter={node.tone === "active" ? `url(#${glowId})` : undefined}
     >
       {node.shape === "circle" ? (
         <motion.circle r={w / 2} animate={{ stroke: color, fill }} fillOpacity={node.tone === "idle" ? 1 : 0.16} strokeWidth={2} />
