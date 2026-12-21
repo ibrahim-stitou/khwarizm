@@ -1,7 +1,7 @@
 /*
- * Khwarizm service worker. Built by scripts/build-sw.mjs after `next build`,
- * which fills in VERSION (a content hash) and ASSETS (every exported page and
- * file), so the whole site works offline.
+ * Khwarizm service worker, served at /sw.js by src/app/sw.js/route.ts, which
+ * fills in VERSION (a hash of the build) and ASSETS (every page and build file)
+ * at build time, so the whole site works offline.
  */
 const VERSION = "__VERSION__";
 const CACHE = `khwarizm-${VERSION}`;
