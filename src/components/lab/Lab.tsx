@@ -2,7 +2,7 @@
 
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
-import { RotateCcw, Share2, Shuffle } from "lucide-react";
+import { ListPlus, RotateCcw, Share2, Shuffle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { StructureCanvas } from "@/components/canvas/StructureCanvas";
@@ -26,6 +26,7 @@ import { usePreferences } from "@/store/preferences";
 import { useProgress } from "@/store/progress";
 import { MissionBoard, MissionCard } from "./Missions";
 import { OperationPanel } from "./OperationPanel";
+import { SeedForm } from "./SeedForm";
 import { ScenePanels } from "./ScenePanels";
 import { randomSeed, useLab } from "./useLab";
 
@@ -68,6 +69,7 @@ export function Lab({ structure }: { structure: AnyStructure }) {
   /** Correct predictions count when the mission started: missions only count new ones. */
   const predictedBase = useRef(0);
   const demoToken = useRef(0);
+  const [building, setBuilding] = useState(false);
   const stage = useRef<HTMLElement>(null);
   usePlaybackClock();
   usePlaybackKeys();
@@ -240,6 +242,18 @@ export function Lab({ structure }: { structure: AnyStructure }) {
             <div className="mb-2 flex items-center justify-between">
               <h2 className="text-xs font-semibold tracking-wide text-muted uppercase">{t.lab.history}</h2>
               <div className="flex gap-1">
+                {structure.customSeed !== false && (
+                  <Button
+                    variant={building ? "outline" : "ghost"}
+                    size="icon-sm"
+                    title={t.lab.build}
+                    aria-label={t.lab.build}
+                    aria-expanded={building}
+                    onClick={() => setBuilding((b) => !b)}
+                  >
+                    <ListPlus />
+                  </Button>
+                )}
                 <Button variant="ghost" size="icon-sm" title={t.lab.random} aria-label={t.lab.random} onClick={() => leaveChallenge(randomSeed(structure))}>
                   <Shuffle />
                 </Button>
@@ -265,6 +279,17 @@ export function Lab({ structure }: { structure: AnyStructure }) {
                 </span>
               ))}
             </div>
+            {building && structure.customSeed !== false && (
+              <SeedForm
+                key={`${structure.meta.slug}:${lab.seed.join(",")}`}
+                structure={structure}
+                current={lab.seed}
+                onBuild={(seed) => {
+                  leaveChallenge(seed);
+                  revealStage();
+                }}
+              />
+            )}
           </section>
 
           <div className="order-10 xl:order-none">

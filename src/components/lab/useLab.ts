@@ -99,6 +99,25 @@ export function useLab(structure: AnyStructure, initialSeed: readonly number[]) 
   return { ...snap, size: structure.size(snap.state), run, reset, getSnapshot };
 }
 
+/** Parse "8, 3, 10 1" into seed values. Returns an error key when the input can't be used. */
+export function parseSeed(
+  structure: AnyStructure,
+  text: string,
+): { ok: true; seed: number[] } | { ok: false; error: "empty" | "number" | "range" | "tooMany" } {
+  const parts = text.split(/[\s,;]+/).filter(Boolean);
+  if (parts.length === 0) return { ok: false, error: "empty" };
+  const { valueMin, valueMax, maxSize } = structure.limits;
+  const seed: number[] = [];
+  for (const p of parts) {
+    if (!/^-?\d+$/.test(p)) return { ok: false, error: "number" };
+    const v = Number(p);
+    if (v < valueMin || v > valueMax) return { ok: false, error: "range" };
+    seed.push(v);
+  }
+  if (seed.length > maxSize) return { ok: false, error: "tooMany" };
+  return { ok: true, seed };
+}
+
 export function randomSeed(structure: AnyStructure, count = 4): number[] {
   const { valueMin, valueMax } = structure.limits;
   return Array.from({ length: count }, () => valueMin + Math.floor(Math.random() * (valueMax - valueMin + 1)));

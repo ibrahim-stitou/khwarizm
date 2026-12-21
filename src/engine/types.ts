@@ -288,6 +288,8 @@ export interface StructureModule<S> {
   readonly limits: { readonly maxSize: number; readonly valueMin: number; readonly valueMax: number };
   /** Default value typed in the operation panel (number or text). */
   readonly sampleArg?: OpArg;
+  /** Whether learners may type their own starting values (false when the seed indexes a preset). Default true. */
+  readonly customSeed?: boolean;
   /** Build the structure from seed values (deep links, challenges, "random"). */
   create(seed: readonly number[]): S;
   size(state: S): number;

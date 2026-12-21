@@ -39,6 +39,15 @@ export const en = {
     reset: "Reset",
     share: "Share",
     copied: "Link copied!",
+    build: "Your values",
+    buildGo: "Build",
+    buildHint: (min: number, max: number, size: number) => `Up to ${size} numbers between ${min} and ${max}, in insertion order.`,
+    seedError: {
+      empty: "Type at least one number.",
+      number: "Only whole numbers, separated by commas or spaces.",
+      range: (min: number, max: number) => `Each value must be between ${min} and ${max}.`,
+      tooMany: (max: number) => `At most ${max} values here.`,
+    },
     lesson: "Lesson",
     keyIdeas: "Key ideas",
     pitfalls: "Pitfalls",
@@ -113,7 +122,9 @@ export const en = {
 
 type Widen<T> = T extends string
   ? string
-  : T extends readonly (infer U)[]
+  : T extends (...args: infer A) => string
+    ? (...args: A) => string
+    : T extends readonly (infer U)[]
     ? readonly Widen<U>[]
     : { readonly [K in keyof T]: Widen<T[K]> };
 

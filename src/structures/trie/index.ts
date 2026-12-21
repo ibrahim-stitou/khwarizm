@@ -194,6 +194,7 @@ export const trie = defineStructure<TrieState>({
     difficulty: 2,
     icon: "Type",
   },
+  customSeed: false,
   limits: { maxSize: MAX_NODES, valueMin: 0, valueMax: DICTIONARY.length - 1 },
   defaultSeed: [idx("car"), idx("card"), idx("cat"), idx("do"), idx("dog"), idx("tea"), idx("ten")],
   sampleArg: "care",

@@ -224,6 +224,7 @@ export const graph = defineStructure<GraphState>({
     difficulty: 3,
     icon: "Share2",
   },
+  customSeed: false,
   limits: { maxSize: 7, valueMin: 0, valueMax: MAPS.length - 1 },
   defaultSeed: [0],
   sampleArg: "A",

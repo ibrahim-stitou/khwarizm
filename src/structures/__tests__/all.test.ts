@@ -10,6 +10,7 @@ import { createHeap, isHeap, type HeapState } from "../heap/logic";
 import { heap } from "../heap";
 import { inorder, type BstState } from "../bst/logic";
 import { STRUCTURES } from "../registry";
+import { parseSeed } from "@/components/lab/useLab";
 
 /** Runs ops headlessly, exactly like the lab does, and returns state + history. */
 function play(s: AnyStructure, seed: readonly number[], ops: readonly { op: string; arg: OpArg }[]) {
@@ -124,5 +125,24 @@ describe("deep links", () => {
       { op: "search", arg: "care" },
       { op: "pop", arg: null },
     ]);
+  });
+});
+
+describe("custom starting values", () => {
+  it("parses commas, spaces and semicolons", () => {
+    expect(parseSeed(bst, "8, 3 10;1")).toEqual({ ok: true, seed: [8, 3, 10, 1] });
+  });
+  it("rejects junk, out-of-range and oversize input", () => {
+    expect(parseSeed(bst, "  ")).toEqual({ ok: false, error: "empty" });
+    expect(parseSeed(bst, "8, x")).toEqual({ ok: false, error: "number" });
+    expect(parseSeed(bst, String(bst.limits.valueMax + 1))).toEqual({ ok: false, error: "range" });
+    const many = Array.from({ length: bst.limits.maxSize + 1 }, () => bst.limits.valueMin).join(",");
+    expect(parseSeed(bst, many)).toEqual({ ok: false, error: "tooMany" });
+  });
+  it("every structure that allows custom values can build from its own default seed text", () => {
+    for (const s of STRUCTURES.filter((x) => x.customSeed !== false)) {
+      const res = parseSeed(s, s.defaultSeed.join(", "));
+      expect(res.ok, s.meta.slug).toBe(true);
+    }
   });
 });
