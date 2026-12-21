@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandMark } from "@/components/brand/BrandMark";
+import { InstallCard } from "@/components/shell/InstallApp";
 import { motion } from "framer-motion";
 import { ArrowRight, Brain, Code2, Gauge, History, Sigma, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
@@ -83,6 +84,9 @@ export default function Landing() {
           <Sigma className="size-4" />
           {t.sheet.title}
         </Link>
+        <div className="my-3">
+          <InstallCard />
+        </div>
         <p className="mt-3 flex max-w-xl items-start gap-2 text-left text-xs leading-relaxed">
           <BrandMark className="mt-0.5 size-5 shrink-0 text-fg" />
           <span>{t.landing.nameStory}</span>

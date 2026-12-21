@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { LocaleSwitch, ThemeToggle } from "./Controls";
 import { openPalette } from "./CommandPalette";
+import { InstallButton } from "./InstallApp";
 import { XpBadge } from "./XpBadge";
 
 export const REPO_URL = "https://github.com/ibrahim-stitou/khwarizm";
@@ -55,6 +56,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <Sigma className="size-4" />
           <span className="hidden xl:inline">{t.sheet.nav}</span>
         </Link>
+        <InstallButton />
         <XpBadge />
         <LocaleSwitch />
         <ThemeToggle />

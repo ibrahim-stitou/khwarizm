@@ -118,6 +118,15 @@ export const en = {
     contiguous: "Contiguous block",
     scattered: "Scattered heap",
   },
+  install: {
+    short: "Install",
+    button: "Install the app",
+    title: "Take Khwarizm with you",
+    lead: "Install it like an app: icon on your home screen, full screen, and it works offline. Free, no store, no account.",
+    ios: "On iPhone or iPad: tap Share in Safari, then Add to Home Screen.",
+    installed: "Installed. Khwarizm works offline on this device.",
+    other: "Open this site in Chrome or Edge (computer, Android) or Safari (iPhone) to install it.",
+  },
   transfer: {
     export: "Export progress",
     import: "Import progress",

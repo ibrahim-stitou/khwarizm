@@ -120,6 +120,15 @@ export const fr: Dictionary = {
     contiguous: "Bloc contigu",
     scattered: "Tas dispersé",
   },
+  install: {
+    short: "Installer",
+    button: "Installer l'app",
+    title: "Emportez Khwarizm partout",
+    lead: "Installez-la comme une application : icône sur l'écran d'accueil, plein écran, et elle fonctionne hors ligne. Gratuit, sans store, sans compte.",
+    ios: "Sur iPhone ou iPad : touchez Partager dans Safari, puis Sur l'écran d'accueil.",
+    installed: "Installée. Khwarizm fonctionne hors ligne sur cet appareil.",
+    other: "Ouvrez ce site dans Chrome ou Edge (ordinateur, Android) ou Safari (iPhone) pour l'installer.",
+  },
   transfer: {
     export: "Exporter ma progression",
     import: "Importer une progression",
