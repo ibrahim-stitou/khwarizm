@@ -29,7 +29,7 @@ export const en = {
     mastered: "Mastered",
     helpWanted: "Help wanted: build the next one",
     levelsTitle: "Three levels per structure",
-    categories: { linear: "Linear", tree: "Tree", associative: "Associative", graph: "Graph", string: "Strings" },
+    categories: { linear: "Linear", tree: "Tree", associative: "Associative", graph: "Graph", string: "Strings", algorithm: "Algorithm" },
     footer: "MIT licensed. Made by learners, for learners.",
   },
   lab: {

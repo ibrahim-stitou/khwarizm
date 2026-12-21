@@ -269,7 +269,7 @@ export interface Lesson {
   readonly realWorld: readonly LocalizedText[];
 }
 
-export type Category = "linear" | "tree" | "associative" | "graph" | "string";
+export type Category = "linear" | "tree" | "associative" | "graph" | "string" | "algorithm";
 
 export interface StructureMeta {
   readonly slug: string;

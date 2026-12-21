@@ -31,7 +31,7 @@ export const fr: Dictionary = {
     mastered: "Maîtrisé",
     helpWanted: "Contributions bienvenues : construisez la suivante",
     levelsTitle: "Trois niveaux par structure",
-    categories: { linear: "Linéaire", tree: "Arbre", associative: "Associative", graph: "Graphe", string: "Chaînes" },
+    categories: { linear: "Linéaire", tree: "Arbre", associative: "Associative", graph: "Graphe", string: "Chaînes", algorithm: "Algorithme" },
     footer: "Sous licence MIT. Fait par des apprenants, pour des apprenants.",
   },
   lab: {

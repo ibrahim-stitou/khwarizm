@@ -8,6 +8,7 @@ import { hashTable } from "./hash-table";
 import { heap } from "./heap";
 import { linkedList } from "./linked-list";
 import { queue } from "./queue";
+import { sorting } from "./sorting";
 import { stack } from "./stack";
 import { trie } from "./trie";
 
@@ -15,7 +16,7 @@ import { trie } from "./trie";
  * The single list contributors touch: import your module and add it here.
  * Sorted by `meta.order`, which is the recommended learning path.
  */
-export const STRUCTURES: readonly AnyStructure[] = [dynamicArray, stack, queue, linkedList, hashTable, bst, heap, avl, trie, graph].sort(
+export const STRUCTURES: readonly AnyStructure[] = [dynamicArray, stack, queue, linkedList, hashTable, bst, heap, avl, trie, graph, sorting].sort(
   (a, b) => a.meta.order - b.meta.order,
 );
 

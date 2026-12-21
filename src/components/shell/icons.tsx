@@ -1,6 +1,7 @@
 import {
   ArrowRightLeft,
   Boxes,
+  ChartColumnIncreasing,
   GitFork,
   Hash,
   Layers,
@@ -19,6 +20,7 @@ import { createElement } from "react";
 /** Structures reference icons by name so their modules stay React-free. */
 const ICONS: Record<string, LucideIcon> = {
   ArrowRightLeft,
+  ChartColumnIncreasing,
   GitFork,
   Hash,
   Layers,
