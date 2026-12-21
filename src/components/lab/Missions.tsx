@@ -1,0 +1,248 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Check, Eye, Lightbulb, Lock, RotateCcw, Square, Star, Target } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import type { AnyStructure, OpaqueState } from "@/engine/define";
+import { LEVEL_XP, LEVELS, type Challenge, type Level } from "@/engine/types";
+import { useI18n } from "@/i18n";
+import { cn } from "@/lib/utils";
+import { levelProgress, nextMission } from "@/lib/xp";
+import { nextStructure } from "@/structures/registry";
+
+const LEVEL_COLOR: Record<Level, string> = { 1: "text-success border-success/40", 2: "text-active border-active/40", 3: "text-compare border-compare/40" };
+
+export function LevelBadge({ level }: { level: Level }) {
+  const { t } = useI18n();
+  return <span className={cn("rounded border px-1 text-[10px] font-semibold whitespace-nowrap", LEVEL_COLOR[level])}>{t.lab.levels[level - 1]}</span>;
+}
+
+/** The active mission, front and centre: goal, hint on demand, "Show me", and what comes next. */
+export function MissionCard({
+  structure,
+  challenge,
+  done,
+  demoing,
+  completed,
+  onShowMe,
+  onStop,
+  onStart,
+  onRetry,
+}: {
+  structure: AnyStructure;
+  challenge: Challenge<OpaqueState> | undefined;
+  done: boolean;
+  demoing: boolean;
+  completed: Readonly<Record<string, string>>;
+  onShowMe(): void;
+  onStop(): void;
+  onStart(id: string): void;
+  onRetry(): void;
+}) {
+  const { t, l } = useI18n();
+  const [hintFor, setHintFor] = useState<string | null>(null);
+  const upcoming = nextMission(structure, completed);
+  const after = nextStructure(structure.meta.slug);
+
+  if (!challenge) {
+    return (
+      <section className="rounded-xl border border-dashed bg-panel/60 p-4">
+        <h2 className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted uppercase">
+          <Target className="size-3.5" /> {t.lab.mission}
+        </h2>
+        {upcoming ? (
+          <>
+            <p className="text-sm text-muted">{t.lab.noMission}</p>
+            <button onClick={() => onStart(upcoming.id)} className="mt-3 flex w-full items-center gap-2 rounded-lg border bg-panel-2 p-2.5 text-left text-sm transition hover:border-active/60">
+              <span className="text-xs text-muted">{t.lab.nextUp}</span>
+              <span className="flex-1 font-medium">{l(upcoming.title)}</span>
+              <LevelBadge level={upcoming.level} />
+              <ArrowRight className="size-4 text-active" />
+            </button>
+          </>
+        ) : (
+          <AllDone after={after} />
+        )}
+      </section>
+    );
+  }
+
+  const showHint = hintFor === challenge.id;
+  return (
+    <motion.section
+      key={challenge.id}
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      className={cn("rounded-xl border p-4", done ? "border-success/50 bg-success/5" : "border-active/50 bg-active/5")}
+    >
+      <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
+        <Target className={cn("size-3.5", done ? "text-success" : "text-active")} />
+        <span className={done ? "text-success" : "text-active"}>{done ? t.lab.missionDoneShort : t.lab.mission}</span>
+        <span className="ml-auto">
+          <LevelBadge level={challenge.level} />
+        </span>
+      </div>
+      <h3 className="font-semibold">{l(challenge.title)}</h3>
+      <p className="mt-1 text-sm">{l(challenge.goal)}</p>
+
+      <AnimatePresence>
+        {showHint && (
+          <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="mt-2 flex gap-1.5 overflow-hidden text-xs text-compare">
+            <Lightbulb className="size-3.5 shrink-0" /> {l(challenge.hint)}
+          </motion.p>
+        )}
+      </AnimatePresence>
+      {demoing && <p className="mt-2 animate-pulse text-xs text-active">{t.lab.demoRunning}</p>}
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        {done ? (
+          <>
+            {upcoming ? (
+              <Button size="sm" variant="primary" onClick={() => onStart(upcoming.id)}>
+                {t.lab.nextMission} <ArrowRight />
+              </Button>
+            ) : (
+              after && (
+                <Button asChild size="sm" variant="primary">
+                  <Link href={`/lab/${after.meta.slug}/`}>
+                    {t.lab.nextStructure}: {l(after.meta.name)} <ArrowRight />
+                  </Link>
+                </Button>
+              )
+            )}
+            <Button size="sm" variant="ghost" onClick={onRetry} aria-label={t.lab.reset}>
+              <RotateCcw />
+            </Button>
+          </>
+        ) : (
+          <>
+            {!showHint && (
+              <Button size="sm" variant="outline" onClick={() => setHintFor(challenge.id)}>
+                <Lightbulb /> {t.lab.showHint}
+              </Button>
+            )}
+            {challenge.demo &&
+              (demoing ? (
+                <Button size="sm" variant="outline" onClick={onStop}>
+                  <Square /> {t.lab.stop}
+                </Button>
+              ) : (
+                <Button size="sm" variant="outline" onClick={onShowMe}>
+                  <Eye /> {t.lab.showMe}
+                </Button>
+              ))}
+            <Button size="sm" variant="ghost" onClick={onRetry} aria-label={t.lab.reset} title={t.lab.reset}>
+              <RotateCcw />
+            </Button>
+          </>
+        )}
+      </div>
+    </motion.section>
+  );
+}
+
+function AllDone({ after }: { after: AnyStructure | undefined }) {
+  const { t, l } = useI18n();
+  return (
+    <div>
+      <p className="text-sm text-success">{t.lab.allDone}</p>
+      {after && (
+        <Button asChild size="sm" variant="primary" className="mt-3">
+          <Link href={`/lab/${after.meta.slug}/`}>
+            {t.lab.nextStructure}: {l(after.meta.name)} <ArrowRight />
+          </Link>
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/** Missions grouped by level, as tabs. Later levels are "soft locked": playable, but flagged. */
+export function MissionBoard({
+  structure,
+  activeId,
+  completed,
+  onStart,
+}: {
+  structure: AnyStructure;
+  activeId: string | null;
+  completed: Readonly<Record<string, string>>;
+  onStart(id: string): void;
+}) {
+  const { t, l } = useI18n();
+  const progress = levelProgress(structure, completed);
+  const active = structure.challenges.find((c) => c.id === activeId);
+  const [picked, setPicked] = useState<Level | null>(null);
+  const level: Level = picked ?? active?.level ?? nextMission(structure, completed)?.level ?? 1;
+  const prev = progress[level - 2];
+  const locked = level > 1 && prev !== undefined && !prev.star;
+  const missions = structure.challenges.filter((c) => c.level === level);
+
+  return (
+    <section className="rounded-xl border bg-panel p-4">
+      <h2 className="mb-3 flex items-center justify-between text-xs font-semibold tracking-wide text-muted uppercase">
+        <span>{t.lab.missions}</span>
+        <span className="flex gap-0.5">
+          {progress.map((p) => (
+            <Star key={p.level} className={cn("size-3.5", p.star ? "fill-compare text-compare" : "text-muted/50")} />
+          ))}
+        </span>
+      </h2>
+
+      <div role="tablist" className="mb-3 grid grid-cols-3 gap-1 rounded-lg bg-panel-2 p-1">
+        {LEVELS.map((lv) => {
+          const p = progress[lv - 1];
+          return (
+            <button
+              key={lv}
+              role="tab"
+              aria-selected={lv === level}
+              onClick={() => setPicked(lv)}
+              className={cn("rounded-md px-1 py-1.5 text-xs transition", lv === level ? "bg-panel font-semibold shadow" : "text-muted hover:text-fg")}
+            >
+              <div>{t.lab.levels[lv - 1]}</div>
+              <div className="font-mono text-[10px] opacity-70">
+                {p?.done ?? 0}/{p?.total ?? 0}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      <p className="mb-3 text-xs text-muted">{t.lab.levelBlurbs[level - 1]}</p>
+      {locked && (
+        <p className="mb-3 flex items-center gap-1.5 rounded-md border border-dashed px-2 py-1.5 text-xs text-muted">
+          <Lock className="size-3" /> {t.lab.recommended}
+        </p>
+      )}
+
+      <ul className="space-y-2">
+        {missions.map((c) => {
+          const done = Boolean(completed[c.id]);
+          const isActive = c.id === activeId;
+          return (
+            <li key={c.id}>
+              <button
+                onClick={() => onStart(c.id)}
+                className={cn(
+                  "flex w-full items-start gap-2 rounded-lg border p-2.5 text-left transition hover:border-active/60",
+                  isActive && "border-active/60 bg-active/5",
+                  locked && !done && "opacity-60",
+                )}
+              >
+                <span className={cn("mt-0.5 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border px-1 font-mono text-[10px]", done ? "border-success bg-success/15 text-success" : "text-muted")}>
+                  {done ? <Check className="size-3" /> : `+${LEVEL_XP[c.level]}`}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{l(c.title)}</span>
+                  <span className="block text-xs text-muted">{l(c.goal)}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

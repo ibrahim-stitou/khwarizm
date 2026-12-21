@@ -93,7 +93,10 @@ export function useLab(structure: AnyStructure, initialSeed: readonly number[]) 
     [apply, commit, structure],
   );
 
-  return { ...snap, size: structure.size(snap.state), run, reset };
+  /** Latest snapshot, for callbacks that run outside React's render (subscriptions, timers). */
+  const getSnapshot = useCallback(() => live.current, []);
+
+  return { ...snap, size: structure.size(snap.state), run, reset, getSnapshot };
 }
 
 export function randomSeed(structure: AnyStructure, count = 4): number[] {
