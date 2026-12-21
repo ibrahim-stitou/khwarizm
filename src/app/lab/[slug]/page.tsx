@@ -17,7 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: s.meta.name.en,
     description: s.meta.tagline.en,
-    openGraph: { type: "website", title, description: s.meta.tagline.en, url: `/lab/${slug}/` },
+    openGraph: {
+      type: "website",
+      title,
+      description: s.meta.tagline.en,
+      url: `/lab/${slug}/`,
+      images: [{ url: `/og/${slug}.png`, width: 1200, height: 630, alt: s.meta.name.en }],
+    },
     twitter: { card: "summary_large_image", title, description: s.meta.tagline.en },
   };
 }

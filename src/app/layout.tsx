@@ -12,7 +12,12 @@ export const metadata: Metadata = {
   title: { default: "StructuraFlow: data structures you can touch", template: "%s · StructuraFlow" },
   description:
     "Open-source, in-browser lab to master data structures with time-travel flow diagrams, live code tracing, a real cost meter and challenges. English & French.",
-  openGraph: { type: "website", title: "StructuraFlow", description: "Stop reading about data structures. Start playing with them." },
+  openGraph: {
+    type: "website",
+    title: "StructuraFlow",
+    description: "Stop reading about data structures. Start playing with them.",
+    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "StructuraFlow" }],
+  },
 };
 
 export const viewport: Viewport = {
