@@ -2,13 +2,19 @@
 
 **Data structures you can touch.** An open-source, 100% in-browser lab where you *play* with data structures instead of reading about them.
 
+**Live:** https://structuraflow-one.vercel.app
+
+**10 structures, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra).
+
 - ⏪ **Time travel**: every operation becomes a timeline you can play, pause, scrub and rewind (0.5× to 4×).
 - 🧠 **Predict mode**: the lab freezes at key moments and asks *"what happens next?"* before showing you.
 - 🧾 **Code in sync**: the exact executing line lights up in Pseudocode, TypeScript, Python or Java.
 - 📈 **Real cost meter**: counts reads, writes, comparisons and allocations live, plus a per-operation chart that makes *amortized* visible.
 - 🧮 **Memory strip**: a mini RAM bar showing contiguous blocks vs scattered heap allocations.
 - 🥞 **Two lenses**: *Analogy* (pancakes, coffee lines, coat checks) or *Engineer* (addresses, buffers, structs).
-- 🏆 **Challenges**: "break it" missions (overflow, underflow, worst cases), tracked locally.
+- 🎯 **Three levels per structure**: *Discover* (guided, with a "Show me" demo), *Understand* (predict before you see), *Master* (break it, hit the worst case). Six missions per structure, 60 in total.
+- ⭐ **XP & ranks**: missions and correct predictions earn XP, from 🌱 Novice to 🌌 Legend, and the landing page draws your progress as a metro line.
+- 🪟 **Live side views**: the BFS queue, the DFS stack, Dijkstra's distance table, a hash table's load factor, traversal output...
 - 🔗 **Deep links**: `/lab/stack/?seed=3,8&ops=push:5,pop` reproduces an exact state for students.
 - 🌍 **English & Français**, dark & light themes, `Ctrl/⌘ + K` command palette.
 
@@ -93,10 +99,10 @@ Because steps are plain data, time travel, scrubbing, sharing, testing and multi
    rec.snap(myScene(state, { tones: { [node.id]: "compare" } }), "check", msg("insert.compare", { a, b }));
    return { state: next, steps: rec.steps, outcome: "inserted" };
    ```
-   Fill `content.ts` (every caption in **EN and FR**), `code.ts` (mark lines with `@@anchor`), and add a few challenges in `index.ts`.
-3. **Register it.** Add your module to `STRUCTURES` in `src/structures/registry.ts` (and remove it from `ROADMAP`). The lab page, command palette and landing cards appear automatically.
+   Fill `content.ts` (every caption in **EN and FR**), `code.ts` (mark lines with `@@anchor`), and add missions in `index.ts`: two per level (`level: 1 | 2 | 3`), with a `demo` for level 1 so the "Show me" button can play it.
+3. **Register it.** Add your module to `STRUCTURES` in `src/structures/registry.ts` with a `meta.order` (its place on the learning path), and remove it from `ROADMAP`. The lab page, command palette and learning path appear automatically.
 
-Then add a test next to it (see `stack.test.ts`: it checks that every caption key and code anchor used by steps exists) and open a PR.
+`src/structures/__tests__/all.test.ts` then checks your module for free: every caption exists in EN and FR, every op has code, every "Show me" demo really solves its mission, and no mission starts already solved. Add invariant tests for your own logic and open a PR.
 
 **Guidelines:** keep modules React-free, keep operations deterministic, cap sizes for visual clarity (`limits.maxSize`), and never use `any`.
 
@@ -107,12 +113,11 @@ UI strings live in `src/i18n/en.ts` (source of truth) and `fr.ts`, which is type
 ## Roadmap
 
 - [x] Engine: snapshot time travel, predict mode, code tracer, cost meter, memory strip, deep links
-- [x] Stack (array-backed, with visible doubling reallocation)
-- [ ] Dynamic Array · Singly/Doubly Linked List · Queue & Deque
-- [ ] BST (with traversals) · AVL (rotations) · Binary Heap
-- [ ] Hash Table (chaining vs linear probing)
-- [ ] Graph: BFS, DFS, Dijkstra
-- [ ] Trie with live autocomplete
+- [x] Array, Stack, Queue & Deque (ring buffer), Linked List (with reversal)
+- [x] Hash Table (chaining vs linear probing, tombstones), BST (+ 4 traversals), Binary Heap, AVL (all four rotations)
+- [x] Trie with live autocomplete, Graph: BFS, DFS, Dijkstra
+- [x] Levels, missions, XP and the learning path
+- [ ] Help wanted: Red-Black Tree, B-Tree, Union-Find, Segment Tree, Bloom Filter, Skip List
 
 ## License
 
