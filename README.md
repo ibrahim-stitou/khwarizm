@@ -8,6 +8,11 @@
 
 **Live:** https://khwarizm-one.vercel.app
 
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.webp" width="900" alt="Khwarizm demo: the landing playground, a guided array mission, a BST insert with the code in sync, a hash table prediction, quicksort, a sorting duel and Dijkstra in French and light theme"></a>
+  <br><sub>▶ <a href="docs/assets/demo.mp4">Watch the full demo in HD (MP4)</a></sub>
+</p>
+
 **10 structures and a sorting lab, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra) → Sorting algorithms.
 
 - ⏪ **Time travel**: every operation becomes a timeline you can play, pause, scrub and rewind (0.5× to 4×).
@@ -31,6 +36,23 @@
 - 🌍 **English & Français**, dark & light themes, `Ctrl/⌘ + K` command palette.
 
 No backend, no account, no tracking: everything lives in your browser (`localStorage`).
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Landing page with the push and pop playground](docs/assets/screenshot-home.png) | ![A guided mission on the stack: the next button glows with its value typed in](docs/assets/screenshot-guided.png) |
+| **Landing**: try a stack before reading a word. | **Guided from the first tap**: the next button glows. |
+| ![BST insert in Engineer mode, with the pseudocode line in sync](docs/assets/screenshot-code.png) | ![Predict mode on a hash table: which bucket will 27 land in?](docs/assets/screenshot-predict.png) |
+| **Code in sync**: the executing line lights up. | **Predict mode**: guess before you see. |
+| ![Merge sort with its helper row in the sorting lab](docs/assets/screenshot-sorting.png) | ![Duel mode: insertion sort against merge sort on the same values](docs/assets/screenshot-duel.png) |
+| **Sorting lab**: six algorithms on the same bars. | **Duel mode**: same requests, real costs side by side. |
+| ![Dijkstra on a weighted graph, light theme](docs/assets/screenshot-light.png) | ![Big-O cheat sheet generated from the lab code](docs/assets/screenshot-cheatsheet.png) |
+| **Graphs**: BFS, DFS and Dijkstra, here in light theme. | **Cheat sheet**: every operation's cost, printable. |
+
+**On a phone**: the mission on top, the animation in the middle, the buttons pinned under your thumb (English and French).
+
+![Three phone screens: a stack mission, a BST mission in French, and the sorting lab](docs/assets/screenshot-mobile.png)
 
 ## Quick start
 
