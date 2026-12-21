@@ -74,6 +74,10 @@ export default function Landing() {
       <LearningPath />
 
       <footer className="flex flex-col items-center gap-2 border-t px-4 py-8 text-center text-sm text-muted">
+        <Link href="/duel/" className="flex items-center gap-1.5 text-fg hover:text-active">
+          <Swords className="size-4" />
+          {t.duel.title}
+        </Link>
         <Link href="/cheatsheet/" className="flex items-center gap-1.5 text-fg hover:text-active">
           <Sigma className="size-4" />
           {t.sheet.title}
