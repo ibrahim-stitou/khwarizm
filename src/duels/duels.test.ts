@@ -33,4 +33,15 @@ describe("duels", () => {
     const [chain, probe] = playAll(getDuel("chaining-vs-probing")!);
     expect(probe.perRound[4]!).toBeGreaterThan(chain.perRound[4]!);
   });
+  it("small sorts: insertion wins shuffled and sorted, merge only wins reversed", () => {
+    const [ins, mer] = playAll(getDuel("insertion-vs-merge")!);
+    for (const i of [0, 1]) expect(ins.perRound[i]!).toBeLessThan(mer.perRound[i]!);
+    expect(ins.perRound[2]).toBe(mer.perRound[2]);
+    expect(mer.perRound[3]!).toBeLessThan(ins.perRound[3]!);
+  });
+  it("quicksort wins except on sorted input, its worst case", () => {
+    const [bub, qs] = playAll(getDuel("bubble-vs-quick")!);
+    for (const i of [0, 3]) expect(qs.perRound[i]!).toBeLessThan(bub.perRound[i]!);
+    expect(bub.perRound[1]!).toBeLessThan(qs.perRound[1]!);
+  });
 });

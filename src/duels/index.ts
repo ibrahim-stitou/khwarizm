@@ -35,6 +35,7 @@ export interface Duel {
 
 const t = (en: string, fr: string): LocalizedText => ({ en, fr });
 const same = (op: string, arg: OpArg) => ({ a: { op, arg }, b: { op, arg } });
+const SORT_SEED = [29, 10, 14, 37, 13, 5, 33, 20, 48, 2];
 
 export const DUELS: readonly Duel[] = [
   {
@@ -82,6 +83,40 @@ export const DUELS: readonly Duel[] = [
     verdict: t(
       "Chaining keeps collisions in their own bucket. Probing spills them into the neighbours, building a cluster that even unrelated keys like 6 must walk through. Both are O(1) on average; it is the clustering that hurts.",
       "Le chaînage garde les collisions dans leur case. Le sondage les déverse chez les voisins et forme un amas que même une clé sans rapport comme 6 doit traverser. Les deux sont O(1) en moyenne : c'est l'amas qui fait mal.",
+    ),
+  },
+  {
+    id: "insertion-vs-merge",
+    title: t("Insertion sort vs Merge sort", "Tri par insertion vs Tri fusion"),
+    question: t("O(n²) against O(n log n) on 10 values. Is the winner obvious?", "O(n²) contre O(n log n) sur 10 valeurs. Le gagnant est-il évident ?"),
+    a: { slug: "sorting", seed: SORT_SEED, label: t("Insertion sort", "Tri par insertion") },
+    b: { slug: "sorting", seed: SORT_SEED, label: t("Merge sort", "Tri fusion") },
+    rounds: [
+      { request: t("Sort shuffled values", "Trier des valeurs mélangées"), a: { op: "insertion", arg: null }, b: { op: "merge", arg: null } },
+      { request: t("Sort them again (already sorted)", "Les retrier (déjà triées)"), a: { op: "insertion", arg: null }, b: { op: "merge", arg: null } },
+      { request: t("Reverse them", "Les inverser"), ...same("reverse", null) },
+      { request: t("Sort the reversed values", "Trier les valeurs inversées"), a: { op: "insertion", arg: null }, b: { op: "merge", arg: null } },
+    ],
+    verdict: t(
+      "Surprise: on 10 values insertion sort wins twice, and crushes merge sort on sorted input (n − 1 comparisons, nothing moves). Merge sort only pulls ahead on the reversed worst case, because it pays to copy every value into a helper array. Big-O describes growth, not small inputs: at n = 1,000, n² is 100× more than n log n. That is why Python's Timsort and C++'s introsort switch to insertion sort for small pieces.",
+      "Surprise : sur 10 valeurs, le tri par insertion gagne deux fois, et écrase le tri fusion sur des données triées (n − 1 comparaisons, rien ne bouge). Le tri fusion ne passe devant que dans le pire cas inversé, car il paie la copie de chaque valeur dans un tableau d'aide. Le Big-O décrit la croissance, pas les petites entrées : à n = 1 000, n² vaut 100× n log n. C'est pourquoi Timsort (Python) et l'introsort (C++) passent au tri par insertion pour les petits morceaux.",
+    ),
+  },
+  {
+    id: "bubble-vs-quick",
+    title: t("Bubble sort vs Quicksort", "Tri à bulles vs Tri rapide"),
+    question: t("Quicksort is fast. Always?", "Le tri rapide est rapide. Toujours ?"),
+    a: { slug: "sorting", seed: SORT_SEED, label: t("Bubble sort", "Tri à bulles") },
+    b: { slug: "sorting", seed: SORT_SEED, label: t("Quicksort", "Tri rapide") },
+    rounds: [
+      { request: t("Sort shuffled values", "Trier des valeurs mélangées"), a: { op: "bubble", arg: null }, b: { op: "quick", arg: null } },
+      { request: t("Sort them again (already sorted)", "Les retrier (déjà triées)"), a: { op: "bubble", arg: null }, b: { op: "quick", arg: null } },
+      { request: t("Reverse them", "Les inverser"), ...same("reverse", null) },
+      { request: t("Sort the reversed values", "Trier les valeurs inversées"), a: { op: "bubble", arg: null }, b: { op: "quick", arg: null } },
+    ],
+    verdict: t(
+      "Quicksort wins on shuffled and reversed data, by a wide margin. But on already sorted data the humble bubble sort stops after one pass with no swap, while quicksort (pivot = last value) splits every range into 0 and n − 1: its O(n²) worst case. Real libraries pick the pivot smarter (median of three, random) to dodge this trap.",
+      "Le tri rapide gagne largement sur des données mélangées et inversées. Mais sur des données déjà triées, l'humble tri à bulles s'arrête après un passage sans échange, alors que le tri rapide (pivot = dernière valeur) coupe chaque plage en 0 et n − 1 : son pire cas O(n²). Les vraies bibliothèques choisissent mieux le pivot (médiane de trois, hasard) pour éviter ce piège.",
     ),
   },
 ];
