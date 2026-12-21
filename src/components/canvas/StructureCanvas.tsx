@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, type Transition } from "framer-motion";
+import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type { Locale, Scene, SceneNode, ScenePointer, Term, Tone, ViewMode } from "@/engine/types";
 import { TONE_COLOR } from "@/lib/utils";
@@ -24,35 +25,130 @@ interface CanvasProps {
 const sizeOf = (n: SceneNode) => ({ w: n.width ?? (n.shape === "circle" ? NODE_H : NODE_W), h: n.height ?? NODE_H });
 
 /**
+ * Smallest frame holding everything that is drawn (nodes, side labels, pointer tags),
+ * so a three-node list fills a phone screen instead of floating in a 640px scene.
+ * Scenes that already fill their frame keep it, which keeps the camera still.
+ */
+function fitViewBox(scene: Scene, labelOf: (p: ScenePointer) => string, showSub: boolean): string {
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  const add = (ax: number, ay: number, bx: number, by: number) => {
+    x0 = Math.min(x0, ax);
+    y0 = Math.min(y0, ay);
+    x1 = Math.max(x1, bx);
+    y1 = Math.max(y1, by);
+  };
+  const byId = new Map(scene.nodes.map((n) => [n.id, n]));
+  for (const n of scene.nodes) {
+    const { w, h } = sizeOf(n);
+    add(n.x - w / 2, n.y - h / 2, n.x + w / 2, n.y + h / 2);
+    if (n.sub && showSub) {
+      const pos = n.subPos ?? (n.shape === "box" ? "left" : "below");
+      const len = n.sub.length * 7;
+      if (pos === "left") add(n.x - w / 2 - 10 - len, n.y - 8, n.x, n.y + 8);
+      else if (pos === "above") add(n.x - len / 2, n.y - h / 2 - 20, n.x + len / 2, n.y);
+      else add(n.x - len / 2, n.y, n.x + len / 2, n.y + h / 2 + 22);
+    }
+  }
+  for (const p of scene.pointers) {
+    const t = p.target ? byId.get(p.target) : undefined;
+    const a = t ? { x: t.x, y: t.y, ...sizeOf(t) } : p.fallback ? { ...p.fallback, w: 0, h: 0 } : null;
+    if (!a) continue;
+    const len = (labelOf(p).length + (t ? 0 : 4)) * 7.5 + 10;
+    const reach = 34;
+    if (p.side === "right") add(a.x, a.y - 10, a.x + a.w / 2 + reach + len, a.y + 10);
+    else if (p.side === "left") add(a.x - a.w / 2 - reach - len, a.y - 10, a.x, a.y + 10);
+    else if (p.side === "top") add(a.x - len / 2, a.y - a.h / 2 - reach - 18, a.x + len / 2, a.y);
+    else add(a.x - len / 2, a.y, a.x + len / 2, a.y + a.h / 2 + reach + 20);
+  }
+  if (!Number.isFinite(x0)) return `0 0 ${scene.width} ${scene.height}`;
+
+  const pad = 18;
+  let w = x1 - x0 + pad * 2;
+  let h = y1 - y0 + pad * 2;
+  let x = x0 - pad;
+  let y = y0 - pad;
+  const inside = x >= 0 && y >= 0 && x + w <= scene.width && y + h <= scene.height;
+  if (inside && w >= scene.width * 0.9 && h >= scene.height * 0.9) return `0 0 ${scene.width} ${scene.height}`;
+  // Never zoom a lone node to absurd sizes.
+  const minW = scene.width / 1.8;
+  const minH = scene.height / 1.8;
+  if (w < minW) {
+    x -= (minW - w) / 2;
+    w = minW;
+  }
+  if (h < minH) {
+    y -= (minH - h) / 2;
+    h = minH;
+  }
+  return `${Math.round(x)} ${Math.round(y)} ${Math.round(w)} ${Math.round(h)}`;
+}
+
+const clampK = (k: number) => Math.min(3, Math.max(0.5, k));
+
+/**
  * Generic renderer: draws any Scene. Nodes are keyed by id, so when a step moves a
  * node Framer Motion springs it to the new place: that motion *is* the lesson.
+ * Mouse: ctrl+wheel zooms, drag pans. Touch: pinch zooms, drag pans once zoomed in.
  */
 export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation, interactive = true, className }: CanvasProps) {
   const nodeMap = useMemo(() => new Map(scene.nodes.map((n) => [n.id, n])), [scene.nodes]);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ dist: number; k: number } | null>(null);
+  const labelOf = (p: ScenePointer) => terms[p.term]?.[mode][locale] ?? p.term;
+  const viewBox = fitViewBox(scene, labelOf, mode === "engineer");
 
   const onWheel = (e: React.WheelEvent) => {
     if (!interactive || !e.ctrlKey) return; // plain wheel scrolls the page; ctrl/pinch zooms
-    setView((v) => ({ ...v, k: Math.min(3, Math.max(0.4, v.k * (e.deltaY > 0 ? 0.9 : 1.1))) }));
+    setView((v) => ({ ...v, k: clampK(v.k * (e.deltaY > 0 ? 0.9 : 1.1)) }));
+  };
+  const zoom = (factor: number) => setView((v) => ({ ...v, k: clampK(v.k * factor) }));
+  const distance = () => {
+    const [a, b] = [...touches.current.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
+  const release = (e: React.PointerEvent) => {
+    touches.current.delete(e.pointerId);
+    if (touches.current.size < 2) pinch.current = null;
+    if (touches.current.size === 0) drag.current = null;
   };
 
   return (
-    <div className={`relative h-full w-full ${className ?? ""}`}>
-      <svg
-        viewBox={`0 0 ${scene.width} ${scene.height}`}
+    <div className={`group/canvas relative h-full w-full ${className ?? ""}`}>
+      <motion.svg
+        initial={false}
+        animate={{ viewBox }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
         preserveAspectRatio="xMidYMid meet"
         className={`h-full w-full select-none ${interactive ? "cursor-grab active:cursor-grabbing" : ""}`}
+        // Let the page scroll vertically through the canvas until the learner zooms in.
+        style={{ touchAction: interactive && view.k > 1 ? "none" : "pan-y" }}
         onWheel={onWheel}
         onPointerDown={(e) => {
           if (!interactive) return;
+          touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (touches.current.size === 2) pinch.current = { dist: distance(), k: view.k };
           drag.current = { x: e.clientX - view.x, y: e.clientY - view.y };
           (e.target as Element).setPointerCapture?.(e.pointerId);
         }}
         onPointerMove={(e) => {
-          if (drag.current) setView((v) => ({ ...v, x: e.clientX - drag.current!.x, y: e.clientY - drag.current!.y }));
+          if (!touches.current.has(e.pointerId)) return;
+          touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          const p = pinch.current;
+          if (p && p.dist > 0) {
+            const k = clampK((p.k * distance()) / p.dist);
+            setView((v) => ({ ...v, k }));
+          } else if (drag.current) {
+            const d = drag.current;
+            setView((v) => ({ ...v, x: e.clientX - d.x, y: e.clientY - d.y }));
+          }
         }}
-        onPointerUp={() => (drag.current = null)}
+        onPointerUp={release}
+        onPointerCancel={release}
         onDoubleClick={() => setView({ k: 1, x: 0, y: 0 })}
         role="img"
         aria-label={annotation}
@@ -108,10 +204,30 @@ export function StructureCanvas({ scene, mode, locale, terms, glyph, annotation,
           </AnimatePresence>
 
           {scene.pointers.map((p) => (
-            <PointerTag key={p.id} pointer={p} target={p.target ? nodeMap.get(p.target) : undefined} label={terms[p.term]?.[mode][locale] ?? p.term} />
+            <PointerTag key={p.id} pointer={p} target={p.target ? nodeMap.get(p.target) : undefined} label={labelOf(p)} />
           ))}
         </g>
-      </svg>
+      </motion.svg>
+      {interactive && (
+        <div className="absolute right-0 bottom-0 flex gap-1 opacity-80 transition focus-within:opacity-100 lg:opacity-0 lg:group-hover/canvas:opacity-100">
+          {(
+            [
+              ["+", ZoomIn, () => zoom(1.25)],
+              ["−", ZoomOut, () => zoom(0.8)],
+              ["1:1", Maximize2, () => setView({ k: 1, x: 0, y: 0 })],
+            ] as const
+          ).map(([label, Icon, onClick]) => (
+            <button
+              key={label}
+              onClick={onClick}
+              aria-label={label}
+              className="flex size-8 items-center justify-center rounded-lg border bg-panel/90 text-muted backdrop-blur hover:text-fg [&_svg]:size-3.5"
+            >
+              <Icon className="size-4" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
