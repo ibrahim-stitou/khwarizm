@@ -103,7 +103,7 @@ export function CheatSheet() {
           })}
         </div>
         <p className="mt-6 text-xs text-muted print:mt-3 print:text-[9px]">
-          {s.footer} · structuraflow-one.vercel.app
+          {s.footer} · khwarizm-one.vercel.app
         </p>
       </main>
     </div>

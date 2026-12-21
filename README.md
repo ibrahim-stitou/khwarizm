@@ -6,7 +6,7 @@
 
 **Data structures you can touch.** An open-source, 100% in-browser lab where you *play* with data structures instead of reading about them.
 
-**Live:** https://structuraflow-one.vercel.app
+**Live:** https://khwarizm-one.vercel.app
 
 **10 structures and a sorting lab, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra) → Sorting algorithms.
 
@@ -21,10 +21,10 @@
 - 🪟 **Live side views**: the BFS queue, the DFS stack, Dijkstra's distance table, a hash table's load factor, traversal output...
 - 🔗 **Deep links**: `/lab/stack/?seed=3,8&ops=push:5,pop` reproduces an exact state for students.
 - ✍️ **Your own values**: type `8, 3, 10, 1` to build the exact tree, list or heap you want to teach, then share the link.
-- 📄 **Big-O cheat sheet** at [`/cheatsheet/`](https://structuraflow-one.vercel.app/cheatsheet/): every operation's best, average and worst case, generated from the lab code and printable as a one-page PDF.
+- 📄 **Big-O cheat sheet** at [`/cheatsheet/`](https://khwarizm-one.vercel.app/cheatsheet/): every operation's best, average and worst case, generated from the lab code and printable as a one-page PDF.
 - 💾 **Export / import progress** as a JSON file, to keep a copy or move to another device (imports merge, never erase).
-- ⚔️ **Duel mode** at [`/duel/`](https://structuraflow-one.vercel.app/duel/): two structures get the same requests and race on real cost (array vs linked list, BST vs AVL on sorted data, chaining vs probing, insertion vs merge sort, bubble sort vs quicksort).
-- 📊 **Sorting lab** at [`/lab/sorting/`](https://structuraflow-one.vercel.app/lab/sorting/): six algorithms on the same bars, with comparison and write counters, predictions, best and worst cases (shuffle, reverse) and missions.
+- ⚔️ **Duel mode** at [`/duel/`](https://khwarizm-one.vercel.app/duel/): two structures get the same requests and race on real cost (array vs linked list, BST vs AVL on sorted data, chaining vs probing, insertion vs merge sort, bubble sort vs quicksort).
+- 📊 **Sorting lab** at [`/lab/sorting/`](https://khwarizm-one.vercel.app/lab/sorting/): six algorithms on the same bars, with comparison and write counters, predictions, best and worst cases (shuffle, reverse) and missions.
 - 📱 **Phone-friendly**: thumb-ordered layout, pinch to zoom, auto-framed canvas. Share any lab and the preview card shows the structure itself.
 - 🌍 **English & Français**, dark & light themes, `Ctrl/⌘ + K` command palette.
 

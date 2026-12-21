@@ -7,7 +7,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://structuraflow-one.vercel.app"),
+  metadataBase: new URL("https://khwarizm-one.vercel.app"),
   twitter: { card: "summary_large_image" },
   title: { default: "Khwarizm: data structures you can touch", template: "%s · Khwarizm" },
   description:
