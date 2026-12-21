@@ -19,7 +19,8 @@
 - ✍️ **Your own values**: type `8, 3, 10, 1` to build the exact tree, list or heap you want to teach, then share the link.
 - 📄 **Big-O cheat sheet** at [`/cheatsheet/`](https://structuraflow-one.vercel.app/cheatsheet/): every operation's best, average and worst case, generated from the lab code and printable as a one-page PDF.
 - 💾 **Export / import progress** as a JSON file, to keep a copy or move to another device (imports merge, never erase).
-- ⚔️ **Duel mode** at [`/duel/`](https://structuraflow-one.vercel.app/duel/): two structures get the same requests and race on real cost (array vs linked list, BST vs AVL on sorted data, chaining vs probing).
+- ⚔️ **Duel mode** at [`/duel/`](https://structuraflow-one.vercel.app/duel/): two structures get the same requests and race on real cost (array vs linked list, BST vs AVL on sorted data, chaining vs probing, insertion vs merge sort, bubble sort vs quicksort).
+- 📊 **Sorting lab** at [`/lab/sorting/`](https://structuraflow-one.vercel.app/lab/sorting/): six algorithms on the same bars, with comparison and write counters, predictions, best and worst cases (shuffle, reverse) and missions.
 - 📱 **Phone-friendly**: thumb-ordered layout, pinch to zoom, auto-framed canvas. Share any lab and the preview card shows the structure itself.
 - 🌍 **English & Français**, dark & light themes, `Ctrl/⌘ + K` command palette.
 
@@ -124,7 +125,7 @@ UI strings live in `src/i18n/en.ts` (source of truth) and `fr.ts`, which is type
 - [x] Levels, missions, XP and the learning path
 - [x] Phone layout, share preview images, custom values, Big-O cheat sheet, progress export/import
 - [x] Duel mode: two structures, same operations, costs side by side
-- [ ] Sorting algorithms
+- [x] Sorting algorithms: bubble, insertion, selection, merge, quick, heap
 - [ ] Installable offline app (PWA), daily challenge
 - [ ] Help wanted: Red-Black Tree, B-Tree, Union-Find, Segment Tree, Bloom Filter, Skip List
 
