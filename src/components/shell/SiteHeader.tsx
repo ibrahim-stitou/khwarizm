@@ -1,0 +1,60 @@
+"use client";
+
+import { Command } from "lucide-react";
+import Link from "next/link";
+import { useI18n } from "@/i18n";
+import { LocaleSwitch, ThemeToggle } from "./Controls";
+import { openPalette } from "./CommandPalette";
+
+export const REPO_URL = "https://github.com/ibrahim-stitou/structuraflow";
+
+export function Logo() {
+  return (
+    <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+      <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
+        <circle cx="5" cy="12" r="3" fill="#3B82F6" />
+        <circle cx="19" cy="5" r="3" fill="#10B981" />
+        <circle cx="19" cy="19" r="3" fill="#F59E0B" />
+        <path d="M8 12 L16 6 M8 12 L16 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity=".6" />
+      </svg>
+      <span>
+        Structura<span className="text-active">Flow</span>
+      </span>
+    </Link>
+  );
+}
+
+export function SiteHeader({ children }: { children?: React.ReactNode }) {
+  const { t } = useI18n();
+  return (
+    <header className="sticky top-0 z-30 border-b bg-bg/80 backdrop-blur-md">
+      <div className="flex h-14 items-center gap-3 px-4">
+        <Logo />
+        <div className="flex flex-1 items-center justify-center gap-2">{children}</div>
+        <button
+          onClick={openPalette}
+          className="hidden items-center gap-2 rounded-lg border bg-panel px-2.5 py-1.5 text-xs text-muted transition hover:text-fg md:flex"
+        >
+          {t.nav.search}
+          <kbd className="flex items-center gap-0.5 rounded border bg-panel-2 px-1 font-mono text-[10px]">
+            <Command className="size-3" />K
+          </kbd>
+        </button>
+        <LocaleSwitch />
+        <ThemeToggle />
+        <a href={REPO_URL} target="_blank" rel="noreferrer" aria-label={t.nav.github} className="text-muted hover:text-fg">
+          <GithubMark className="size-5" />
+        </a>
+      </div>
+    </header>
+  );
+}
+
+/** Lucide dropped brand icons, so the GitHub mark is inlined. */
+export function GithubMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" />
+    </svg>
+  );
+}
