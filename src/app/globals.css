@@ -103,3 +103,19 @@
     background: #ffffff !important;
   }
 }
+
+/* The button a beginner mission wants next: a soft amber halo that breathes. */
+@keyframes guide-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(245 158 11 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(245 158 11 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="guide-glow"] {
+    animation: none !important;
+  }
+}

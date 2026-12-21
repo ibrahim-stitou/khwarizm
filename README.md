@@ -16,6 +16,7 @@
 - 📈 **Real cost meter**: counts reads, writes, comparisons and allocations live, plus a per-operation chart that makes *amortized* visible.
 - 🧮 **Memory strip**: a mini RAM bar showing contiguous blocks vs scattered heap allocations.
 - 🥞 **Two lenses**: *Analogy* (pancakes, coffee lines, coat checks) or *Engineer* (addresses, buffers, structs).
+- 👉 **Guided from the first tap**: each lab opens on your next mission, the button to tap glows with its value already typed in, and the buttons stay pinned under the animation on phones. Everything else waits in tabs.
 - 🎯 **Three levels per structure**: *Discover* (guided, with a "Show me" demo), *Understand* (predict before you see), *Master* (break it, hit the worst case). Six missions per structure, 60 in total.
 - ⭐ **XP & ranks**: missions and correct predictions earn XP, from 🌱 Novice to 🌌 Legend, and the landing page draws your progress as a metro line.
 - 🪟 **Live side views**: the BFS queue, the DFS stack, Dijkstra's distance table, a hash table's load factor, traversal output...
@@ -110,7 +111,7 @@ Because steps are plain data, time travel, scrubbing, sharing, testing and multi
    rec.snap(myScene(state, { tones: { [node.id]: "compare" } }), "check", msg("insert.compare", { a, b }));
    return { state: next, steps: rec.steps, outcome: "inserted" };
    ```
-   Fill `content.ts` (every caption in **EN and FR**), `code.ts` (mark lines with `@@anchor`), and add missions in `index.ts`: two per level (`level: 1 | 2 | 3`), with a `demo` for level 1 so the "Show me" button can play it.
+   Fill `content.ts` (every caption in **EN and FR**), `code.ts` (mark lines with `@@anchor`), and add missions in `index.ts`: two per level (`level: 1 | 2 | 3`), with a `demo` for level 1 so the "Show me" button can play it and the lab can point at the next button to tap.
 3. **Register it.** Add your module to `STRUCTURES` in `src/structures/registry.ts` with a `meta.order` (its place on the learning path), and remove it from `ROADMAP`. The lab page, command palette and learning path appear automatically.
 
 `src/structures/__tests__/all.test.ts` then checks your module for free: every caption exists in EN and FR, every op has code, every "Show me" demo really solves its mission, and no mission starts already solved. Add invariant tests for your own logic and open a PR.

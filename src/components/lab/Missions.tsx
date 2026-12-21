@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Eye, Lightbulb, Lock, RotateCcw, Square, Star, Target } from "lucide-react";
+import { ArrowRight, Check, Eye, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ export function MissionCard({
   onStop,
   onStart,
   onRetry,
+  onLeave,
 }: {
   structure: AnyStructure;
   challenge: Challenge<OpaqueState> | undefined;
@@ -40,6 +41,8 @@ export function MissionCard({
   onStop(): void;
   onStart(id: string): void;
   onRetry(): void;
+  /** Drop the mission and play freely. */
+  onLeave(): void;
 }) {
   const { t, l } = useI18n();
   const [hintFor, setHintFor] = useState<string | null>(null);
@@ -50,7 +53,7 @@ export function MissionCard({
     return (
       <section className="rounded-xl border border-dashed bg-panel/60 p-4">
         <h2 className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted uppercase">
-          <Target className="size-3.5" /> {t.lab.mission}
+          <Target className="size-3.5" /> <span className="normal-case tracking-normal text-fg md:hidden">{l(structure.meta.name)} ·</span> {t.lab.mission}
         </h2>
         {upcoming ? (
           <>
@@ -75,13 +78,24 @@ export function MissionCard({
       key={challenge.id}
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={cn("rounded-xl border p-4", done ? "border-success/50 bg-success/5" : "border-active/50 bg-active/5")}
+      className={cn("rounded-xl border p-3 sm:p-4", done ? "border-success/50 bg-success/5" : "border-active/50 bg-active/5")}
     >
       <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
         <Target className={cn("size-3.5", done ? "text-success" : "text-active")} />
+        {/* Phones drop the structure's title card, so its name rides along here. */}
+        <span className="normal-case tracking-normal text-fg md:hidden">{l(structure.meta.name)} ·</span>
         <span className={done ? "text-success" : "text-active"}>{done ? t.lab.missionDoneShort : t.lab.mission}</span>
-        <span className="ml-auto">
+        <span className="ml-auto flex items-center gap-1">
           <LevelBadge level={challenge.level} />
+          <button
+            onClick={onLeave}
+            title={t.lab.freePlay}
+            aria-label={t.lab.freePlay}
+            className="-my-1 -mr-1 flex items-center gap-1 rounded-md px-1.5 py-1 font-medium normal-case tracking-normal text-muted transition hover:text-fg"
+          >
+            <X className="size-3.5" />
+            <span className="hidden sm:inline">{t.lab.freePlay}</span>
+          </button>
         </span>
       </div>
       <h3 className="font-semibold">{l(challenge.title)}</h3>
@@ -96,7 +110,7 @@ export function MissionCard({
       </AnimatePresence>
       {demoing && <p className="mt-2 animate-pulse text-xs text-active">{t.lab.demoRunning}</p>}
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-2.5 flex flex-wrap gap-2">
         {done ? (
           <>
             {upcoming ? (

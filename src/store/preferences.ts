@@ -29,7 +29,8 @@ export const usePreferences = create<PreferencesState>()(
     (set) => ({
       locale: "en",
       theme: "dark",
-      mode: "engineer",
+      // Newcomers start with the everyday picture; the engineer view is one tap away.
+      mode: "analogy",
       codeLang: "pseudo",
       predict: true,
       speed: 1,

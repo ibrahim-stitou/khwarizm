@@ -20,12 +20,14 @@ export function PlaybackBar({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border bg-panel/85 px-2 py-2 shadow-xl shadow-black/20 backdrop-blur-md sm:px-3",
+        "flex items-center gap-x-1.5 rounded-2xl border bg-panel/85 px-1.5 py-1.5 shadow-xl shadow-black/20 backdrop-blur-md sm:gap-x-2 sm:px-3 sm:py-2",
+        // Phones: nothing to control before the first operation, so don't show dead buttons.
+        disabled && "max-xl:hidden",
         className,
       )}
     >
       <div className="flex items-center">
-        <Button variant="ghost" size="icon-sm" aria-label={t.playback.restart} title={t.playback.restart} disabled={disabled} onClick={() => { pause(); seek(0); }}>
+        <Button variant="ghost" size="icon-sm" aria-label={t.playback.restart} title={t.playback.restart} disabled={disabled} onClick={() => { pause(); seek(0); }} className="max-sm:hidden">
           <ChevronFirst />
         </Button>
         <Button variant="ghost" size="icon-sm" aria-label={t.playback.stepBack} title={`${t.playback.stepBack} (←)`} disabled={disabled || index === 0} onClick={prev}>
@@ -37,13 +39,13 @@ export function PlaybackBar({ className }: { className?: string }) {
         <Button variant="ghost" size="icon-sm" aria-label={t.playback.stepForward} title={`${t.playback.stepForward} (→)`} disabled={disabled || index >= last} onClick={() => { pause(); next(); }}>
           <StepForward />
         </Button>
-        <Button variant="ghost" size="icon-sm" aria-label={t.playback.end} title={t.playback.end} disabled={disabled} onClick={() => { pause(); seek(last); }}>
+        <Button variant="ghost" size="icon-sm" aria-label={t.playback.end} title={t.playback.end} disabled={disabled} onClick={() => { pause(); seek(last); }} className="max-sm:hidden">
           <ChevronLast />
         </Button>
       </div>
 
       {/* Scrubber with one tick per step, colored by what happens there. */}
-      <div className="relative order-last flex h-7 basis-full items-center sm:order-none sm:h-auto sm:min-w-40 sm:flex-1 sm:basis-auto">
+      <div className="relative flex h-7 min-w-0 flex-1 items-center sm:h-auto">
         <div className="pointer-events-none absolute inset-x-1 flex justify-between">
           {steps.map((s, i) => (
             <span
@@ -65,7 +67,7 @@ export function PlaybackBar({ className }: { className?: string }) {
         />
       </div>
 
-      <span className="ml-auto min-w-14 text-center font-mono text-xs tabular-nums text-muted sm:ml-0 sm:w-20">
+      <span className="shrink-0 text-center font-mono text-xs tabular-nums text-muted sm:w-20">
         {disabled ? "–" : `${index + 1} ${t.playback.of} ${steps.length}`}
       </span>
 

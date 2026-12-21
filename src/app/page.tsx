@@ -10,12 +10,17 @@ import { LearningPath } from "@/components/landing/LearningPath";
 import { GithubMark, REPO_URL, SiteHeader } from "@/components/shell/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
+import { resumePoint } from "@/lib/guide";
+import { useProgress } from "@/store/progress";
 
 const PILLAR_ICONS = [History, Brain, Code2, Gauge, Sparkles, Swords];
 const PILLAR_COLORS = ["text-active", "text-compare", "text-active", "text-success", "text-compare", "text-danger"];
 
 export default function Landing() {
-  const { t } = useI18n();
+  const { t, l } = useI18n();
+  const completed = useProgress((s) => s.completed);
+  // One obvious first step: the next mission on the learning path, not a page to figure out.
+  const resume = resumePoint(completed);
 
   return (
     <div className="min-h-dvh">
@@ -33,8 +38,9 @@ export default function Landing() {
             <p className="mt-5 max-w-xl text-lg text-pretty text-muted">{t.landing.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="primary" size="lg">
-                <Link href="/lab/stack/">
-                  {t.landing.cta} <ArrowRight />
+                <Link href={resume?.href ?? "/lab/array/"}>
+                  {resume ? (resume.started ? t.landing.resume(l(resume.structure.meta.name)) : t.landing.start(l(resume.structure.meta.name))) : t.landing.cta}{" "}
+                  <ArrowRight />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
@@ -49,6 +55,10 @@ export default function Landing() {
           </motion.div>
         </div>
       </section>
+
+      <div className="pt-12 sm:pt-16">
+        <LearningPath />
+      </div>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <h2 className="mb-10 text-3xl font-bold tracking-tight">{t.landing.pillarsTitle}</h2>
@@ -72,8 +82,6 @@ export default function Landing() {
           })}
         </div>
       </section>
-
-      <LearningPath />
 
       <footer className="flex flex-col items-center gap-2 border-t px-4 py-8 text-center text-sm text-muted">
         <Link href="/duel/" className="flex items-center gap-1.5 text-fg hover:text-active">

@@ -38,13 +38,23 @@ export function ThemeToggle() {
   );
 }
 
-/** "Explain like I'm 5" vs "Engineer" lens. */
+/** "Explain like I'm 5" vs "Engineer" lens. Phones: one labelled button that flips it. */
 export function ModeToggle() {
   const { t } = useI18n();
   const mode = usePreferences((s) => s.mode);
   const setMode = usePreferences((s) => s.setMode);
+  const Current = mode === "analogy" ? Sparkles : Wrench;
   return (
-    <div className="flex items-center rounded-lg border bg-panel p-0.5">
+    <>
+    <button
+      onClick={() => setMode(mode === "analogy" ? "engineer" : "analogy")}
+      title={`${t.modes.analogy} / ${t.modes.engineer}`}
+      className="flex shrink-0 items-center gap-1.5 rounded-lg border bg-panel px-2 py-1.5 text-xs font-medium text-fg sm:hidden"
+    >
+      <Current className="size-3.5 text-compare" aria-hidden />
+      {mode === "analogy" ? t.modes.analogy : t.modes.engineer}
+    </button>
+    <div className="hidden items-center rounded-lg border bg-panel p-0.5 sm:flex">
       {(
         [
           ["analogy", Sparkles, t.modes.analogy],
@@ -61,10 +71,11 @@ export function ModeToggle() {
             mode === value && "bg-panel-2 text-fg",
           )}
         >
-          <Icon className="size-3.5" aria-hidden /> <span className="sr-only xl:not-sr-only">{label}</span>
+          <Icon className="size-3.5" aria-hidden /> <span className="sr-only md:not-sr-only">{label}</span>
         </button>
       ))}
     </div>
+    </>
   );
 }
 
