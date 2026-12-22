@@ -46,4 +46,26 @@ export const quiz: readonly QuizQuestion[] = [
     answer: 0,
     explain: { en: "It keeps walking around the cycle, rediscovering the same nodes.", fr: "Il tourne autour du cycle en redécouvrant sans cesse les mêmes nœuds." },
   },
+  {
+    id: "graph-q6",
+    question: { en: "A topological sort is possible only when the directed graph…", fr: "Un tri topologique n'est possible que si le graphe orienté…" },
+    choices: [
+      { en: "Has no cycle", fr: "N'a pas de cycle" },
+      { en: "Is connected", fr: "Est connexe" },
+      { en: "Has weighted edges", fr: "A des arêtes pondérées" },
+    ],
+    answer: 0,
+    explain: { en: "In a cycle every node waits for another one: none can go first. Kahn's queue empties early, which is how it detects the cycle.", fr: "Dans un cycle, chaque nœud attend un autre : aucun ne peut passer en premier. La file de Kahn se vide trop tôt, c'est ainsi qu'il détecte le cycle." },
+  },
+  {
+    id: "graph-q7",
+    question: { en: "Kruskal considers an edge whose two ends are already in the same group. It…", fr: "Kruskal examine une arête dont les deux extrémités sont déjà dans le même groupe. Il…" },
+    choices: [
+      { en: "Skips it: it would close a loop", fr: "L'ignore : elle fermerait une boucle" },
+      { en: "Keeps it if it is cheap", fr: "La garde si elle est bon marché" },
+      { en: "Restarts with the next node", fr: "Recommence au nœud suivant" },
+    ],
+    answer: 0,
+    explain: { en: "A spanning tree has no cycle. Union-find answers \"already connected?\" in almost O(1).", fr: "Un arbre couvrant n'a pas de cycle. L'union-find répond à « déjà reliés ? » en quasi O(1)." },
+  },
 ];
