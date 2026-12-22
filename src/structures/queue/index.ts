@@ -1,3 +1,4 @@
+import { guide } from "./learn";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { CAPACITY, createQueue, queueOperations, queueScene, type QueueState } from "./logic";
@@ -260,5 +261,6 @@ export const queue = defineStructure<QueueState>({
     ],
   },
   code,
+  guide,
   challenges,
 });

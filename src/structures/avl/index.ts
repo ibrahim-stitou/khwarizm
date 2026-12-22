@@ -1,3 +1,4 @@
+import { guide } from "./learn";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { avlOperations, avlScene, countAvl, createAvl, isBalanced, MAX_NODES, type AvlState } from "./logic";
@@ -199,5 +200,6 @@ export const avl = defineStructure<AvlState>({
     ],
   },
   code,
+  guide,
   challenges,
 });

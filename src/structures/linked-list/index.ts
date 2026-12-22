@@ -1,3 +1,4 @@
+import { guide } from "./learn";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { createList, listOperations, listScene, listValues, MAX_SIZE, type ListState } from "./logic";
@@ -305,5 +306,6 @@ export const linkedList = defineStructure<ListState>({
     ],
   },
   code,
+  guide,
   challenges,
 });

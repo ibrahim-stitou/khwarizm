@@ -269,6 +269,22 @@ export interface Lesson {
   readonly realWorld: readonly LocalizedText[];
 }
 
+export interface InterviewProblem {
+  readonly title: LocalizedText;
+  /** The key insight, in one or two sentences: not a full solution. */
+  readonly idea: LocalizedText;
+}
+
+/** Choosing the structure: the question every real problem starts with. */
+export interface Guide {
+  /** Situations where this structure is the right tool. */
+  readonly useWhen: readonly LocalizedText[];
+  /** Situations where another structure wins, and which one. */
+  readonly avoidWhen: readonly LocalizedText[];
+  /** Classic interview problems where this structure is the trick. */
+  readonly interview: readonly InterviewProblem[];
+}
+
 export type Category = "linear" | "tree" | "associative" | "graph" | "string" | "algorithm";
 
 export interface StructureMeta {
@@ -300,6 +316,7 @@ export interface StructureModule<S> {
   readonly terms: Readonly<Record<string, Term>>;
   readonly analogy: Analogy;
   readonly lesson: Lesson;
+  readonly guide: Guide;
   readonly code: Readonly<Record<string, SnippetSource>>;
   readonly challenges: readonly Challenge<S>[];
   /** Default seed for a fresh lab. */

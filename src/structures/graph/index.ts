@@ -1,3 +1,4 @@
+import { guide } from "./learn";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { createGraph, graphOperations, graphScene, MAPS, nodeIds, type GraphState } from "./logic";
@@ -267,5 +268,6 @@ export const graph = defineStructure<GraphState>({
     ],
   },
   code,
+  guide,
   challenges,
 });

@@ -2,7 +2,7 @@
 
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
-import { ListPlus, RotateCcw, Share2, Shuffle } from "lucide-react";
+import { ChevronRight, ListPlus, RotateCcw, Share2, Shuffle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { StructureCanvas } from "@/components/canvas/StructureCanvas";
@@ -452,8 +452,10 @@ function LessonCard({ structure }: { structure: AnyStructure }) {
   const mode = usePreferences((s) => s.mode);
   const blocks = [
     [t.lab.keyIdeas, structure.lesson.keyIdeas, "text-active"],
+    [t.lab.useWhen, structure.guide.useWhen, "text-success"],
+    [t.lab.avoidWhen, structure.guide.avoidWhen, "text-compare"],
     [t.lab.pitfalls, structure.lesson.pitfalls, "text-danger"],
-    [t.lab.realWorld, structure.lesson.realWorld, "text-success"],
+    [t.lab.realWorld, structure.lesson.realWorld, "text-muted"],
   ] as const;
   return (
     <section className="space-y-3 rounded-xl border bg-panel p-4">
@@ -473,6 +475,21 @@ function LessonCard({ structure }: { structure: AnyStructure }) {
           </ul>
         </div>
       ))}
+      <div>
+        <h3 className="mb-0.5 text-xs font-semibold text-active">{t.lab.interview}</h3>
+        <p className="mb-1.5 text-xs text-muted">{t.lab.interviewHint}</p>
+        <div className="space-y-1.5">
+          {structure.guide.interview.map((p, i) => (
+            <details key={i} className="group rounded-lg border bg-panel-2 text-sm">
+              <summary className="flex cursor-pointer list-none items-center gap-2 px-2.5 py-2 font-medium [&::-webkit-details-marker]:hidden">
+                <ChevronRight className="size-3.5 shrink-0 text-muted transition group-open:rotate-90" />
+                {l(p.title)}
+              </summary>
+              <p className="px-2.5 pb-2.5 pl-8 text-muted">{l(p.idea)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { guide } from "./learn";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { createTrie, DICTIONARY, MAX_NODES, trieOperations, trieScene, wordsOf, type TrieState } from "./logic";
@@ -236,6 +237,6 @@ export const trie = defineStructure<TrieState>({
     ],
   },
   code,
+  guide,
   challenges,
 });
-
