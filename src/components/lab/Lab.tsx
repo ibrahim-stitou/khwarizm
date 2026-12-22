@@ -2,7 +2,8 @@
 
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, ListPlus, RotateCcw, Share2, Shuffle } from "lucide-react";
+import { ArrowRight, ChevronRight, Compass, ListPlus, RotateCcw, Share2, Shuffle } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { StructureCanvas } from "@/components/canvas/StructureCanvas";
@@ -490,6 +491,11 @@ function LessonCard({ structure }: { structure: AnyStructure }) {
           ))}
         </div>
       </div>
+      <Link href="/choose/" className="flex items-center gap-2 rounded-lg border border-dashed p-2.5 text-sm font-medium transition hover:border-compare/60">
+        <Compass className="size-4 shrink-0 text-compare" />
+        <span className="flex-1">{t.choose.cta}</span>
+        <ArrowRight className="size-4 text-muted" />
+      </Link>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { LEVEL_XP, LEVELS, type Level, type LocalizedText } from "@/engine/types";
 import type { AnyStructure } from "@/engine/define";
 import type { ProgressData } from "./progressFile";
+import { SCENARIOS } from "./scenarios";
 
 /** XP for a correct prediction: small, but it adds up and rewards thinking first. */
 export const PREDICTION_XP = 2;
@@ -8,6 +9,8 @@ export const PREDICTION_XP = 2;
 export const QUIZ_XP = 30;
 /** Each spaced review passed on time. */
 export const REVIEW_XP = 5;
+/** A "which structure?" problem solved on the first try. */
+export const PICK_XP = 5;
 
 export interface Rank {
   readonly min: number;
@@ -30,6 +33,7 @@ export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, 
     if (p.completed[`quiz:${s.meta.slug}`]) xp += QUIZ_XP;
   }
   for (const card of Object.values(p.review)) xp += card.passes * REVIEW_XP;
+  for (const s of SCENARIOS) if (p.completed[`pick:${s.id}`]) xp += PICK_XP;
   return xp;
 }
 

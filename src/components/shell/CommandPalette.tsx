@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CornerDownLeft, Download, Languages, Moon, Search, Sigma, Swords, Trophy } from "lucide-react";
+import { Compass, CornerDownLeft, Download, Languages, Moon, Search, Sigma, Swords, Trophy } from "lucide-react";
 import { DUELS } from "@/duels";
 import { exportProgress } from "./ProgressTransfer";
 import { useRouter } from "next/navigation";
@@ -72,6 +72,7 @@ export function CommandPalette() {
     ]);
     list.push(
       ...DUELS.map((d) => ({ id: `duel-${d.id}`, group: t.duel.title, label: l(d.title), hint: l(d.question), icon: Swords, run: () => router.push(`/duel/${d.id}/`) })),
+      { id: "choose", group: t.palette.actions, label: t.choose.title, icon: Compass, run: () => router.push("/choose/") },
       { id: "cheatsheet", group: t.palette.actions, label: t.sheet.title, icon: Sigma, run: () => router.push("/cheatsheet/") },
       { id: "export", group: t.palette.actions, label: t.transfer.export, icon: Download, run: exportProgress },
       { id: "lang", group: t.palette.actions, label: locale === "en" ? "Passer en français" : "Switch to English", icon: Languages, run: () => prefs.setLocale(locale === "en" ? "fr" : "en") },
