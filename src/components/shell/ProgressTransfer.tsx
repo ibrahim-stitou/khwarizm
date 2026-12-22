@@ -4,12 +4,11 @@ import { useRef, useState } from "react";
 import { Download, Upload } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { parseProgress, serializeProgress } from "@/lib/progressFile";
-import { useProgress } from "@/store/progress";
+import { progressSnapshot, useProgress } from "@/store/progress";
 import { Button } from "@/components/ui/button";
 
 export function exportProgress() {
-  const { completed, practice, predictions } = useProgress.getState();
-  const blob = new Blob([serializeProgress({ completed, practice, predictions })], { type: "application/json" });
+  const blob = new Blob([serializeProgress(progressSnapshot())], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

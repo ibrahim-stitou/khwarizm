@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { createHeap, heapOperations, heapScene, isHeap, MAX_SIZE, type HeapState } from "./logic";
@@ -248,5 +249,6 @@ export const heap = defineStructure<HeapState>({
   },
   code,
   guide,
+  quiz,
   challenges,
 });

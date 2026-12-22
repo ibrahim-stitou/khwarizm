@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge } from "@/engine/types";
 import { stackCode } from "./code";
@@ -116,5 +117,6 @@ export const stack = defineStructure<StackState>({
   lesson: stackLesson,
   code: stackCode,
   guide,
+  quiz,
   challenges,
 });

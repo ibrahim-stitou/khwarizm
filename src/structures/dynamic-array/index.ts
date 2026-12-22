@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { arrayOperations, arrayScene, CAPACITY, createArray, type ArrayState } from "./logic";
@@ -244,5 +245,6 @@ export const dynamicArray = defineStructure<ArrayState>({
   },
   code,
   guide,
+  quiz,
   challenges,
 });

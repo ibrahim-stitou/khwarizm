@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { bstOperations, bstScene, countNodes, createBst, heightOf, inorder, MAX_NODES, type BstState } from "./logic";
@@ -300,5 +301,6 @@ export const bst = defineStructure<BstState>({
   },
   code: treeCode,
   guide,
+  quiz,
   challenges,
 });

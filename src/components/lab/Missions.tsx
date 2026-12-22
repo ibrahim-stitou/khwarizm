@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Eye, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarClock, Check, Eye, GraduationCap, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,9 @@ import type { AnyStructure, OpaqueState } from "@/engine/define";
 import { LEVEL_XP, LEVELS, type Challenge, type Level } from "@/engine/types";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
-import { levelProgress, nextMission } from "@/lib/xp";
+import { daysUntil, isDue } from "@/lib/review";
+import { levelProgress, nextMission, QUIZ_XP } from "@/lib/xp";
+import { useProgress } from "@/store/progress";
 import { nextStructure } from "@/structures/registry";
 
 const LEVEL_COLOR: Record<Level, string> = { 1: "text-success border-success/40", 2: "text-active border-active/40", 3: "text-compare border-compare/40" };
@@ -66,7 +68,7 @@ export function MissionCard({
             </button>
           </>
         ) : (
-          <AllDone after={after} />
+          <AllDone structure={structure} after={after} />
         )}
       </section>
     );
@@ -157,13 +159,22 @@ export function MissionCard({
   );
 }
 
-function AllDone({ after }: { after: AnyStructure | undefined }) {
+function AllDone({ structure, after }: { structure: AnyStructure; after: AnyStructure | undefined }) {
   const { t, l } = useI18n();
+  const mastered = useProgress((s) => Boolean(s.completed[`quiz:${structure.meta.slug}`]));
   return (
     <div>
       <p className="text-sm text-success">{t.lab.allDone}</p>
+      {/* Missions prove you can drive it; the quiz checks you can explain it. */}
+      {!mastered && (
+        <Button asChild size="sm" variant="primary" className="mt-3 mr-2">
+          <Link href={`/lab/${structure.meta.slug}/quiz/`}>
+            <GraduationCap /> {t.quiz.proveIt}: {t.quiz.take} <ArrowRight />
+          </Link>
+        </Button>
+      )}
       {after && (
-        <Button asChild size="sm" variant="primary" className="mt-3">
+        <Button asChild size="sm" variant={mastered ? "primary" : "outline"} className="mt-3">
           <Link href={`/lab/${after.meta.slug}/`}>
             {t.lab.nextStructure}: {l(after.meta.name)} <ArrowRight />
           </Link>
@@ -257,6 +268,37 @@ export function MissionBoard({
           );
         })}
       </ul>
+      <QuizLink structure={structure} />
     </section>
+  );
+}
+
+/** The mastery quiz, and later its spaced reviews: always one tap away from the missions. */
+function QuizLink({ structure }: { structure: AnyStructure }) {
+  const { t } = useI18n();
+  const slug = structure.meta.slug;
+  const card = useProgress((s) => s.review[slug]);
+  const [now] = useState(() => new Date());
+  const due = card ? isDue(card, now) : false;
+  return (
+    <Link
+      href={`/lab/${slug}/quiz/`}
+      className={cn(
+        "mt-3 flex w-full items-center gap-2 rounded-lg border border-dashed p-2.5 text-sm transition hover:border-active/60",
+        due && "border-solid border-compare/60 bg-compare/5",
+        card && !due && "border-solid border-success/40",
+      )}
+    >
+      {!card ? (
+        <GraduationCap className="size-4 text-active" />
+      ) : due ? (
+        <CalendarClock className="size-4 text-compare" />
+      ) : (
+        <BadgeCheck className="size-4 text-success" />
+      )}
+      <span className="flex-1 font-medium">{!card ? t.quiz.take : due ? t.quiz.due : t.quiz.mastered}</span>
+      <span className="font-mono text-[10px] text-muted">{!card ? `+${QUIZ_XP}` : due ? "" : t.quiz.reviewIn(daysUntil(card, now))}</span>
+      <ArrowRight className="size-4 text-muted" />
+    </Link>
   );
 }

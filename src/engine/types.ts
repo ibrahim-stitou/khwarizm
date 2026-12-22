@@ -285,6 +285,17 @@ export interface Guide {
   readonly interview: readonly InterviewProblem[];
 }
 
+/** One multiple-choice question of a structure's mastery quiz (also used for spaced review). */
+export interface QuizQuestion {
+  readonly id: string;
+  readonly question: LocalizedText;
+  /** A plain string reads the same in every language (O(1), [3, 5]...). */
+  readonly choices: readonly (string | LocalizedText)[];
+  readonly answer: number;
+  /** Why the answer is right: shown after every answer, right or wrong. */
+  readonly explain: LocalizedText;
+}
+
 export type Category = "linear" | "tree" | "associative" | "graph" | "string" | "algorithm";
 
 export interface StructureMeta {
@@ -317,6 +328,8 @@ export interface StructureModule<S> {
   readonly analogy: Analogy;
   readonly lesson: Lesson;
   readonly guide: Guide;
+  /** Mastery quiz: at least 5 questions. Reviews draw from the same pool. */
+  readonly quiz: readonly QuizQuestion[];
   readonly code: Readonly<Record<string, SnippetSource>>;
   readonly challenges: readonly Challenge<S>[];
   /** Default seed for a fresh lab. */

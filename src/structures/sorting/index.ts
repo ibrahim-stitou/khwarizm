@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { createSort, MAX_ITEMS, sortOperations, sortScene, type SortState } from "./logic";
@@ -466,5 +467,6 @@ export const sorting = defineStructure<SortState>({
   },
   code,
   guide,
+  quiz,
   challenges,
 });

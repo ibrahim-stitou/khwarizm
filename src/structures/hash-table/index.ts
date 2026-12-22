@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
 import { createHash, hashOperations, hashScene, keysOf, M, MAX_KEYS, type HashState } from "./logic";
@@ -256,5 +257,6 @@ export const hashTable = defineStructure<HashState>({
   },
   code,
   guide,
+  quiz,
   challenges,
 });

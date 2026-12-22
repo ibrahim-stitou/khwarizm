@@ -1,8 +1,13 @@
 import { LEVEL_XP, LEVELS, type Level, type LocalizedText } from "@/engine/types";
 import type { AnyStructure } from "@/engine/define";
+import type { ProgressData } from "./progressFile";
 
 /** XP for a correct prediction: small, but it adds up and rewards thinking first. */
 export const PREDICTION_XP = 2;
+/** Passing a structure's mastery quiz the first time. */
+export const QUIZ_XP = 30;
+/** Each spaced review passed on time. */
+export const REVIEW_XP = 5;
 
 export interface Rank {
   readonly min: number;
@@ -18,9 +23,13 @@ export const RANKS: readonly Rank[] = [
   { min: 1300, name: { en: "Legend", fr: "Légende" }, emoji: "🌌" },
 ];
 
-export function xpOf(structures: readonly AnyStructure[], completed: Readonly<Record<string, string>>, predictionsRight: number): number {
-  let xp = predictionsRight * PREDICTION_XP;
-  for (const s of structures) for (const c of s.challenges) if (completed[c.id]) xp += LEVEL_XP[c.level];
+export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, "completed" | "predictions" | "review">): number {
+  let xp = p.predictions.right * PREDICTION_XP;
+  for (const s of structures) {
+    for (const c of s.challenges) if (p.completed[c.id]) xp += LEVEL_XP[c.level];
+    if (p.completed[`quiz:${s.meta.slug}`]) xp += QUIZ_XP;
+  }
+  for (const card of Object.values(p.review)) xp += card.passes * REVIEW_XP;
   return xp;
 }
 

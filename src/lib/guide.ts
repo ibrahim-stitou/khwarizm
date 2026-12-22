@@ -30,7 +30,11 @@ export function nextDemoStep(challenge: Challenge<OpaqueState> | undefined, hist
  */
 export function resumePoint(completed: Readonly<Record<string, string>>): { structure: AnyStructure; href: string; started: boolean } | null {
   const mastered = (s: AnyStructure) => levelProgress(s, completed).every((p) => p.star);
-  const latest = Object.entries(completed).sort((a, b) => b[1].localeCompare(a[1]))[0]?.[0];
+  // Only missions say where the learner is on the path (quizzes and exercises do not).
+  const missions = new Set(STRUCTURES.flatMap((s) => s.challenges.map((c) => c.id)));
+  const latest = Object.entries(completed)
+    .filter(([id]) => missions.has(id))
+    .sort((a, b) => b[1].localeCompare(a[1]))[0]?.[0];
   const current = STRUCTURES.find((s) => s.challenges.some((c) => c.id === latest));
   const structure = current && !mastered(current) ? current : STRUCTURES.find((s) => !mastered(s));
   if (!structure) return null;

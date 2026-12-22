@@ -9,8 +9,9 @@ import { useProgress } from "@/store/progress";
 export function XpBadge() {
   const { t, l } = useI18n();
   const completed = useProgress((s) => s.completed);
-  const right = useProgress((s) => s.predictions.right);
-  const xp = xpOf(STRUCTURES, completed, right);
+  const predictions = useProgress((s) => s.predictions);
+  const review = useProgress((s) => s.review);
+  const xp = xpOf(STRUCTURES, { completed, predictions, review });
   const { rank, next, progress } = rankOf(xp);
   const title = next ? `${xp} ${t.xp.label} · ${next.min - xp} ${t.xp.label} ${t.xp.toNext} ${l(next.name)}` : `${xp} ${t.xp.label}`;
   return (

@@ -7,6 +7,7 @@ import { ArrowRight, Brain, Code2, Gauge, History, Sigma, Sparkles, Swords } fro
 import Link from "next/link";
 import { HeroPlayground } from "@/components/landing/HeroPlayground";
 import { LearningPath } from "@/components/landing/LearningPath";
+import { ReviewToday } from "@/components/landing/ReviewToday";
 import { GithubMark, REPO_URL, SiteHeader } from "@/components/shell/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
@@ -57,6 +58,7 @@ export default function Landing() {
       </section>
 
       <div className="pt-12 sm:pt-16">
+        <ReviewToday />
         <LearningPath />
       </div>
 
