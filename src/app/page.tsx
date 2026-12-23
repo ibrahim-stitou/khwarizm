@@ -1,13 +1,13 @@
 "use client";
 
-import { BrandMark } from "@/components/brand/BrandMark";
 import { InstallCard } from "@/components/shell/InstallApp";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Brain, Code2, Compass, Gauge, History, Sigma, Sparkles, Swords } from "lucide-react";
+import { ArrowRight, Brain, Code2, Gauge, History, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { HeroPlayground } from "@/components/landing/HeroPlayground";
 import { LearningPath } from "@/components/landing/LearningPath";
 import { ReviewToday } from "@/components/landing/ReviewToday";
+import { SiteFooter } from "@/components/landing/SiteFooter";
 import { GithubMark, REPO_URL, SiteHeader } from "@/components/shell/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
@@ -85,32 +85,11 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="flex flex-col items-center gap-2 border-t px-4 py-8 text-center text-sm text-muted">
-        <Link href="/course/" className="flex items-center gap-1.5 text-fg hover:text-active">
-          <BookOpen className="size-4" />
-          {t.course.title}
-        </Link>
-        <Link href="/choose/" className="flex items-center gap-1.5 text-fg hover:text-active">
-          <Compass className="size-4" />
-          {t.choose.title}
-        </Link>
-        <Link href="/duel/" className="flex items-center gap-1.5 text-fg hover:text-active">
-          <Swords className="size-4" />
-          {t.duel.title}
-        </Link>
-        <Link href="/cheatsheet/" className="flex items-center gap-1.5 text-fg hover:text-active">
-          <Sigma className="size-4" />
-          {t.sheet.title}
-        </Link>
-        <div className="my-3">
-          <InstallCard />
-        </div>
-        <p className="mt-3 flex max-w-xl items-start gap-2 text-left text-xs leading-relaxed">
-          <BrandMark className="mt-0.5 size-5 shrink-0 text-fg" />
-          <span>{t.landing.nameStory}</span>
-        </p>
-        {t.landing.footer}
-      </footer>
+      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16">
+        <InstallCard />
+      </section>
+
+      <SiteFooter />
     </div>
   );
 }
