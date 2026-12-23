@@ -100,6 +100,13 @@ export const SCENARIOS: readonly Scenario[] = [
     explain: { en: "People are vertices, friendships are edges. A BFS stopped at 2 hops gives exactly the friends of friends.", fr: "Les personnes sont des sommets, les amitiés des arêtes. Un BFS arrêté à 2 sauts donne exactement les amis d'amis." },
   },
   {
+    id: "network",
+    prompt: { en: "Cables keep being added between computers. After each one, you must answer instantly: can computer A reach computer B?", fr: "On ajoute sans cesse des câbles entre des ordinateurs. Après chacun, il faut répondre instantanément : l'ordinateur A peut-il joindre l'ordinateur B ?" },
+    options: ["union-find", "graph", "hash-table", "linked-list"],
+    answer: "union-find",
+    explain: { en: "Links are only added and you only ask \"same group?\": union per cable, find per question, both almost O(1). A BFS per question would cost O(V + E) each time.", fr: "On ne fait qu'ajouter des liens et demander « même groupe ? » : une union par câble, un find par question, quasi O(1) chacun. Un BFS par question coûterait O(V + E) à chaque fois." },
+  },
+  {
     id: "word-count",
     prompt: { en: "Count how many times each word appears in a whole book.", fr: "Compter combien de fois chaque mot apparaît dans un livre entier." },
     options: ["hash-table", "array", "stack", "heap"],

@@ -173,7 +173,9 @@ export type BigO = "O(1)" | "O(log n)" | "O(n)" | "O(n log n)" | "O(n²)" | "O(V
 export type OperationInput =
   | { readonly kind: "none" }
   | { readonly kind: "number"; readonly min: number; readonly max: number }
-  | { readonly kind: "text"; readonly maxLength: number };
+  | { readonly kind: "text"; readonly maxLength: number }
+  /** Two whole numbers typed in one field ("3 7", or "37" when both are single digits). Passed as "3 7". */
+  | { readonly kind: "pair"; readonly min: number; readonly max: number };
 
 export type OpArg = number | string | null;
 

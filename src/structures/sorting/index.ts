@@ -414,7 +414,7 @@ const challenges: Challenge<SortState>[] = [
 export const sorting = defineStructure<SortState>({
   meta: {
     slug: "sorting",
-    order: 11,
+    order: 12,
     name: t("Sorting algorithms", "Algorithmes de tri"),
     tagline: t("Six ways to sort the same bars, and what each one really costs.", "Six façons de trier les mêmes barres, et ce que chacune coûte vraiment."),
     category: "algorithm",

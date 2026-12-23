@@ -7,17 +7,24 @@ import type { AnyStructure } from "@/engine/define";
 import type { Suggestion } from "@/lib/guide";
 import type { OpArg, OperationInput } from "@/engine/types";
 import { useI18n } from "@/i18n";
+import { pairOf } from "@/lib/pair";
 import { cn } from "@/lib/utils";
 import { usePlayback } from "@/store/playback";
 
-type Parsed = { ok: true; arg: OpArg } | { ok: false };
+type Parsed = { ok: true; arg: OpArg; shown?: string } | { ok: false };
 
-function parse(input: OperationInput, raw: string): Parsed {
+/** `pairMode`: the shared field holds a pair, and number operations read its first value. */
+function parse(input: OperationInput, raw: string, pairMode = false): Parsed {
   if (input.kind === "none") return { ok: true, arg: null };
   const v = raw.trim();
   if (input.kind === "text") return v ? { ok: true, arg: v.slice(0, input.maxLength) } : { ok: false };
-  const n = Number(v);
-  return v !== "" && Number.isInteger(n) && n >= input.min && n <= input.max ? { ok: true, arg: n } : { ok: false };
+  if (input.kind === "pair") {
+    const p = pairOf(v, input.min, input.max);
+    return p ? { ok: true, arg: `${p[0]} ${p[1]}`, shown: `${p[0]}, ${p[1]}` } : { ok: false };
+  }
+  const first = pairMode ? (pairOf(v, input.min, input.max)?.[0] ?? v) : v;
+  const n = Number(first);
+  return first !== "" && Number.isInteger(n) && n >= input.min && n <= input.max ? { ok: true, arg: n } : { ok: false };
 }
 
 /**
@@ -48,15 +55,22 @@ export function OperationPanel({
     if (suggestion && suggestion.arg !== null) setValue(String(suggestion.arg));
   }
   const suggestedOp = suggestion ? structure.operations.find((o) => o.id === suggestion.op) : undefined;
-  const field = structure.operations.find((o) => o.input.kind !== "none")?.input;
+  const field = structure.operations.find((o) => o.input.kind === "pair")?.input ?? structure.operations.find((o) => o.input.kind !== "none")?.input;
   const isText = field?.kind === "text";
+  const pairMode = field?.kind === "pair";
 
   const randomValue = () => {
-    if (field?.kind === "number") setValue(String(field.min + Math.floor(Math.random() * (field.max - field.min + 1))));
+    if (field?.kind !== "number" && field?.kind !== "pair") return;
+    const pick = () => field.min + Math.floor(Math.random() * (field.max - field.min + 1));
+    if (field.kind === "number") return setValue(String(pick()));
+    const a = pick();
+    let b = pick();
+    while (b === a && field.max > field.min) b = pick();
+    setValue(`${a} ${b}`);
   };
 
   const first = structure.operations[0];
-  const firstParsed = first ? parse(first.input, value) : { ok: false as const };
+  const firstParsed = first ? parse(first.input, value, pairMode) : { ok: false as const };
 
   return (
     <section className={cn("rounded-xl border bg-panel p-2.5 sm:p-4", className)}>
@@ -81,7 +95,13 @@ export function OperationPanel({
               spellCheck={false}
               autoCapitalize="off"
               onChange={(e) =>
-                setValue(isText ? e.target.value.replace(/[^\p{L}]/gu, "").slice(0, field.kind === "text" ? field.maxLength : 8) : e.target.value.replace(/[^\d-]/g, "").slice(0, 4))
+                setValue(
+                  isText
+                    ? e.target.value.replace(/[^\p{L}]/gu, "").slice(0, field.kind === "text" ? field.maxLength : 8)
+                    : pairMode
+                      ? e.target.value.replace(/[^\d\s,]/g, "").slice(0, 7)
+                      : e.target.value.replace(/[^\d-]/g, "").slice(0, 4),
+                )
               }
               onKeyDown={(e) => {
                 if (e.key === "Enter" && first && firstParsed.ok) {
@@ -91,11 +111,11 @@ export function OperationPanel({
               }}
               className={cn(
                 "rounded-lg border bg-panel-2 px-2 py-1.5 font-mono text-base outline-none focus:border-active sm:text-sm",
-                isText ? "w-24 sm:w-28" : "w-14 sm:w-20",
+                isText || pairMode ? "w-24 sm:w-28" : "w-14 sm:w-20",
                 !firstParsed.ok && "border-danger",
               )}
             />
-            {field.kind === "number" && (
+            {(field.kind === "number" || pairMode) && (
               <Button variant="ghost" size="icon-sm" aria-label={t.lab.random} title={t.lab.random} onClick={randomValue} className="max-sm:-mr-1">
                 <Shuffle />
               </Button>
@@ -105,7 +125,7 @@ export function OperationPanel({
       </div>
       <div className={cn("grid gap-1.5 sm:gap-2", isText ? "grid-cols-1" : "grid-cols-2")}>
         {structure.operations.map((op, i) => {
-          const parsed = parse(op.input, value);
+          const parsed = parse(op.input, value, pairMode);
           const suggested = op.id === suggestedOp?.id;
           return (
             <Button
@@ -124,7 +144,7 @@ export function OperationPanel({
             >
               <span className="min-w-0 leading-tight">
                 {l(op.label)}
-                {op.input.kind !== "none" && <span className="ml-1 font-mono opacity-70">({parsed.ok ? String(parsed.arg) : "?"})</span>}
+                {op.input.kind !== "none" && <span className="ml-1 font-mono opacity-70">({parsed.ok ? (parsed.shown ?? String(parsed.arg)) : "?"})</span>}
               </span>
               <span className="ml-auto hidden shrink-0 font-mono text-[10px] opacity-60 sm:inline">{op.complexity.amortized ?? op.complexity.worst}</span>
             </Button>
