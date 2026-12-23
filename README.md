@@ -13,7 +13,7 @@
   <br><sub>▶ <a href="docs/assets/demo.mp4">Watch the full demo in HD (MP4)</a></sub>
 </p>
 
-**10 structures and a sorting lab, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra) → Sorting algorithms.
+**11 structures and a sorting lab, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra · topological sort · Prim · Kruskal) → Union-Find → Sorting algorithms.
 
 - ⏪ **Time travel**: every operation becomes a timeline you can play, pause, scrub and rewind (0.5× to 4×).
 - 🧠 **Predict mode**: the lab freezes at key moments and asks *"what happens next?"* before showing you.
@@ -22,7 +22,11 @@
 - 🧮 **Memory strip**: a mini RAM bar showing contiguous blocks vs scattered heap allocations.
 - 🥞 **Two lenses**: *Analogy* (pancakes, coffee lines, coat checks) or *Engineer* (addresses, buffers, structs).
 - 👉 **Guided from the first tap**: each lab opens on your next mission, the button to tap glows with its value already typed in, and the buttons stay pinned under the animation on phones. Everything else waits in tabs.
-- 🎯 **Three levels per structure**: *Discover* (guided, with a "Show me" demo), *Understand* (predict before you see), *Master* (break it, hit the worst case). Six missions per structure, 60 in total.
+- 🎯 **Three levels per structure**: *Discover* (guided, with a "Show me" demo), *Understand* (predict before you see), *Master* (break it, hit the worst case). Six to eight missions per structure.
+- ⌨️ **Write the code yourself** at `/lab/<structure>/code/`: 24 exercises (reverse a linked list, sift up a heap, rotate an AVL node, BFS…) in JavaScript, judged by tests right in your browser, in a sandboxed worker. Hints, a solution once you have tried, and your draft kept between visits.
+- 🎓 **Mastery quiz + spaced review**: pass a structure's quiz, then short reviews come back after 1, 3, 7, 14 and 30 days so it sticks. Today's reviews wait on the home page.
+- 🧭 **"Which structure would you pick?"** at [`/choose/`](https://khwarizm-one.vercel.app/choose/): 20 real problems, four candidates, one best fit, each answer explained.
+- 📚 **Lessons that go further**: when to use it, when to avoid it, and the classic interview problems for each structure.
 - ⭐ **XP & ranks**: missions and correct predictions earn XP, from 🌱 Novice to 🌌 Legend, and the landing page draws your progress as a metro line.
 - 🪟 **Live side views**: the BFS queue, the DFS stack, Dijkstra's distance table, a hash table's load factor, traversal output...
 - 🔗 **Deep links**: `/lab/stack/?seed=3,8&ops=push:5,pop` reproduces an exact state for students.
@@ -155,8 +159,11 @@ UI strings live in `src/i18n/en.ts` (source of truth) and `fr.ts`, which is type
 - [x] Duel mode: two structures, same operations, costs side by side
 - [x] Sorting algorithms: bubble, insertion, selection, merge, quick, heap
 - [x] Installable offline app (PWA)
+- [x] Mastery quizzes with spaced review, "which structure?" trainer, deeper lessons
+- [x] Write-the-code exercises judged in the browser
+- [x] Union-Find; topological sort, Prim and Kruskal on graphs
 - [ ] Daily challenge
-- [ ] Help wanted: Red-Black Tree, B-Tree, Union-Find, Segment Tree, Bloom Filter, Skip List
+- [ ] Help wanted: Red-Black Tree, B-Tree, Segment Tree, Bloom Filter, Skip List
 
 ## License
 
