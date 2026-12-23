@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Bug, Compass, FlaskConical, Plus, Scale, Sigma, Swords, type LucideIcon } from "lucide-react";
+import { BookOpen, Bug, Compass, Flame, FlaskConical, Plus, Scale, Sigma, Swords, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
@@ -86,6 +86,7 @@ export function SiteFooter() {
 
         <Column title={f.learn}>
           <li><FooterLink href="/lab/array/" icon={FlaskConical}>{f.lab}</FooterLink></li>
+          <li><FooterLink href="/daily/" icon={Flame}>{t.daily.title}</FooterLink></li>
           <li><FooterLink href="/course/" icon={BookOpen}>{f.course}</FooterLink></li>
           <li><FooterLink href="/choose/" icon={Compass}>{f.choose}</FooterLink></li>
           <li><FooterLink href="/duel/" icon={Swords}>{f.duel}</FooterLink></li>

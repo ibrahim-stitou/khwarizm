@@ -1,4 +1,5 @@
 /** Progress export/import: a small, versioned JSON file the learner keeps or moves between devices. */
+import { RESULT, type DailyResult } from "./daily";
 import type { ReviewCard } from "./review";
 
 export interface ProgressData {
@@ -7,6 +8,8 @@ export interface ProgressData {
   predictions: { right: number; total: number };
   /** slug → spaced-review card. Files from before reviews existed simply have none. */
   review: Record<string, ReviewCard>;
+  /** Local day (YYYY-MM-DD) → daily challenge result ("101"). Older files have none. */
+  daily: Record<string, DailyResult>;
 }
 
 /** Kept from the project's first name so older progress files still import. */
@@ -44,7 +47,9 @@ export function parseProgress(text: string): ProgressData | null {
     for (const [slug, c] of Object.entries(raw.review))
       if (ID.test(slug) && isRecord(c) && isCount(c.box) && c.box >= 1 && c.box <= 5 && typeof c.due === "string" && DAY.test(c.due) && isCount(c.passes))
         review[slug] = { box: c.box, due: c.due, passes: c.passes };
-  return { completed, practice, predictions: { right, total }, review };
+  const daily: Record<string, DailyResult> = {};
+  if (isRecord(raw.daily)) for (const [day, r] of Object.entries(raw.daily)) if (DAY.test(day) && typeof r === "string" && RESULT.test(r)) daily[day] = r;
+  return { completed, practice, predictions: { right, total }, review, daily };
 }
 
 /** The card that has been worked on the most wins: more passed reviews, then a higher box. */
@@ -65,5 +70,8 @@ export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
     const mine = review[slug];
     review[slug] = mine ? stronger(mine, card) : card;
   }
-  return { completed, practice, predictions, review };
+  // A day played on both devices: the copy that got further wins.
+  const daily = { ...a.daily };
+  for (const [day, r] of Object.entries(b.daily)) if (r.length > (daily[day]?.length ?? 0)) daily[day] = r;
+  return { completed, practice, predictions, review, daily };
 }

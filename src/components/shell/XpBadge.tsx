@@ -11,7 +11,8 @@ export function XpBadge() {
   const completed = useProgress((s) => s.completed);
   const predictions = useProgress((s) => s.predictions);
   const review = useProgress((s) => s.review);
-  const xp = xpOf(STRUCTURES, { completed, predictions, review });
+  const daily = useProgress((s) => s.daily);
+  const xp = xpOf(STRUCTURES, { completed, predictions, review, daily });
   const { rank, next, progress } = rankOf(xp);
   const title = next ? `${xp} ${t.xp.label} · ${next.min - xp} ${t.xp.label} ${t.xp.toNext} ${l(next.name)}` : `${xp} ${t.xp.label}`;
   return (

@@ -26,6 +26,7 @@
 - ⌨️ **Write the code yourself** at `/lab/<structure>/code/`: 24 exercises (reverse a linked list, sift up a heap, rotate an AVL node, BFS…) in JavaScript, judged by tests right in your browser, in a sandboxed worker. Hints, a solution once you have tried, and your draft kept between visits.
 - 🎓 **Mastery quiz + spaced review**: pass a structure's quiz, then short reviews come back after 1, 3, 7, 14 and 30 days so it sticks. Today's reviews wait on the home page.
 - 🧭 **"Which structure would you pick?"** at [`/choose/`](https://khwarizm-one.vercel.app/choose/): 20 real problems, four candidates, one best fit, each answer explained.
+- 🔥 **Daily challenge** at [`/daily/`](https://khwarizm-one.vercel.app/daily/): three quick rounds a day, the same for everyone (a concept question, the right structure for a real problem, and a generated puzzle to trace: stack, queue, BST, hashing, heap, binary search or BFS). One try per round, a streak to keep, a spoiler-free result to share.
 - 📖 **The full course** at [`/course/`](https://khwarizm-one.vercel.app/course/): a 108-page PDF in English and French (Big-O to interview prep, 36 chapters), each chapter one tap from the lab where you practise it.
 - 📚 **Lessons that go further**: when to use it, when to avoid it, and the classic interview problems for each structure.
 - ⭐ **XP & ranks**: missions and correct predictions earn XP, from 🌱 Novice to 🌌 Legend, and the landing page draws your progress as a metro line.
@@ -163,7 +164,7 @@ UI strings live in `src/i18n/en.ts` (source of truth) and `fr.ts`, which is type
 - [x] Mastery quizzes with spaced review, "which structure?" trainer, deeper lessons
 - [x] Write-the-code exercises judged in the browser
 - [x] Union-Find; topological sort, Prim and Kruskal on graphs
-- [ ] Daily challenge
+- [x] Daily challenge with streaks and generated trace puzzles
 - [ ] Help wanted: Red-Black Tree, B-Tree, Segment Tree, Bloom Filter, Skip List
 
 ## License

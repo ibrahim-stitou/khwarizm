@@ -6,6 +6,7 @@ import { ArrowRight, Brain, Code2, Gauge, History, Sparkles, Swords } from "luci
 import Link from "next/link";
 import { HeroPlayground } from "@/components/landing/HeroPlayground";
 import { LearningPath } from "@/components/landing/LearningPath";
+import { DailyCard } from "@/components/daily/DailyCard";
 import { ReviewToday } from "@/components/landing/ReviewToday";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { GithubMark, REPO_URL, SiteHeader } from "@/components/shell/SiteHeader";
@@ -58,6 +59,7 @@ export default function Landing() {
       </section>
 
       <div className="pt-12 sm:pt-16">
+        <DailyCard />
         <ReviewToday />
         <LearningPath />
       </div>

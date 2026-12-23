@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandMark } from "@/components/brand/BrandMark";
+import { StreakBadge } from "@/components/daily/StreakBadge";
 import { BookOpen, Command, Compass, Sigma, Swords } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
@@ -75,6 +76,8 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <span className="hidden xl:inline">{t.sheet.nav}</span>
         </Link>
         <InstallButton />
+        {/* Lab pages fill the header with their own controls: there, the streak waits for wider screens. */}
+        <StreakBadge className={children ? "hidden sm:flex" : undefined} />
         <XpBadge />
         <LocaleSwitch />
         <ThemeToggle />

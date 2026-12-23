@@ -149,23 +149,24 @@ describe("custom starting values", () => {
 });
 
 describe("progress file", () => {
-  const sample = { completed: { "bst:plant": "2026-12-01T10:00:00.000Z" }, practice: { bst: 4 }, predictions: { right: 3, total: 5 }, review: { bst: { box: 2, due: "2026-12-05", passes: 1 } } };
+  const sample = { completed: { "bst:plant": "2026-12-01T10:00:00.000Z" }, practice: { bst: 4 }, predictions: { right: 3, total: 5 }, review: { bst: { box: 2, due: "2026-12-05", passes: 1 } }, daily: { "2026-12-23": "101", "2026-12-24": "1" } };
   it("round-trips", () => {
     expect(parseProgress(serializeProgress(sample))).toEqual(sample);
   });
   it("rejects foreign files and drops malformed entries", () => {
     expect(parseProgress("not json")).toBeNull();
     expect(parseProgress(JSON.stringify({ completed: {} }))).toBeNull();
-    const dirty = JSON.stringify({ kind: "structuraflow/progress", completed: { "bst:plant": "nope", "<script>": "2026-01-01" }, practice: { bst: -2, avl: 3 }, predictions: { right: 9, total: 2 } });
-    expect(parseProgress(dirty)).toEqual({ completed: {}, practice: { avl: 3 }, predictions: { right: 2, total: 2 }, review: {} });
+    const dirty = JSON.stringify({ kind: "structuraflow/progress", completed: { "bst:plant": "nope", "<script>": "2026-01-01" }, practice: { bst: -2, avl: 3 }, predictions: { right: 9, total: 2 }, daily: { "2026-12-23": "1111", tomorrow: "1", "2026-12-24": "01" } });
+    expect(parseProgress(dirty)).toEqual({ completed: {}, practice: { avl: 3 }, predictions: { right: 2, total: 2 }, review: {}, daily: { "2026-12-24": "01" } });
   });
   it("merges without losing work", () => {
-    const other = { completed: { "bst:plant": "2026-11-01T10:00:00.000Z", "avl:rotate": "2026-12-02T10:00:00.000Z" }, practice: { bst: 2, avl: 7 }, predictions: { right: 1, total: 2 }, review: { bst: { box: 1, due: "2026-12-09", passes: 0 }, avl: { box: 3, due: "2026-12-20", passes: 2 } } };
+    const other = { completed: { "bst:plant": "2026-11-01T10:00:00.000Z", "avl:rotate": "2026-12-02T10:00:00.000Z" }, practice: { bst: 2, avl: 7 }, predictions: { right: 1, total: 2 }, review: { bst: { box: 1, due: "2026-12-09", passes: 0 }, avl: { box: 3, due: "2026-12-20", passes: 2 } }, daily: { "2026-12-23": "1", "2026-12-24": "110", "2026-12-22": "000" } };
     expect(mergeProgress(sample, other)).toEqual({
       completed: { "bst:plant": "2026-11-01T10:00:00.000Z", "avl:rotate": "2026-12-02T10:00:00.000Z" },
       practice: { bst: 4, avl: 7 },
       predictions: { right: 3, total: 5 },
       review: { bst: { box: 2, due: "2026-12-05", passes: 1 }, avl: { box: 3, due: "2026-12-20", passes: 2 } },
+      daily: { "2026-12-22": "000", "2026-12-23": "101", "2026-12-24": "110" },
     });
   });
 });

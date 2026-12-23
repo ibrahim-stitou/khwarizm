@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { mergeProgress, type ProgressData } from "@/lib/progressFile";
+import { ROUNDS, type DailyResult } from "@/lib/daily";
 import { schedule, type ReviewCard } from "@/lib/review";
 
 interface ProgressState {
@@ -13,12 +14,16 @@ interface ProgressState {
   predictions: { right: number; total: number };
   /** slug → spaced-review card, created when the mastery quiz is first passed. */
   review: Record<string, ReviewCard>;
+  /** Local day → daily challenge result, one character per round ("1" right, "0" wrong). */
+  daily: Record<string, DailyResult>;
   complete(challengeId: string): boolean;
   practise(slug: string): void;
   recordPrediction(correct: boolean): void;
   /** A finished quiz: marks the structure mastered on first pass and reschedules its review. */
   recordQuiz(slug: string, passed: boolean, now?: Date): void;
   /** Merge an imported file into the current progress. */
+  /** Records the answer to round `round` of `day`. One try per round: a second answer is ignored. */
+  answerDaily(day: string, round: number, right: boolean): boolean;
   absorb(data: ProgressData): void;
   reset(): void;
 }
@@ -30,6 +35,7 @@ export const useProgress = create<ProgressState>()(
       practice: {},
       predictions: { right: 0, total: 0 },
       review: {},
+      daily: {},
       /** Returns true the first time a challenge is completed (to trigger confetti once). */
       complete(challengeId) {
         if (get().completed[challengeId]) return false;
@@ -44,13 +50,18 @@ export const useProgress = create<ProgressState>()(
         const card = schedule(get().review[slug], passed, now);
         if (card) set((s) => ({ review: { ...s.review, [slug]: card } }));
       },
-      absorb: (data) =>
-        set((s) => mergeProgress({ completed: s.completed, practice: s.practice, predictions: s.predictions, review: s.review }, data)),
-      reset: () => set({ completed: {}, practice: {}, predictions: { right: 0, total: 0 }, review: {} }),
+      answerDaily(day, round, right) {
+        const so = get().daily[day] ?? "";
+        if (so.length !== round || round >= ROUNDS.length) return false;
+        set((s) => ({ daily: { ...s.daily, [day]: so + (right ? "1" : "0") } }));
+        return true;
+      },
+      absorb: (data) => set((s) => mergeProgress(progressSnapshot(s), data)),
+      reset: () => set({ completed: {}, practice: {}, predictions: { right: 0, total: 0 }, review: {}, daily: {} }),
     }),
     {
       name: "structuraflow:progress",
-      // Still version 1: `review` is purely additive, and the default merge keeps it {} for older saves.
+      // Still version 1: `review` and `daily` are purely additive, and the default merge keeps them {} for older saves.
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
@@ -59,7 +70,7 @@ export const useProgress = create<ProgressState>()(
 );
 
 /** Everything the progress file holds, read from the live store. */
-export function progressSnapshot(): ProgressData {
-  const { completed, practice, predictions, review } = useProgress.getState();
-  return { completed, practice, predictions, review };
+export function progressSnapshot(state: ProgressData = useProgress.getState()): ProgressData {
+  const { completed, practice, predictions, review, daily } = state;
+  return { completed, practice, predictions, review, daily };
 }

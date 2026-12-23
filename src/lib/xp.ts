@@ -1,5 +1,6 @@
 import { LEVEL_XP, LEVELS, type Level, type LocalizedText } from "@/engine/types";
 import type { AnyStructure } from "@/engine/define";
+import { dailyXp } from "./daily";
 import type { ProgressData } from "./progressFile";
 import { SCENARIOS } from "./scenarios";
 
@@ -28,7 +29,7 @@ export const RANKS: readonly Rank[] = [
   { min: 1300, name: { en: "Legend", fr: "Légende" }, emoji: "🌌" },
 ];
 
-export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, "completed" | "predictions" | "review">): number {
+export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, "completed" | "predictions" | "review" | "daily">): number {
   let xp = p.predictions.right * PREDICTION_XP;
   for (const s of structures) {
     for (const c of s.challenges) if (p.completed[c.id]) xp += LEVEL_XP[c.level];
@@ -37,6 +38,7 @@ export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, 
   }
   for (const card of Object.values(p.review)) xp += card.passes * REVIEW_XP;
   for (const s of SCENARIOS) if (p.completed[`pick:${s.id}`]) xp += PICK_XP;
+  for (const result of Object.values(p.daily)) xp += dailyXp(result);
   return xp;
 }
 
