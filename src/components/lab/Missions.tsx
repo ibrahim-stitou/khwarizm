@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BadgeCheck, CalendarClock, Check, Eye, GraduationCap, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarClock, Check, CodeXml, Eye, GraduationCap, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { LEVEL_XP, LEVELS, type Challenge, type Level } from "@/engine/types";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { daysUntil, isDue } from "@/lib/review";
-import { levelProgress, nextMission, QUIZ_XP } from "@/lib/xp";
+import { EXERCISE_XP, levelProgress, nextMission, QUIZ_XP } from "@/lib/xp";
 import { useProgress } from "@/store/progress";
 import { nextStructure } from "@/structures/registry";
 
@@ -269,7 +269,31 @@ export function MissionBoard({
         })}
       </ul>
       <QuizLink structure={structure} />
+      <CodeLink structure={structure} />
     </section>
+  );
+}
+
+/** "Write the code": implementing it yourself is the final proof. */
+function CodeLink({ structure }: { structure: AnyStructure }) {
+  const { t } = useI18n();
+  const completed = useProgress((s) => s.completed);
+  const total = structure.exercises.length;
+  const done = structure.exercises.filter((e) => completed[`code:${e.id}`]).length;
+  const all = done === total;
+  return (
+    <Link
+      href={`/lab/${structure.meta.slug}/code/`}
+      className={cn(
+        "mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed p-2.5 text-sm transition hover:border-active/60",
+        all && "border-solid border-success/40",
+      )}
+    >
+      {all ? <BadgeCheck className="size-4 text-success" /> : <CodeXml className="size-4 text-active" />}
+      <span className="flex-1 font-medium">{t.exercise.take}</span>
+      <span className="font-mono text-[10px] text-muted">{done > 0 ? t.exercise.progress(done, total) : `+${EXERCISE_XP * total}`}</span>
+      <ArrowRight className="size-4 text-muted" />
+    </Link>
   );
 }
 

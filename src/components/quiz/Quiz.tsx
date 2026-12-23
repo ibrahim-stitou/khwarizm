@@ -2,7 +2,7 @@
 
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CodeXml, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { StructureIcon } from "@/components/shell/icons";
@@ -192,6 +192,13 @@ export function Quiz({ structure }: { structure: AnyStructure }) {
                   <RotateCcw /> {t.quiz.retry}
                 </Button>
               ) : null}
+              {outcome.passed && (
+                <Button asChild variant="outline">
+                  <Link href={`/lab/${slug}/code/`}>
+                    <CodeXml /> {t.exercise.quizCta}
+                  </Link>
+                </Button>
+              )}
               <Button asChild variant="outline">
                 <Link href={`/lab/${slug}/`}>{t.quiz.backToLab}</Link>
               </Button>

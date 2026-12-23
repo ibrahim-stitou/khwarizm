@@ -64,10 +64,22 @@ async function cacheFirst(request) {
   return (await caches.match(keyOf(request))) ?? fetchAndKeep(request);
 }
 
+/**
+ * Web Worker scripts read their bootstrap config from their own URL (?params=…).
+ * A worker's location is its response's URL, and a cached response carries the
+ * cache key (no query), so hand back a fresh Response: it keeps the requested URL.
+ */
+async function workerScript(request) {
+  const hit = await caches.match(keyOf(request));
+  if (!hit) return fetch(request);
+  return new Response(hit.body, { status: hit.status, statusText: hit.statusText, headers: hit.headers });
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (request.destination === "worker") return event.respondWith(workerScript(request));
   event.respondWith(url.pathname.startsWith("/_next/static/") ? cacheFirst(request) : networkFirst(request));
 });

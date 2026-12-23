@@ -11,6 +11,8 @@ export const QUIZ_XP = 30;
 export const REVIEW_XP = 5;
 /** A "which structure?" problem solved on the first try. */
 export const PICK_XP = 5;
+/** A "write the code" exercise whose tests all pass. */
+export const EXERCISE_XP = 40;
 
 export interface Rank {
   readonly min: number;
@@ -31,6 +33,7 @@ export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, 
   for (const s of structures) {
     for (const c of s.challenges) if (p.completed[c.id]) xp += LEVEL_XP[c.level];
     if (p.completed[`quiz:${s.meta.slug}`]) xp += QUIZ_XP;
+    for (const e of s.exercises) if (p.completed[`code:${e.id}`]) xp += EXERCISE_XP;
   }
   for (const card of Object.values(p.review)) xp += card.passes * REVIEW_XP;
   for (const s of SCENARIOS) if (p.completed[`pick:${s.id}`]) xp += PICK_XP;

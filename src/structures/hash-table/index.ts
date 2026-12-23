@@ -1,4 +1,5 @@
 import { guide } from "./learn";
+import { exercises } from "./exercises";
 import { quiz } from "./quiz";
 import { defineStructure } from "@/engine/define";
 import type { Challenge, LocalizedText, SnippetSource } from "@/engine/types";
@@ -258,5 +259,6 @@ export const hashTable = defineStructure<HashState>({
   code,
   guide,
   quiz,
+  exercises,
   challenges,
 });

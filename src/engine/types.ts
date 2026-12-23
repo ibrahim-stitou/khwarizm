@@ -287,6 +287,43 @@ export interface Guide {
   readonly interview: readonly InterviewProblem[];
 }
 
+/**
+ * How a value crosses between the judge and the learner's code. Tests are written
+ * with plain arrays; the judge turns them into real nodes before the call and back
+ * into arrays afterwards, so results can be compared and shown.
+ *   list: [1, 2, 3]            ⇄ { value: 1, next: { value: 2, next: … } }
+ *   tree: [5, 3, 8, null, 4]   ⇄ { value, left, right } (level order, null = no child)
+ *   trie: ["car", "cat"]       ⇄ { children: { c: { … } }, end: false } (read back sorted)
+ */
+export type ValueShape = "list" | "tree" | "trie";
+
+export interface ExerciseTest {
+  readonly args: readonly unknown[];
+  readonly expected: unknown;
+}
+
+/** "Write the code yourself": one function to implement, judged in the browser. */
+export interface Exercise {
+  /** Unique across the app; completion is stored as "code:<id>". */
+  readonly id: string;
+  readonly title: LocalizedText;
+  /** What the function must do. Plain sentences, `code` in backticks. */
+  readonly prompt: LocalizedText;
+  /** Name of the function the judge calls. */
+  readonly entry: string;
+  readonly params: readonly { readonly name: string; readonly shape?: ValueShape }[];
+  /** What is compared: the return value (default) or an argument changed in place. */
+  readonly result?: { readonly from?: "return" | number; readonly shape?: ValueShape };
+  /** Starting code: the signature and an empty body. JavaScript. */
+  readonly starter: string;
+  /** A reference solution, shown on request. */
+  readonly solution: string;
+  readonly hints: readonly LocalizedText[];
+  /** Shortcuts that would skip the point of the exercise, e.g. `.sort(` in a sorting exercise. */
+  readonly forbid?: readonly { readonly pattern: string; readonly why: LocalizedText }[];
+  readonly tests: readonly ExerciseTest[];
+}
+
 /** One multiple-choice question of a structure's mastery quiz (also used for spaced review). */
 export interface QuizQuestion {
   readonly id: string;
@@ -332,6 +369,8 @@ export interface StructureModule<S> {
   readonly guide: Guide;
   /** Mastery quiz: at least 5 questions. Reviews draw from the same pool. */
   readonly quiz: readonly QuizQuestion[];
+  /** "Write the code": about two functions to implement, checked by tests in the browser. */
+  readonly exercises: readonly Exercise[];
   readonly code: Readonly<Record<string, SnippetSource>>;
   readonly challenges: readonly Challenge<S>[];
   /** Default seed for a fresh lab. */

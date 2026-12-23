@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { usePreferences } from "@/store/preferences";
+import { useDrafts } from "@/store/drafts";
 import { useProgress } from "@/store/progress";
 import { registerServiceWorker } from "@/lib/install";
 import { CommandPalette } from "./CommandPalette";
@@ -20,6 +21,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const hadPrefs = localStorage.getItem("structuraflow:prefs") !== null;
     void usePreferences.persist.rehydrate();
     void useProgress.persist.rehydrate();
+    void useDrafts.persist.rehydrate();
     registerServiceWorker();
     // First visit: follow the browser language.
     if (!hadPrefs && navigator.language.toLowerCase().startsWith("fr")) usePreferences.getState().setLocale("fr");
