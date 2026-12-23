@@ -1,7 +1,7 @@
 "use client";
 
 import { BrandMark } from "@/components/brand/BrandMark";
-import { Command, Compass, Sigma, Swords } from "lucide-react";
+import { BookOpen, Command, Compass, Sigma, Swords } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { LocaleSwitch, ThemeToggle } from "./Controls";
@@ -38,6 +38,15 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
             <Command className="size-3" />K
           </kbd>
         </button>
+        <Link
+          href="/course/"
+          title={t.course.title}
+          aria-label={t.course.title}
+          className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg"
+        >
+          <BookOpen className="size-4" />
+          <span className="hidden xl:inline">{t.course.nav}</span>
+        </Link>
         <Link
           href="/choose/"
           title={t.choose.title}

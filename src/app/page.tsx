@@ -3,7 +3,7 @@
 import { BrandMark } from "@/components/brand/BrandMark";
 import { InstallCard } from "@/components/shell/InstallApp";
 import { motion } from "framer-motion";
-import { ArrowRight, Brain, Code2, Compass, Gauge, History, Sigma, Sparkles, Swords } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Code2, Compass, Gauge, History, Sigma, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { HeroPlayground } from "@/components/landing/HeroPlayground";
 import { LearningPath } from "@/components/landing/LearningPath";
@@ -86,6 +86,10 @@ export default function Landing() {
       </section>
 
       <footer className="flex flex-col items-center gap-2 border-t px-4 py-8 text-center text-sm text-muted">
+        <Link href="/course/" className="flex items-center gap-1.5 text-fg hover:text-active">
+          <BookOpen className="size-4" />
+          {t.course.title}
+        </Link>
         <Link href="/choose/" className="flex items-center gap-1.5 text-fg hover:text-active">
           <Compass className="size-4" />
           {t.choose.title}

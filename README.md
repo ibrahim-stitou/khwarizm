@@ -26,6 +26,7 @@
 - ⌨️ **Write the code yourself** at `/lab/<structure>/code/`: 24 exercises (reverse a linked list, sift up a heap, rotate an AVL node, BFS…) in JavaScript, judged by tests right in your browser, in a sandboxed worker. Hints, a solution once you have tried, and your draft kept between visits.
 - 🎓 **Mastery quiz + spaced review**: pass a structure's quiz, then short reviews come back after 1, 3, 7, 14 and 30 days so it sticks. Today's reviews wait on the home page.
 - 🧭 **"Which structure would you pick?"** at [`/choose/`](https://khwarizm-one.vercel.app/choose/): 20 real problems, four candidates, one best fit, each answer explained.
+- 📖 **The full course** at [`/course/`](https://khwarizm-one.vercel.app/course/): a 109-page PDF in French (Big-O to interview prep, 36 chapters), each chapter one tap from the lab where you practise it.
 - 📚 **Lessons that go further**: when to use it, when to avoid it, and the classic interview problems for each structure.
 - ⭐ **XP & ranks**: missions and correct predictions earn XP, from 🌱 Novice to 🌌 Legend, and the landing page draws your progress as a metro line.
 - 🪟 **Live side views**: the BFS queue, the DFS stack, Dijkstra's distance table, a hash table's load factor, traversal output...

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BadgeCheck, CalendarClock, Check, CodeXml, Eye, GraduationCap, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, CalendarClock, Check, CodeXml, Eye, GraduationCap, Lightbulb, Lock, RotateCcw, Square, Star, Target, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { LEVEL_XP, LEVELS, type Challenge, type Level } from "@/engine/types";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { daysUntil, isDue } from "@/lib/review";
+import { chapterFor, chapterUrl } from "@/lib/course";
 import { EXERCISE_XP, levelProgress, nextMission, QUIZ_XP } from "@/lib/xp";
 import { useProgress } from "@/store/progress";
 import { nextStructure } from "@/structures/registry";
@@ -270,6 +271,7 @@ export function MissionBoard({
       </ul>
       <QuizLink structure={structure} />
       <CodeLink structure={structure} />
+      <CourseLink slug={structure.meta.slug} />
     </section>
   );
 }
@@ -294,6 +296,26 @@ function CodeLink({ structure }: { structure: AnyStructure }) {
       <span className="font-mono text-[10px] text-muted">{done > 0 ? t.exercise.progress(done, total) : `+${EXERCISE_XP * total}`}</span>
       <ArrowRight className="size-4 text-muted" />
     </Link>
+  );
+}
+
+/** The matching chapter of the PDF course, opened at its page. */
+function CourseLink({ slug }: { slug: string }) {
+  const { t } = useI18n();
+  const chapter = chapterFor(slug);
+  if (!chapter) return null;
+  return (
+    <a
+      href={chapterUrl(chapter.page)}
+      target="_blank"
+      rel="noreferrer"
+      className="mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed p-2.5 text-sm transition hover:border-active/60"
+    >
+      <BookOpen className="size-4 text-active" />
+      <span className="flex-1 font-medium">{t.course.fromLab(chapter.n)}</span>
+      <span className="font-mono text-[10px] text-muted">{t.course.pdf}</span>
+      <ArrowRight className="size-4 text-muted" />
+    </a>
   );
 }
 
