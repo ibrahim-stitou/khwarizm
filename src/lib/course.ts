@@ -1,8 +1,8 @@
-import type { LocalizedText } from "@/engine/types";
+import type { Locale, LocalizedText } from "@/engine/types";
 
-/** The companion course: a French PDF, served from public/course/. */
-export const COURSE_PDF = "/course/dsa-python-fr.pdf";
-export const COURSE_PAGES = 109;
+/** The companion course: one PDF per language, served from public/course/, same page numbers. */
+export const COURSE_PDF: LocalizedText = { en: "/course/dsa-python-en.pdf", fr: "/course/dsa-python-fr.pdf" };
+export const COURSE_PAGES = 108;
 
 export interface CourseChapter {
   n: number;
@@ -79,7 +79,7 @@ export const COURSE: readonly CoursePart[] = [
   },
 ];
 
-export const chapterUrl = (page: number) => `${COURSE_PDF}#page=${page}`;
+export const chapterUrl = (page: number, locale: Locale) => `${COURSE_PDF[locale]}#page=${page}`;
 
 /** The first chapter that practises this lab, for a "read the chapter" link. */
 export function chapterFor(slug: string): CourseChapter | undefined {

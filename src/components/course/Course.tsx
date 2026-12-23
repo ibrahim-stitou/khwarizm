@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 import { COURSE, COURSE_PAGES, COURSE_PDF, chapterUrl } from "@/lib/course";
 
 export function Course() {
-  const { t, l } = useI18n();
+  const { t, l, locale } = useI18n();
   const chapters = COURSE.reduce((n, p) => n + p.chapters.length, 0);
   return (
     <div className="min-h-dvh">
@@ -24,7 +24,7 @@ export function Course() {
 
         <div className="mt-4 flex flex-wrap gap-2">
           <a
-            href={COURSE_PDF}
+            href={COURSE_PDF[locale]}
             target="_blank"
             rel="noreferrer"
             className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-active px-4 text-sm font-semibold text-white transition hover:brightness-110 sm:flex-none"
@@ -33,8 +33,8 @@ export function Course() {
             {t.course.open}
           </a>
           <a
-            href={COURSE_PDF}
-            download="cours-dsa-python.pdf"
+            href={COURSE_PDF[locale]}
+            download={t.course.file}
             className="flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-medium transition hover:border-active/60"
           >
             <Download className="size-4" />
@@ -51,7 +51,7 @@ export function Course() {
               {part.chapters.map((ch) => (
                 <li key={ch.n} className="flex items-center gap-2 p-1.5 ps-3">
                   <a
-                    href={chapterUrl(ch.page)}
+                    href={chapterUrl(ch.page, locale)}
                     target="_blank"
                     rel="noreferrer"
                     className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-md text-sm hover:text-active"

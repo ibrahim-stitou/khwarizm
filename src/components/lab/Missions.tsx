@@ -301,12 +301,12 @@ function CodeLink({ structure }: { structure: AnyStructure }) {
 
 /** The matching chapter of the PDF course, opened at its page. */
 function CourseLink({ slug }: { slug: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const chapter = chapterFor(slug);
   if (!chapter) return null;
   return (
     <a
-      href={chapterUrl(chapter.page)}
+      href={chapterUrl(chapter.page, locale)}
       target="_blank"
       rel="noreferrer"
       className="mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed p-2.5 text-sm transition hover:border-active/60"
