@@ -5,6 +5,7 @@ import { StreakBadge } from "@/components/daily/StreakBadge";
 import { BookOpen, Command, Compass, Sigma, SquareTerminal, Swords } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
+import { cn } from "@/lib/utils";
 import { LocaleSwitch, ThemeToggle } from "./Controls";
 import { openPalette } from "./CommandPalette";
 import { InstallButton } from "./InstallApp";
@@ -25,6 +26,8 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 
 export function SiteHeader({ children }: { children?: React.ReactNode }) {
   const { t } = useI18n();
+  // Lab pages put their own controls in the header: their links stay icons until there is room for words.
+  const label = children ? "hidden min-[1700px]:inline" : "hidden xl:inline";
   return (
     <header className="sticky top-0 z-30 border-b bg-bg/80 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="flex h-14 items-center gap-1.5 px-2 sm:gap-3 sm:px-4">
@@ -32,7 +35,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
         <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 sm:gap-2">{children}</div>
         <button
           onClick={openPalette}
-          className="hidden shrink-0 items-center gap-2 rounded-lg border bg-panel px-2.5 py-1.5 text-xs text-muted transition hover:text-fg lg:flex"
+          className={cn("hidden shrink-0 items-center gap-2 rounded-lg border bg-panel px-2.5 py-1.5 text-xs text-muted transition hover:text-fg", children ? "xl:flex" : "lg:flex")}
         >
           {t.nav.search}
           <kbd className="flex items-center gap-0.5 rounded border bg-panel-2 px-1 font-mono text-[10px]">
@@ -46,7 +49,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg"
         >
           <BookOpen className="size-4" />
-          <span className="hidden xl:inline">{t.course.nav}</span>
+          <span className={label}>{t.course.nav}</span>
         </Link>
         <Link
           href="/playground/"
@@ -55,34 +58,34 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg max-[400px]:hidden"
         >
           <SquareTerminal className="size-4" />
-          <span className="hidden xl:inline">{t.run.nav}</span>
+          <span className={label}>{t.run.nav}</span>
         </Link>
         <Link
           href="/choose/"
           title={t.choose.title}
           aria-label={t.choose.title}
-          className="hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg sm:flex"
+          className={cn("hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg", children ? "lg:flex" : "sm:flex")}
         >
           <Compass className="size-4" />
-          <span className="hidden xl:inline">{t.choose.nav}</span>
+          <span className={label}>{t.choose.nav}</span>
         </Link>
         <Link
           href="/duel/"
           title={t.duel.title}
           aria-label={t.duel.title}
-          className="hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg sm:flex"
+          className={cn("hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg", children ? "lg:flex" : "sm:flex")}
         >
           <Swords className="size-4" />
-          <span className="hidden xl:inline">{t.duel.nav}</span>
+          <span className={label}>{t.duel.nav}</span>
         </Link>
         <Link
           href="/cheatsheet/"
           title={t.sheet.nav}
           aria-label={t.sheet.nav}
-          className="hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg sm:flex"
+          className={cn("hidden shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg", children ? "lg:flex" : "sm:flex")}
         >
           <Sigma className="size-4" />
-          <span className="hidden xl:inline">{t.sheet.nav}</span>
+          <span className={label}>{t.sheet.nav}</span>
         </Link>
         <InstallButton />
         {/* Lab pages fill the header with their own controls: there, the streak waits for wider screens. */}
