@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Brain, Code2, Gauge, History, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { HeroPlayground } from "@/components/landing/HeroPlayground";
+import { HeroTitle } from "@/components/landing/HeroTitle";
 import { LearningPath } from "@/components/landing/LearningPath";
 import { DailyCard } from "@/components/daily/DailyCard";
 import { ReviewToday } from "@/components/landing/ReviewToday";
@@ -30,13 +31,14 @@ export default function Landing() {
 
       <section className="dot-grid relative overflow-hidden">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[880px] -translate-x-1/2 rounded-full bg-active/15 blur-[120px]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span className="mb-5 inline-flex rounded-full border bg-panel/70 px-3 py-1 text-xs text-muted">{t.landing.eyebrow}</span>
-            <h1 className="text-[2.1rem] leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              {t.landing.title1}{" "}
-              <span className="bg-gradient-to-r from-blue-500 via-emerald-400 to-amber-400 bg-clip-text text-transparent">{t.landing.title2}</span>
-            </h1>
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border bg-panel/70 px-3 py-1 text-xs text-muted">
+              <span className="font-semibold text-fg" lang="ar">خوارزم</span>
+              <span className="h-3 w-px bg-border" />
+              {t.landing.eyebrow}
+            </span>
+            <HeroTitle line1={t.landing.title1} line2={t.landing.title2} />
             <p className="mt-5 max-w-xl text-lg text-pretty text-muted">{t.landing.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="primary" size="lg">

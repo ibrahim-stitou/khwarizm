@@ -4,11 +4,11 @@ export const fr: Dictionary = {
   brand: { name: "Khwarizm", tagline: "Des structures de données qu'on touche du doigt." },
   nav: { lab: "Labo", roadmap: "Feuille de route", github: "GitHub", search: "Rechercher", language: "Langue", theme: "Thème" },
   landing: {
-    eyebrow: "Open source · 100 % dans votre navigateur · EN / FR",
-    title1: "Arrêtez de lire sur les structures de données.",
-    title2: "Jouez avec.",
+    eyebrow: "D'al-Khwarizmi, Bagdad, vers 820, à votre navigateur",
+    title1: "Voyez les données bouger.",
+    title2: "Puis faites-les bouger vous-même.",
     subtitle:
-      "Avancez pointeur par pointeur, remontez le temps, prédisez l'étape suivante et voyez le vrai coût de chaque opération. Sans manuel, sans compte, sans installation.",
+      "Empiler, dépiler, tourner, rehacher : chaque opération se déroule pas à pas, avec sa ligne de code et son vrai coût à côté. Vous devinez l'étape suivante avant de la voir, et c'est ce qui fait retenir.",
     cta: "Ouvrir le labo",
     start: (name: string) => `Commencer par la leçon 1 : ${name}`,
     resume: (name: string) => `Continuer : ${name}`,

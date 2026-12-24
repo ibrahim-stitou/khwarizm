@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "Khwarizm",
-    description: "Stop reading about data structures. Start playing with them.",
+    description: "Watch the data move. Then move it yourself.",
     images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "Khwarizm" }],
   },
 };

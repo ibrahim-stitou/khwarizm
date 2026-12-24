@@ -2,11 +2,11 @@ export const en = {
   brand: { name: "Khwarizm", tagline: "Data structures you can touch." },
   nav: { lab: "Lab", roadmap: "Roadmap", github: "GitHub", search: "Search", language: "Language", theme: "Theme" },
   landing: {
-    eyebrow: "Open source · 100% in your browser · EN / FR",
-    title1: "Stop reading about data structures.",
-    title2: "Start playing with them.",
+    eyebrow: "From al-Khwarizmi, Baghdad, c. 820, to your browser",
+    title1: "Watch the data move.",
+    title2: "Then move it yourself.",
     subtitle:
-      "Step through every pointer move, rewind time, predict the next frame, and watch the real cost of each operation. No textbook, no account, no install.",
+      "Push, pop, rotate, rehash: every operation plays out step by step, with its line of code and its real cost beside it. You guess the next step before you see it, and that is what makes it stick.",
     cta: "Open the lab",
     start: (name: string) => `Start with lesson 1: ${name}`,
     resume: (name: string) => `Continue: ${name}`,
