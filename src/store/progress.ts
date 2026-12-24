@@ -17,6 +17,8 @@ interface ProgressState {
   /** Local day → daily challenge result, one character per round ("1" right, "0" wrong). */
   daily: Record<string, DailyResult>;
   complete(challengeId: string): boolean;
+  /** For checklists, which can also be unticked. */
+  toggle(id: string): void;
   practise(slug: string): void;
   recordPrediction(correct: boolean): void;
   /** A finished quiz: marks the structure mastered on first pass and reschedules its review. */
@@ -42,6 +44,13 @@ export const useProgress = create<ProgressState>()(
         set((s) => ({ completed: { ...s.completed, [challengeId]: new Date().toISOString() } }));
         return true;
       },
+      toggle: (id) =>
+        set((s) => {
+          const completed = { ...s.completed };
+          if (completed[id]) delete completed[id];
+          else completed[id] = new Date().toISOString();
+          return { completed };
+        }),
       practise: (slug) => set((s) => ({ practice: { ...s.practice, [slug]: (s.practice[slug] ?? 0) + 1 } })),
       recordPrediction: (correct) =>
         set((s) => ({ predictions: { right: s.predictions.right + (correct ? 1 : 0), total: s.predictions.total + 1 } })),

@@ -7,6 +7,7 @@ import { exportProgress } from "./ProgressTransfer";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/i18n";
+import { CHAPTERS, chapterHref } from "@/lib/course";
 import { cn } from "@/lib/utils";
 import { STRUCTURES } from "@/structures/registry";
 import { usePreferences } from "@/store/preferences";
@@ -80,6 +81,7 @@ export function CommandPalette() {
       { id: "export", group: t.palette.actions, label: t.transfer.export, icon: Download, run: exportProgress },
       { id: "lang", group: t.palette.actions, label: locale === "en" ? "Passer en français" : "Switch to English", icon: Languages, run: () => prefs.setLocale(locale === "en" ? "fr" : "en") },
       { id: "theme", group: t.palette.actions, label: t.nav.theme, icon: Moon, run: () => prefs.setTheme(prefs.theme === "dark" ? "light" : "dark") },
+      ...CHAPTERS.map((ch) => ({ id: `chapter-${ch.n}`, group: t.course.nav, label: l(ch.title), hint: t.course.chapter(ch.n), icon: BookOpen, run: () => router.push(chapterHref(ch)) })),
     );
     const q = query.trim().toLowerCase();
     return q ? list.filter((i) => `${i.label} ${i.hint ?? ""}`.toLowerCase().includes(q)) : list;

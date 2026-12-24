@@ -27,7 +27,8 @@
 - 🎓 **Mastery quiz + spaced review**: pass a structure's quiz, then short reviews come back after 1, 3, 7, 14 and 30 days so it sticks. Today's reviews wait on the home page.
 - 🧭 **"Which structure would you pick?"** at [`/choose/`](https://khwarizm-one.vercel.app/choose/): 20 real problems, four candidates, one best fit, each answer explained.
 - 🔥 **Daily challenge** at [`/daily/`](https://khwarizm-one.vercel.app/daily/): three quick rounds a day, the same for everyone (a concept question, the right structure for a real problem, and a generated puzzle to trace: stack, queue, BST, hashing, heap, binary search or BFS). One try per round, a streak to keep, a spoiler-free result to share.
-- 📖 **The full course** at [`/course/`](https://khwarizm-one.vercel.app/course/): a 108-page PDF in English and French (Big-O to interview prep, 36 chapters), each chapter one tap from the lab where you practise it.
+- 📖 **An interactive course** at [`/course/`](https://khwarizm-one.vercel.app/course/): 36 chapters in English and French, from Big-O to interview prep. Run and change every Python example, solve 52 problems before seeing their solutions, play with the live structure in the middle of the chapter. Also a 108-page PDF.
+- 💻 **Code playground** at [`/playground/`](https://khwarizm-one.vercel.app/playground/): Python, JavaScript, TypeScript and C++ run in your browser, on your machine (real CPython and real clang, compiled to WebAssembly). No server; once a language is downloaded it works offline.
 - 📚 **Lessons that go further**: when to use it, when to avoid it, and the classic interview problems for each structure.
 - ⭐ **XP & ranks**: missions and correct predictions earn XP, from 🌱 Novice to 🌌 Legend, and the landing page draws your progress as a metro line.
 - 🪟 **Live side views**: the BFS queue, the DFS stack, Dijkstra's distance table, a hash table's load factor, traversal output...
@@ -97,8 +98,12 @@ src/
 │   ├── playback/           # transport bar, clock, prediction card
 │   ├── inspector/          # code tracer, complexity meter, memory strip
 │   ├── lab/                # the split-screen lab + useLab hook
+│   ├── course/             # chapter reader: runnable examples, problems, live lab
+│   ├── code/               # editor, program output, useRunner hook
 │   ├── landing/            # live hero playground (same engine as the lab)
 │   └── shell/              # header, controls, command palette, providers
+├── course/chapters/        # the course's text, extracted from the PDFs (scripts/extract-course.py)
+├── lib/runner/             # runs programs in web workers (Python and C++ workers: public/runner/)
 └── i18n/                   # typed UI dictionaries (en.ts is the source of truth)
 ```
 
@@ -165,6 +170,7 @@ UI strings live in `src/i18n/en.ts` (source of truth) and `fr.ts`, which is type
 - [x] Write-the-code exercises judged in the browser
 - [x] Union-Find; topological sort, Prim and Kruskal on graphs
 - [x] Daily challenge with streaks and generated trace puzzles
+- [x] Interactive course, and a playground for Python, JavaScript, TypeScript and C++
 - [ ] Help wanted: Red-Black Tree, B-Tree, Segment Tree, Bloom Filter, Skip List
 
 ## License

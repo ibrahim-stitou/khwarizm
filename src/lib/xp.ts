@@ -1,5 +1,6 @@
 import { LEVEL_XP, LEVELS, type Level, type LocalizedText } from "@/engine/types";
 import type { AnyStructure } from "@/engine/define";
+import { CHAPTERS, COURSE_PROBLEMS, readId, solveId } from "./course";
 import { dailyXp } from "./daily";
 import type { ProgressData } from "./progressFile";
 import { SCENARIOS } from "./scenarios";
@@ -14,6 +15,10 @@ export const REVIEW_XP = 5;
 export const PICK_XP = 5;
 /** A "write the code" exercise whose tests all pass. */
 export const EXERCISE_XP = 40;
+/** A course chapter read to the end. */
+export const CHAPTER_XP = 10;
+/** A course problem whose program prints the right answer. */
+export const SOLVE_XP = 20;
 
 export interface Rank {
   readonly min: number;
@@ -38,6 +43,8 @@ export function xpOf(structures: readonly AnyStructure[], p: Pick<ProgressData, 
   }
   for (const card of Object.values(p.review)) xp += card.passes * REVIEW_XP;
   for (const s of SCENARIOS) if (p.completed[`pick:${s.id}`]) xp += PICK_XP;
+  for (const ch of CHAPTERS) if (p.completed[readId(ch.n)]) xp += CHAPTER_XP;
+  for (let n = 1; n <= COURSE_PROBLEMS; n++) if (p.completed[solveId(n)]) xp += SOLVE_XP;
   for (const result of Object.values(p.daily)) xp += dailyXp(result);
   return xp;
 }

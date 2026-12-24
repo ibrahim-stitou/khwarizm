@@ -7,8 +7,10 @@ const post = (m) => self.postMessage(m);
 async function load() {
   const { loadPyodide } = await import(`${PYODIDE}pyodide.mjs`);
   const py = await loadPyodide({ indexURL: PYODIDE });
-  // Send text as soon as it is printed: a killed program keeps what it had shown.
-  py.runPython("import sys; sys.stdout.reconfigure(write_through=True); sys.stderr.reconfigure(write_through=True)");
+  // Unbuffered, like `python -u`: a program we stop keeps what it had printed.
+  py.runPython(`import io, sys
+sys.stdout = io.TextIOWrapper(open(1, "wb", 0, closefd=False), encoding="utf-8", write_through=True)
+sys.stderr = io.TextIOWrapper(open(2, "wb", 0, closefd=False), encoding="utf-8", errors="backslashreplace", write_through=True)`);
   return py;
 }
 
@@ -38,8 +40,9 @@ self.onmessage = async ({ data }) => {
   };
   const input = data.stdin ? data.stdin.replace(/\n$/, "").split("\n") : [];
   py.setStdin({ stdin: () => input.shift() ?? null });
-  py.setStdout(writer("out"));
   py.setStderr(writer("err"));
+  // The chapter's earlier code prints its own examples: nobody asked for those here.
+  py.setStdout({ write: (bytes) => bytes.length });
 
   post({ type: "stage", stage: "run" });
   // A new namespace per run: nothing left over from the previous program.
@@ -48,6 +51,7 @@ self.onmessage = async ({ data }) => {
   let status = "ok";
   try {
     if (data.prelude) py.runPython(data.prelude, { globals, filename: "chapter.py" });
+    py.setStdout(writer("out"));
     py.runPython(data.code, { globals, filename: "main.py" });
     py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()");
   } catch (e) {

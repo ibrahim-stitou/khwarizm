@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CHAPTERS, chapterHref } from "@/lib/course";
 import { STRUCTURES } from "@/structures/registry";
 import { DUELS } from "@/duels";
 
@@ -11,7 +12,7 @@ import { DUELS } from "@/duels";
  */
 export const dynamic = "force-static";
 
-const PAGES = ["/", "/daily/", "/course/", "/playground/", "/choose/", "/cheatsheet/", "/duel/", ...STRUCTURES.map((s) => `/lab/${s.meta.slug}/`), ...DUELS.map((d) => `/duel/${d.id}/`)];
+const PAGES = ["/", "/daily/", "/course/", ...CHAPTERS.map(chapterHref), "/playground/", "/choose/", "/cheatsheet/", "/duel/", ...STRUCTURES.map((s) => `/lab/${s.meta.slug}/`), ...DUELS.map((d) => `/duel/${d.id}/`)];
 /** From public/ and the app icon conventions. Share images (/og/) stay online only. */
 const FILES = ["/manifest.webmanifest", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/runner/shared.js", "/runner/python.js", "/runner/cpp.js"];
 

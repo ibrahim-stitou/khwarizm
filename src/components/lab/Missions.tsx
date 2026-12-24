@@ -10,7 +10,7 @@ import { LEVEL_XP, LEVELS, type Challenge, type Level } from "@/engine/types";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { daysUntil, isDue } from "@/lib/review";
-import { chapterFor, chapterUrl } from "@/lib/course";
+import { chapterFor, chapterHref } from "@/lib/course";
 import { EXERCISE_XP, levelProgress, nextMission, QUIZ_XP } from "@/lib/xp";
 import { useProgress } from "@/store/progress";
 import { nextStructure } from "@/structures/registry";
@@ -299,23 +299,20 @@ function CodeLink({ structure }: { structure: AnyStructure }) {
   );
 }
 
-/** The matching chapter of the PDF course, opened at its page. */
+/** The matching chapter of the course. */
 function CourseLink({ slug }: { slug: string }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const chapter = chapterFor(slug);
   if (!chapter) return null;
   return (
-    <a
-      href={chapterUrl(chapter.page, locale)}
-      target="_blank"
-      rel="noreferrer"
+    <Link
+      href={chapterHref(chapter)}
       className="mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed p-2.5 text-sm transition hover:border-active/60"
     >
       <BookOpen className="size-4 text-active" />
       <span className="flex-1 font-medium">{t.course.fromLab(chapter.n)}</span>
-      <span className="font-mono text-[10px] text-muted">{t.course.pdf}</span>
       <ArrowRight className="size-4 text-muted" />
-    </a>
+    </Link>
   );
 }
 

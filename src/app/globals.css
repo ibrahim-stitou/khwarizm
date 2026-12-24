@@ -119,3 +119,48 @@
     animation: none !important;
   }
 }
+
+/* Course diagrams: the PDF's palette, and its night version. */
+:root {
+  --fig-ink: #1f2937;
+  --fig-line: #94a3b8;
+  --fig-soft: #64748b;
+  --fig-blue: #2454d6;
+  --fig-green: #15803d;
+  --fig-orange: #c2410c;
+  --fig-red: #b91c1c;
+  --fig-purple: #7c3aed;
+  --fig-teal: #0f766e;
+  --fig-brown: #a16207;
+  --fig-paper: #ffffff;
+  --fig-blue-bg: #dbe7ff;
+  --fig-green-bg: #d0f4dc;
+  --fig-orange-bg: #ffe3c7;
+  --fig-red-bg: #ffd6d6;
+  --fig-yellow-bg: #fff3bf;
+  --fig-purple-bg: #eadcff;
+  --fig-grey-bg: #e3e7ef;
+  --fig-pale-bg: #eef1f7;
+}
+
+.dark {
+  --fig-ink: #e4e4e7;
+  --fig-line: #5b6472;
+  --fig-soft: #a1a1aa;
+  --fig-blue: #60a5fa;
+  --fig-green: #34d399;
+  --fig-orange: #fb923c;
+  --fig-red: #fb7185;
+  --fig-purple: #a78bfa;
+  --fig-teal: #2dd4bf;
+  --fig-brown: #facc15;
+  --fig-paper: #18181b;
+  --fig-blue-bg: #172a54;
+  --fig-green-bg: #0f3a2b;
+  --fig-orange-bg: #46260f;
+  --fig-red-bg: #4a1c24;
+  --fig-yellow-bg: #3d3410;
+  --fig-purple-bg: #31215a;
+  --fig-grey-bg: #2a2a30;
+  --fig-pale-bg: #1f1f24;
+}

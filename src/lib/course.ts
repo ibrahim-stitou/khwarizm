@@ -81,6 +81,27 @@ export const COURSE: readonly CoursePart[] = [
 
 export const chapterUrl = (page: number, locale: Locale) => `${COURSE_PDF[locale]}#page=${page}`;
 
+/** Every chapter, in reading order. */
+export const CHAPTERS: readonly CourseChapter[] = COURSE.flatMap((p) => p.chapters);
+
+/** Problems solved step by step in the course, numbered 1 to this. */
+export const COURSE_PROBLEMS = 52;
+
+/** URL name of a chapter: its English title without what follows ":" or "(". */
+export const chapterSlug = (ch: CourseChapter) =>
+  ch.title.en
+    .replace(/[:(].*$/, "")
+    .toLowerCase()
+    .replaceAll("'", "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const chapterHref = (ch: CourseChapter) => `/course/${chapterSlug(ch)}/`;
+
+/** Ids of the progress store. */
+export const readId = (n: number) => `chapter:${n}`;
+export const solveId = (n: number) => `solve:${n}`;
+
 /** The first chapter that practises this lab, for a "read the chapter" link. */
 export function chapterFor(slug: string): CourseChapter | undefined {
   const href = `/lab/${slug}/`;

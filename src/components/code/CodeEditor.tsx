@@ -99,7 +99,7 @@ export function CodeEditor({
   return (
     <div className={cn("overflow-auto rounded-lg border bg-panel-2 focus-within:border-active", className)}>
       <div className="flex w-max min-w-full font-mono text-base leading-6 sm:text-[13px] sm:leading-5">
-        <div aria-hidden className="sticky left-0 shrink-0 select-none border-r bg-panel-2 py-2.5 pr-2 pl-2.5 text-right text-muted/60">
+        <div aria-hidden className="sticky left-0 z-10 shrink-0 select-none border-r bg-panel-2 py-2.5 pr-2 pl-2.5 text-right text-muted/60">
           {lines.map((_, i) => (
             <div key={i}>{i + 1}</div>
           ))}
