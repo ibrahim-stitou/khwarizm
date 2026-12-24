@@ -11,9 +11,9 @@ import { DUELS } from "@/duels";
  */
 export const dynamic = "force-static";
 
-const PAGES = ["/", "/daily/", "/course/", "/choose/", "/cheatsheet/", "/duel/", ...STRUCTURES.map((s) => `/lab/${s.meta.slug}/`), ...DUELS.map((d) => `/duel/${d.id}/`)];
+const PAGES = ["/", "/daily/", "/course/", "/playground/", "/choose/", "/cheatsheet/", "/duel/", ...STRUCTURES.map((s) => `/lab/${s.meta.slug}/`), ...DUELS.map((d) => `/duel/${d.id}/`)];
 /** From public/ and the app icon conventions. Share images (/og/) stay online only. */
-const FILES = ["/manifest.webmanifest", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"];
+const FILES = ["/manifest.webmanifest", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/runner/shared.js", "/runner/python.js", "/runner/cpp.js"];
 
 /** Every compiled script, style and font: Next serves .next/static/* at /_next/static/*. */
 function buildFiles(): string[] {

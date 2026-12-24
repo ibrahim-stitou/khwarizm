@@ -6,6 +6,9 @@
 const VERSION = "__VERSION__";
 const CACHE = `khwarizm-${VERSION}`;
 const ASSETS = __ASSETS__;
+/** Python and the C++ compiler, fetched on first use from a CDN. Pinned versions never change, so they outlive app updates. */
+const RUNTIMES = "khwarizm-runtimes";
+const RUNTIME_URL = /^https:\/\/cdn\.jsdelivr\.net\/npm\/(pyodide|browsercc|@bjorn3\/browser_wasi_shim)@\d/;
 /** Past this, a slow network loses to the cached copy. */
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -22,7 +25,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("khwarizm-") && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("khwarizm-") && k !== CACHE && k !== RUNTIMES).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -64,6 +67,16 @@ async function cacheFirst(request) {
   return (await caches.match(keyOf(request))) ?? fetchAndKeep(request);
 }
 
+async function runtimeFile(request) {
+  const cache = await caches.open(RUNTIMES);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  const response = await fetch(request);
+  // Storage may be full: the program still runs, it just downloads again next time.
+  if (response.ok) void cache.put(request.url, response.clone()).catch(() => {});
+  return response;
+}
+
 /**
  * Web Worker scripts read their bootstrap config from their own URL (?params=…).
  * A worker's location is its response's URL, and a cached response carries the
@@ -79,6 +92,7 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (RUNTIME_URL.test(request.url)) return event.respondWith(runtimeFile(request));
   if (url.origin !== self.location.origin) return;
   if (request.destination === "worker") return event.respondWith(workerScript(request));
   event.respondWith(url.pathname.startsWith("/_next/static/") ? cacheFirst(request) : networkFirst(request));

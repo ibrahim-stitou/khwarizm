@@ -1,12 +1,13 @@
 import { useRef } from "react";
+import type { RunLang } from "@/lib/runner/types";
 import { cn } from "@/lib/utils";
-
-const INDENT = "  ";
+import { Highlighted } from "./Highlighted";
 
 /**
  * A deliberately small code editor: a textarea with line numbers, Tab to indent,
  * Enter that keeps the indentation, and Ctrl/⌘ + Enter to run. On phones the font
  * stays at 16 px so focusing it does not zoom the page.
+ * With `lang`, the colours are drawn underneath and the textarea's own text is transparent.
  * Escape, then Tab, leaves the editor (Tab is otherwise captured for indenting).
  */
 export function CodeEditor({
@@ -14,16 +15,19 @@ export function CodeEditor({
   onChange,
   onRun,
   label,
+  lang = "javascript",
   className,
 }: {
   value: string;
   onChange: (v: string) => void;
   onRun: () => void;
   label: string;
+  lang?: RunLang;
   className?: string;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const escaped = useRef(false);
+  const INDENT = lang === "python" || lang === "cpp" ? "    " : "  ";
   const lines = value.split("\n");
   const longest = Math.max(20, ...lines.map((l) => l.length));
 
@@ -56,11 +60,21 @@ export function CodeEditor({
       return;
     }
     escaped.current = false;
+    if (e.key === "Backspace" && start === end) {
+      // Inside the indentation, one Backspace goes back one level.
+      const lineStart = v.lastIndexOf("\n", start - 1) + 1;
+      if (start - lineStart >= INDENT.length && /^ +$/.test(v.slice(lineStart, start))) {
+        e.preventDefault();
+        const back = (start - lineStart) % INDENT.length || INDENT.length;
+        replace("", start - back, start, start - back);
+        return;
+      }
+    }
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       const lineStart = v.lastIndexOf("\n", start - 1) + 1;
       const indent = /^[ \t]*/.exec(v.slice(lineStart, start))![0];
-      const opens = /[{[(]\s*$/.test(v.slice(lineStart, start));
+      const opens = (lang === "python" ? /[{[(:]\s*(#.*)?$/ : /[{[(]\s*$/).test(v.slice(lineStart, start));
       const closes = /^\s*[}\])]/.test(v.slice(end));
       if (opens && closes) {
         // Between braces: open an indented line and push the closer down.
@@ -90,6 +104,10 @@ export function CodeEditor({
             <div key={i}>{i + 1}</div>
           ))}
         </div>
+        <div className="relative flex grow">
+        <pre aria-hidden className="pointer-events-none absolute inset-0 px-3 py-2.5 whitespace-pre">
+          <Highlighted code={value} lang={lang} />
+        </pre>
         <textarea
           ref={ref}
           value={value}
@@ -103,8 +121,9 @@ export function CodeEditor({
           wrap="off"
           rows={lines.length}
           style={{ width: `calc(${longest + 2}ch + 1.5rem)` }}
-          className="shrink-0 grow resize-none overflow-hidden bg-transparent px-3 py-2.5 whitespace-pre outline-none"
+          className="relative shrink-0 grow resize-none overflow-hidden bg-transparent px-3 py-2.5 whitespace-pre text-transparent caret-fg outline-none"
         />
+        </div>
       </div>
     </div>
   );

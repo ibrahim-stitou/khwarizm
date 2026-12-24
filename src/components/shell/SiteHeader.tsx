@@ -2,7 +2,7 @@
 
 import { BrandMark } from "@/components/brand/BrandMark";
 import { StreakBadge } from "@/components/daily/StreakBadge";
-import { BookOpen, Command, Compass, Sigma, Swords } from "lucide-react";
+import { BookOpen, Command, Compass, Sigma, SquareTerminal, Swords } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { LocaleSwitch, ThemeToggle } from "./Controls";
@@ -47,6 +47,15 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
         >
           <BookOpen className="size-4" />
           <span className="hidden xl:inline">{t.course.nav}</span>
+        </Link>
+        <Link
+          href="/playground/"
+          title={t.run.title}
+          aria-label={t.run.title}
+          className="flex shrink-0 items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-xs text-muted transition hover:text-fg max-[400px]:hidden"
+        >
+          <SquareTerminal className="size-4" />
+          <span className="hidden xl:inline">{t.run.nav}</span>
         </Link>
         <Link
           href="/choose/"

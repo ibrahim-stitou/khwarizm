@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Compass, Flame, CornerDownLeft, Download, Languages, Moon, Search, Sigma, Swords, Trophy } from "lucide-react";
+import { BookOpen, Compass, Flame, CornerDownLeft, Download, Languages, Moon, Search, Sigma, SquareTerminal, Swords, Trophy } from "lucide-react";
 import { DUELS } from "@/duels";
 import { exportProgress } from "./ProgressTransfer";
 import { useRouter } from "next/navigation";
@@ -74,6 +74,7 @@ export function CommandPalette() {
       ...DUELS.map((d) => ({ id: `duel-${d.id}`, group: t.duel.title, label: l(d.title), hint: l(d.question), icon: Swords, run: () => router.push(`/duel/${d.id}/`) })),
       { id: "daily", group: t.palette.actions, label: t.daily.title, icon: Flame, run: () => router.push("/daily/") },
       { id: "course", group: t.palette.actions, label: t.course.title, icon: BookOpen, run: () => router.push("/course/") },
+      { id: "playground", group: t.palette.actions, label: t.run.title, hint: "Python JavaScript TypeScript C++", icon: SquareTerminal, run: () => router.push("/playground/") },
       { id: "choose", group: t.palette.actions, label: t.choose.title, icon: Compass, run: () => router.push("/choose/") },
       { id: "cheatsheet", group: t.palette.actions, label: t.sheet.title, icon: Sigma, run: () => router.push("/cheatsheet/") },
       { id: "export", group: t.palette.actions, label: t.transfer.export, icon: Download, run: exportProgress },
