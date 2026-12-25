@@ -94,6 +94,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (RUNTIME_URL.test(request.url)) return event.respondWith(runtimeFile(request));
   if (url.origin !== self.location.origin) return;
+  // The film: too big to keep offline, and the browser streams it in partial responses a cache cannot store.
+  if (url.pathname.endsWith(".mp4")) return;
   if (request.destination === "worker") return event.respondWith(workerScript(request));
   event.respondWith(url.pathname.startsWith("/_next/static/") ? cacheFirst(request) : networkFirst(request));
 });

@@ -9,8 +9,8 @@
 **Live:** https://khwarizm-one.vercel.app
 
 <p align="center">
-  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.webp" width="900" alt="The Khwarizm film: the name al-Khwarizmi is edited letter by letter into the word algorithm, then the app's labs, sorting duel, interactive course, code playground and phone screens follow one another. Every transition is a data structure operation: a push on a stack, a linked list hop, a tree search, a quicksort, a hash table, a breadth-first search"></a>
-  <br><sub>▶ <a href="docs/assets/demo.mp4">Watch the film (1 min 37, Full HD, with sound)</a> · every cut in it is a data structure operation, named with its cost</sub>
+  <a href="https://khwarizm-one.vercel.app/khwarizm-film.mp4"><img src="docs/assets/demo.webp" width="900" alt="The Khwarizm film: the name al-Khwarizmi is edited letter by letter into the word algorithm, then the app's labs, sorting duel, interactive course, code playground and phone screens follow one another. Every transition is a data structure operation: a push on a stack, a linked list hop, a tree search, a quicksort, a hash table, a breadth-first search"></a>
+  <br><sub>▶ <a href="https://khwarizm-one.vercel.app/khwarizm-film.mp4">Watch the film (1 min 37, Full HD, with sound)</a> · every cut in it is a data structure operation, named with its cost</sub>
 </p>
 
 **11 structures and a sorting lab, one learning path:** Array → Stack → Queue & Deque → Linked List → Hash Table → BST → Binary Heap → AVL → Trie → Graph (BFS · DFS · Dijkstra · topological sort · Prim · Kruskal) → Union-Find → Sorting algorithms.
